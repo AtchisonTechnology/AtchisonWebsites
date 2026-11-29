@@ -38,6 +38,8 @@ title: Contact
     </div>
 
     <div class="contact-form-wrap">
+      <p class="contact-lead">Sell to engineers? Read this first: <a href="<%= relative_url '/build-for-engineers/' %>">For companies that build for engineers</a>.</p>
+      <p class="contact-lead">Cloud or AI bill outgrowing the business? <a href="<%= relative_url '/ai-cost-assessment/' %>">See the cost assessment</a>.</p>
       <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="contact-form">
         <input type="hidden" name="form-name" value="contact" />
         <p class="form-hidden">
@@ -54,9 +56,23 @@ title: Contact
           <input type="email" id="email" name="email" required placeholder="your@email.com" />
         </div>
 
+        <%# WEB-38 §3. Lets the nightly Inbound Contact Scan tell a consulting inquiry from spam. Plain HTML so Netlify detects it; ?about= preselects it in index.js. %>
+        <div class="form-group">
+          <label for="about">What&rsquo;s this about? <span class="form-required">*</span></label>
+          <select id="about" name="about" required>
+            <option value="" disabled selected>Choose one</option>
+            <option value="technical-voice">Technical voice (writing for your company)</option>
+            <option value="cost-assessment">AI and cloud cost assessment</option>
+            <option value="other-consulting">Other consulting</option>
+            <option value="speaking">Speaking</option>
+            <option value="media">Media</option>
+            <option value="something-else">Something else</option>
+          </select>
+        </div>
+
         <div class="form-group">
           <label for="subject">Subject</label>
-          <input type="text" id="subject" name="subject" placeholder="What&rsquo;s this about?" />
+          <input type="text" id="subject" name="subject" placeholder="Subject" />
         </div>
 
         <div class="form-group">

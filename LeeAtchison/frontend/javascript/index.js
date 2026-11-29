@@ -88,6 +88,32 @@ document.addEventListener("DOMContentLoaded", () => {
   update()
 })
 
+// Fathom click events (WEB-38, WEB-39). A link with [data-fathom-click] fires
+// that event name when clicked: book-call-technical-voice and
+// book-call-cost-assessment on the two consulting pages. The link opens in a
+// new tab, so the page stays put and the event has time to go out.
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll("[data-fathom-click]").forEach((link) => {
+    link.addEventListener("click", () => {
+      const name = link.dataset.fathomClick
+      if (name && window.fathom?.trackEvent) window.fathom.trackEvent(name)
+    })
+  })
+})
+
+// Contact form "What's this about?" preselect (WEB-38 §3). `?about=` carries
+// one of the select's option values (technical-voice, cost-assessment). An
+// unknown or missing value leaves "Choose one" selected. The select itself is
+// plain HTML so Netlify detects it at deploy.
+document.addEventListener("DOMContentLoaded", () => {
+  const select = document.querySelector('form[name="contact"] select[name="about"]')
+  if (!select) return
+  const wanted = new URLSearchParams(window.location.search).get("about")
+  if (!wanted) return
+  const match = Array.from(select.options).find((o) => o.value === wanted && !o.disabled)
+  if (match) select.value = match.value
+})
+
 // Netlify form success events (WEB-25 §8). A form with
 // [data-fathom-success] notes its event name in sessionStorage on submit.
 // Netlify redirects to the form's thank-you page only once it has accepted
