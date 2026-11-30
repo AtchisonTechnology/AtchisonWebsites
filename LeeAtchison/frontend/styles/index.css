@@ -3124,7 +3124,7 @@ body.ownership-workshop .ownership-bio-photo {
   margin: 0 0 0.4rem;
 }
 
-.contact-lead:last-of-type { margin-bottom: 1.25rem; }
+.contact-lead:has(+ .contact-form) { margin-bottom: 1rem; }
 
 .services-lead {
   color: var(--text-muted);
