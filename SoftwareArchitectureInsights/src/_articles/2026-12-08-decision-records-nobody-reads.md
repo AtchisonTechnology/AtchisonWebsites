@@ -90,7 +90,7 @@ If they can, do the next service.
 
 ---
 
-*One more thing. A markdown file per service gets you most of the way. For teams that want more, I'm building Cascadras. It will keep a team's decision records, risk matrices and service tiers in one place, linked to each other. If it sounds useful, [take a look and reserve a founding seat](https://softwarearchitectureinsights.com/free/cascadras/?utm_source=sai-web&utm_medium=referral&utm_campaign=cascadras&utm_content=decision-records-nobody-reads). I'd also like to hear how your team keeps its decisions today. The signup form asks.*
+*One more thing. A markdown file per service gets you most of the way. For teams that want more, I'm building Cascadras. It will keep a team's decision records, risk matrices and service tiers in one place, linked to each other. If it sounds useful, [let me know you're interested](https://softwarearchitectureinsights.com/free/cascadras/?utm_source=sai-web&utm_medium=referral&utm_campaign=cascadras&utm_content=decision-records-nobody-reads), and I'll tell you when founding seats are available. I'd also like to hear how your team keeps its decisions today. The signup form asks.*
 
 ---
 
