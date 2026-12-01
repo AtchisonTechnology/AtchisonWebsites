@@ -2,7 +2,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <% resource_title = strip_html(strip_newlines(title)) %>
 <%# The home page (title "Home") and any "Index" page get "Lee Atchison: <tagline>" rather than "Home | Lee Atchison". %>
-<% page_title = %w[Index Home].include?(resource_title) ? "#{metadata.title}: #{metadata.tagline}" : "#{resource_title} | #{metadata.title}" %>
+<%# A page may set `full_title` in its front matter to use that exact <title> (WEB-38, WEB-39: "… · Lee Atchison"). %>
+<% page_title = resource.data.full_title || (%w[Index Home].include?(resource_title) ? "#{metadata.title}: #{metadata.tagline}" : "#{resource_title} | #{metadata.title}") %>
 <title><%= page_title %></title>
 
 <%
