@@ -5,10 +5,10 @@ author: "Lee Atchison"
 status: published
 created: 2026-09-25
 date: 2026-12-01
-published_on:
+published_on: 2026-12-01
 
-sai_url:
-email_sent:
+sai_url: https://softwarearchitectureinsights.com/posts/scaling-architectural-decisions
+email_sent: 2026-12-01
 linkedin_url:
 
 hero_image: scaling-architectural-decisions.png
