@@ -202,8 +202,13 @@ document.addEventListener("kit-form-success", (event) => {
 
 // Trailer (§A9). Captions on via texttrack in every case.
 //
-// [data-trailer-autoplay] (sales and offer page heroes): the player loads at
-// once, muted. Vimeo's player shows its own Unmute button for that.
+// [data-trailer-autoplay] (sales and offer page heroes): the player starts
+// muted on the visitor's first sign of life (a mouse move, touch, scroll or
+// key), not at page open. Vimeo's player script is heavy: loading it at page
+// open gave /courses/architecting-for-cost/ 10 s of blocking time on a
+// phone (WEB-41 §6). The poster and play button show until then, and a click
+// on the play button still starts it at once, with sound. Vimeo's player
+// shows its own Unmute button for the muted start.
 //
 // Otherwise, or when the visitor prefers reduced motion: click to play. The
 // iframe is created only on click, so no Vimeo request happens before then.
@@ -224,12 +229,17 @@ document.addEventListener("DOMContentLoaded", () => {
     trailer.classList.add("is-playing")
   }
 
+  const firstSignOfLife = ["pointermove", "pointerdown", "touchstart", "scroll", "keydown"]
+
   document.querySelectorAll("[data-trailer]").forEach((trailer) => {
-    if (trailer.hasAttribute("data-trailer-autoplay") && !reducedMotion) {
-      loadPlayer(trailer, { muted: true })
-    } else {
-      trailer.querySelector("button")?.addEventListener("click", () => loadPlayer(trailer, { muted: false }))
+    trailer.querySelector("button")?.addEventListener("click", () => loadPlayer(trailer, { muted: false }))
+    if (!trailer.hasAttribute("data-trailer-autoplay") || reducedMotion) return
+
+    const start = () => {
+      firstSignOfLife.forEach((type) => window.removeEventListener(type, start))
+      if (!trailer.classList.contains("is-playing")) loadPlayer(trailer, { muted: true })
     }
+    firstSignOfLife.forEach((type) => window.addEventListener(type, start, { once: true, passive: true }))
   })
 })
 

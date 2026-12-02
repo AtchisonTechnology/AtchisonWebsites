@@ -24,7 +24,7 @@ layout: default
     <% articles.each do |article| %>
       <li class="article-list-item">
         <% if article.data.hero_image %>
-          <img src="<%= relative_url "/images/posts/#{article.data.hero_image}" %>" alt="" class="article-list-thumb" />
+          <%= post_image article.data.hero_image, css_class: "article-list-thumb", sizes: "(max-width: 700px) 100vw, 400px" %>
         <% end %>
         <div class="article-list-meta">
           <% Array(article.data.categories).each do |label| %>

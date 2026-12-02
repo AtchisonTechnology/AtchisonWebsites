@@ -12,6 +12,9 @@ description: >-
     src="<%= relative_url '/images/brand/sai-banner-conductor.svg' %>"
     alt="<%= site.metadata.title %> with Lee Atchison"
     class="home-hero-banner"
+    width="1200"
+    height="400"
+    fetchpriority="high"
   />
   <h1 class="sr-only"><%= site.metadata.title %></h1>
   <p class="home-tagline"><%= site.metadata.tagline %></p>
@@ -40,7 +43,7 @@ description: >-
   <% if featured %>
     <a href="<%= relative_url featured.relative_url %>" class="featured-article">
       <% if featured.data.hero_image %>
-        <img src="<%= relative_url "/images/posts/#{featured.data.hero_image}" %>" alt="" class="featured-article-thumb" />
+        <%= post_image featured.data.hero_image, css_class: "featured-article-thumb", sizes: "(max-width: 700px) 100vw, 480px" %>
       <% end %>
       <div class="featured-article-body">
         <span class="featured-article-label">Latest</span>
@@ -64,7 +67,7 @@ description: >-
     <% rest.each do |article| %>
       <li class="article-list-item">
         <% if article.data.hero_image %>
-          <img src="<%= relative_url "/images/posts/#{article.data.hero_image}" %>" alt="" class="article-list-thumb" />
+          <%= post_image article.data.hero_image, css_class: "article-list-thumb", sizes: "(max-width: 700px) 100vw, 400px" %>
         <% end %>
         <div class="article-list-meta">
           <% Array(article.data.categories).each do |label| %>

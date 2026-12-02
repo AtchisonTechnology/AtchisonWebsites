@@ -435,9 +435,12 @@ body.article main {
   color: inherit;
 }
 
+/* height: auto lets aspect-ratio win over the img's height attribute, which
+   post_image sets so the box is reserved before the image loads (WEB-41). */
 .featured-article-thumb {
   flex: 1 1 55%;
   width: 55%;
+  height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
   border-radius: 6px;
@@ -512,6 +515,7 @@ body.homepage .article-list,
 
 .article-list-thumb {
   width: 100%;
+  height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
   border-radius: 4px;
@@ -701,6 +705,7 @@ a.article-list-category:hover { color: var(--brand-blue); }
 
 .article-hero {
   width: 100%;
+  height: auto;
   border-radius: 8px;
   margin-top: 1.5rem;
 }

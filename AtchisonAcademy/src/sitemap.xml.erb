@@ -10,12 +10,27 @@ sitemap_exclude: true
     .select  { |r| r.relative_url.end_with?("/") }
     .reject  { |r| r.data.sitemap_exclude || r.data.published == false }
     .sort_by { |r| r.relative_url }
+
+  # WEB-41. lastmod is the page's real last change: a `sitemap_lastmod:`
+  # (YYYY-MM-DD) in its front matter if it has one, else the last git commit
+  # to its source file (plugins/git_lastmod.rb). A sales page's words live in
+  # its sales data file (src/_data/sales/<product>.yml), so that file's last
+  # commit counts too, whichever is newer. Never resource.data.date: on a page
+  # without a date, Bridgetown fills that with the build time. Not a course's
+  # `updated:` either: that's when the course changed on its platform
+  # ("Apr 2024"), not when the page did. No reliable date, no lastmod.
+  git_dates = GitLastmod.dates(site.root_dir)
+  lastmod_for = lambda do |resource|
+    next resource.data.sitemap_lastmod.to_s if resource.data.sitemap_lastmod
+    sales_file = resource.data.sales_data && File.join(site.source, "_data", "sales", "#{resource.data.sales_data}.yml")
+    GitLastmod.date_for(git_dates, GitLastmod.source_path(site, resource), sales_file)
+  end
 %>
 <% sitemap_resources.each do |resource| %>
   <url>
     <loc><%= site.config.url %><%= resource.relative_url %></loc>
-<% if resource.data.date %>
-    <lastmod><%= resource.data.date.strftime("%Y-%m-%d") %></lastmod>
+<% if (lastmod = lastmod_for.call(resource)) %>
+    <lastmod><%= lastmod %></lastmod>
 <% end %>
   </url>
 <% end %>

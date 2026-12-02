@@ -24,10 +24,10 @@ sitemap_exclude: true
   entries = site.resources
     .select  { |r| r.relative_url.to_s.end_with?("/") }
     .reject  { |r| r.data.sitemap_exclude || r.data.noindex || r.data.published == false }
-    .map     { |r| { url: r.relative_url, data: r.data, is_article: r.collection&.label == "articles" } }
+    .map     { |r| { url: r.relative_url, data: r.data, resource: r, is_article: r.collection&.label == "articles" } }
 
   if page_one && !(page_one.data["sitemap_exclude"] || page_one.data["noindex"])
-    entries << { url: page_one.url, data: page_one.data, is_article: false }
+    entries << { url: page_one.url, data: page_one.data, resource: nil, is_article: false }
   end
 
   priority_for = lambda do |e|
@@ -52,12 +52,48 @@ sitemap_exclude: true
       end
   end
 
-  lastmod_for = lambda do |e|
-    value = e[:data]["updated"] || e[:data]["published_on"] || e[:data]["date"]
+  # WEB-41. lastmod is each page's real last change, never the build date.
+  # Bridgetown fills `date` with the build time on any page without one, so
+  # `date` is trusted only on the dated collections (articles and episodes,
+  # whose dates are in their file names and front matter).
+  #   - Articles and episodes: updated, else published_on, else date.
+  #   - Hubs: the newest article they list. Home and /posts/ take the newest
+  #     article, a category or series page the newest in it, /podcast/ the
+  #     newest episode. The collections already drop future-dated items in
+  #     production, so a post that isn't live yet never sets a hub's date.
+  #   - Everything else: `sitemap_lastmod:` front matter if set, else the
+  #     last git commit to the page's source file (plugins/git_lastmod.rb).
+  #   - No reliable date: no lastmod (WEB-41 §2).
+  ymd = lambda do |value|
     next nil unless value
 
     value = Date.parse(value) if value.is_a?(String)
     value.strftime("%Y-%m-%d")
+  end
+  item_date = ->(data) { ymd.call(data["updated"] || data["published_on"] || data["date"]) }
+
+  articles = site.collections["articles"].resources.reject { |r| r.data.published == false }
+  newest = ->(list) { list.filter_map { |r| item_date.call(r.data) }.max }
+  newest_article = newest.call(articles)
+  newest_episode = site.collections["episodes"] ? newest.call(site.collections["episodes"].resources) : nil
+
+  git_dates = GitLastmod.dates(site.root_dir)
+  dated_collections = %w[articles episodes]
+
+  lastmod_for = lambda do |e|
+    data = e[:data]
+    resource = e[:resource]
+    next item_date.call(data) if resource && dated_collections.include?(resource.collection&.label)
+    next newest_article if ["/", "/posts/"].include?(e[:url])
+    next newest_episode if e[:url] == "/podcast/"
+    if data["category_key"]
+      next newest.call(articles.select { |r| Array(r.data.categories).include?(data["title"]) })
+    end
+    if data["series_key"]
+      next newest.call(articles.select { |r| r.data.series == data["title"] })
+    end
+    next data["sitemap_lastmod"].to_s if data["sitemap_lastmod"]
+    resource && GitLastmod.date_for(git_dates, GitLastmod.source_path(site, resource))
   end
 
   entries.sort_by! { |e| e[:url] }

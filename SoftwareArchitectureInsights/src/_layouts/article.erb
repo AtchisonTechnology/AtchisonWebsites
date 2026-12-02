@@ -42,7 +42,7 @@ layout: default
     <% end %>
 
     <% if data.hero_image %>
-      <img class="article-hero" src="<%= relative_url "/images/posts/#{data.hero_image}" %>" alt="" />
+      <%= post_image data.hero_image, css_class: "article-hero", sizes: "(max-width: 900px) 100vw, 800px", eager: true %>
     <% end %>
   </header>
 
