@@ -3143,8 +3143,34 @@ body.ownership-workshop .ownership-bio-photo {
   background-size: 12px 8px;
 }
 
+/* Lee's photo beside the "Why me" text (WEB-44, Mandy's design). One rule for
+   every consulting page that shows it. A flat circle: no border, ring or
+   shadow (unlike the About page's). 128 px beside the text, 96 px above it
+   on mobile, left-aligned. */
+.consult-why {
+  display: flex;
+  align-items: flex-start;
+  gap: 32px;
+}
+
+.consult-why-photo {
+  flex: 0 0 128px;
+  width: 128px;
+  height: 128px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+}
+
+.consult-why-text { min-width: 0; flex: 1 1 auto; }
+
 @media (max-width: 600px) {
   .sample-cards { grid-template-columns: 1fr; gap: 1rem; }
 
   .consult-band { padding-left: 1.25rem; padding-right: 1.25rem; }
+
+  .consult-why { flex-direction: column; gap: 20px; }
+
+  .consult-why-photo { flex-basis: 96px; width: 96px; height: 96px; }
 }
