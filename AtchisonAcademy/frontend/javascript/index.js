@@ -235,11 +235,15 @@ document.addEventListener("DOMContentLoaded", () => {
     trailer.querySelector("button")?.addEventListener("click", () => loadPlayer(trailer, { muted: false }))
     if (!trailer.hasAttribute("data-trailer-autoplay") || reducedMotion) return
 
-    const start = () => {
+    const start = (event) => {
+      // A press on the play button is the visitor asking for sound: leave it
+      // to the click handler above. Starting muted on pointerdown or
+      // touchstart would replace the button before its click ever fires.
+      if (event?.target?.closest?.("[data-trailer] button")) return
       firstSignOfLife.forEach((type) => window.removeEventListener(type, start))
       if (!trailer.classList.contains("is-playing")) loadPlayer(trailer, { muted: true })
     }
-    firstSignOfLife.forEach((type) => window.addEventListener(type, start, { once: true, passive: true }))
+    firstSignOfLife.forEach((type) => window.addEventListener(type, start, { passive: true }))
   })
 })
 
