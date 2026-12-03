@@ -1,0 +1,12 @@
+<%# Lee's photo for the "Why me" band on the consulting pages (WEB-44).
+    Round, flat, 128 px on desktop and 96 px on mobile; the CSS is the
+    .consult-why rule. The source PNG is 240 px square, so Netlify's image
+    CDN serves WebP at 128w and 240w (about 2x); the PNG is the fallback.
+    Width and height are set so nothing shifts. It sits at the bottom of the
+    page, so it loads lazily. %>
+<% photo = "/images/lee-atchison.png" %>
+<img class="consult-why-photo"
+     src="<%= relative_url photo %>"
+     srcset="/.netlify/images?url=<%= photo %>&amp;w=128&amp;fm=webp&amp;q=80 128w, /.netlify/images?url=<%= photo %>&amp;w=240&amp;fm=webp&amp;q=80 240w"
+     sizes="(max-width: 600px) 96px, 128px"
+     width="128" height="128" alt="Lee Atchison" loading="lazy" decoding="async" />
