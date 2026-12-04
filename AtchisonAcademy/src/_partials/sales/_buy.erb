@@ -2,10 +2,11 @@
     the button's position — hero, price or footer — and becomes its
     utm_content. data-buy marks the link for the arrival-UTM copier and the
     Fathom click event in frontend/javascript/index.js. data-commerce makes
-    Kit's commerce.js (loaded once per page in _page.erb) open the checkout
-    as an overlay on this page; it reads the href at click time, so the
-    coupon and tracking tags go through. Without the script it is an
-    ordinary link to the Kit product page. `detail`, if given,
+    Kit's commerce.js open the checkout as an overlay on this page. The
+    script loads on first interaction (see _page.erb and index.js) and
+    builds its checkout frame from the href, so the coupon and tracking
+    tags go through. Before it loads, or without it, this is an ordinary
+    link to the Kit product page. `detail`, if given,
     is a line between the price and the button. %>
 <% buy_detail = (defined?(detail) && detail) || nil %>
 <div class="sales-buy">

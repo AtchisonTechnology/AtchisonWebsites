@@ -303,9 +303,14 @@ page can be checked; production ignores it.
 **Buy buttons.** `src/_partials/sales/_buy.erb`. Each is
 `<a class="btn btn-buy" data-buy data-commerce>`:
 
-- `data-commerce` plus Kit's `commerce.js` (loaded once by `_page.erb`) opens
-  Kit's checkout as an overlay on the page, the same embed as
-  SoftwareArchitectureInsights' `donate.erb`.
+- `data-commerce` plus Kit's `commerce.js` opens Kit's checkout as an
+  overlay on the page, the same embed as SoftwareArchitectureInsights'
+  `donate.erb`. On sales and offer pages, `_page.erb` only names the script
+  (`data-kit-commerce-src`), and `index.js` adds it on the first scroll,
+  touch or key, or hover or focus on a Buy link (WEB-41): `commerce.js`
+  preloads a checkout frame per Buy link, which pulls in Stripe and
+  hCaptcha, over 10 s of phone blocking time at page open. Before it loads,
+  a Buy link is a plain link to the Kit product page.
 - The href carries
   `utm_source=atchisonacademy&utm_medium=web[&utm_campaign=<offer's>]&utm_content=<hero|price|footer>`,
   appended with `&` when the coupon link already has a query string.

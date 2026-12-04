@@ -143,6 +143,39 @@ document.addEventListener("DOMContentLoaded", () => {
   })
 })
 
+// Kit checkout on first interaction (WEB-41). commerce.js preloads a hidden
+// checkout frame for every [data-commerce] link as soon as it runs, and those
+// frames pull in Stripe and hCaptcha: over 10 s of blocking time on a phone
+// when it loaded at page open. So _page.erb only names the script, in
+// [data-kit-commerce-src], and it is added here on the first scroll, touch or
+// key, or when a Buy link gets hover or focus. commerce.js scans the page for
+// [data-commerce] links when it runs, so links already on the page are wired
+// up then. A Buy click before that is a plain link to the Kit product page,
+// coupon (?promo=) and tracking tags included. Registered after the Buy link
+// handler above, so arrival utm_ tags are on the hrefs before Kit reads them.
+document.addEventListener("DOMContentLoaded", () => {
+  const marker = document.querySelector("[data-kit-commerce-src]")
+  if (!marker) return
+
+  const windowEvents = ["scroll", "touchstart", "keydown"]
+  const linkEvents = ["pointerover", "focusin"]
+  const links = document.querySelectorAll("[data-commerce]")
+
+  const load = () => {
+    windowEvents.forEach((type) => window.removeEventListener(type, load))
+    links.forEach((link) => linkEvents.forEach((type) => link.removeEventListener(type, load)))
+    if (document.querySelector("script[data-kit-commerce]")) return
+    const script = document.createElement("script")
+    script.src = marker.dataset.kitCommerceSrc
+    script.async = true
+    script.setAttribute("data-kit-commerce", "")
+    document.body.appendChild(script)
+  }
+
+  windowEvents.forEach((type) => window.addEventListener(type, load, { passive: true }))
+  links.forEach((link) => linkEvents.forEach((type) => link.addEventListener(type, load)))
+})
+
 // Fire a Fathom event. Fathom's script is deferred and loads from its CDN,
 // so if it isn't ready yet, try again on window load rather than dropping
 // the event.
