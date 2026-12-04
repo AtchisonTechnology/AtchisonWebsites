@@ -4,9 +4,14 @@
     `extra_sections:` go immediately before the price section. %>
 <%# Kit's checkout overlay for the data-commerce Buy links (see _buy.erb).
     Same embed as SoftwareArchitectureInsights/src/donate.erb. The host is
-    the Buy link's own, so a product sold from another Kit account works. %>
+    the Buy link's own, so a product sold from another Kit account works.
+    Not loaded at page open: commerce.js preloads a hidden checkout frame
+    per Buy link, and those pull in Stripe and hCaptcha, which gave this page
+    over 10 s of blocking time on a phone (WEB-41). frontend/javascript/index.js
+    adds the script on the first scroll, touch or key, or hover or focus on a
+    Buy link. Until then each Buy link is a plain link to Kit's product page. %>
 <% unless page.coming_soon? %>
-<script src="https://<%= URI.parse(page.sales.buy_url).host %>/commerce.js" async defer></script>
+<div hidden data-kit-commerce-src="https://<%= URI.parse(page.sales.buy_url).host %>/commerce.js"></div>
 <% end %>
 
 <%= render "sales/hero", page: page %>
