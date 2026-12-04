@@ -25,10 +25,11 @@ description: >-
   </div>
 
   <%
-    # RSS only for now. Apple, Spotify and Overcast links wait for Lee's go to
-    # submit the show. To add one, add a line here: ["Apple Podcasts", "https://..."].
+    # RSS and Spotify (WEB-46). Apple and Overcast wait until the show is live
+    # there. To add one, add a line here: ["Apple Podcasts", "https://..."].
     subscribe_links = [
       ["RSS", site.metadata.blastradius_rss_url],
+      ["Listen on Spotify", "https://open.spotify.com/show/6TiwsvNX5WZ1Qk8L0RPzVs"],
     ].select { |_label, url| url.to_s != "" }
   %>
   <ul class="podcast-subscribe-buttons">
