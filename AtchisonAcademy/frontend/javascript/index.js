@@ -96,12 +96,23 @@ document.addEventListener("DOMContentLoaded", () => {
 // Runs as soon as this deferred script executes, before DOMContentLoaded
 // listeners, so an expired offer never gets a chance to sell. The forced 302
 // in _redirects takes over from the next deploy after redirect_at.
+//
+// An offer that hasn't opened yet (data-offer-opens-at, WEB-45) does the same
+// until its start. On a deploy preview, ?preview in the URL skips that, so the
+// page can be checked early.
 ;(() => {
-  const marker = document.querySelector("[data-offer-redirect-at]")
+  const marker = document.querySelector("[data-offer-redirect-to]")
   if (!marker) return
 
-  const at = Date.parse(marker.dataset.offerRedirectAt)
-  if (!Number.isNaN(at) && Date.now() >= at) {
+  const now = Date.now()
+  const endsAt = Date.parse(marker.dataset.offerRedirectAt ?? "")
+  const opensAt = Date.parse(marker.dataset.offerOpensAt ?? "")
+  const previewing = marker.hasAttribute("data-offer-preview-allowed") &&
+    new URLSearchParams(window.location.search).has("preview")
+
+  const ended = !Number.isNaN(endsAt) && now >= endsAt
+  const notYetOpen = !Number.isNaN(opensAt) && now < opensAt && !previewing
+  if (ended || notYetOpen) {
     window.location.replace(marker.dataset.offerRedirectTo)
   }
 })()
