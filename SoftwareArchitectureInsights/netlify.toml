@@ -79,48 +79,56 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
-# Files whose name stays the same when we replace them: images, downloads
-# and the favicon and app icons. One hour, so a replaced file reaches
-# everyone the same day.
+# Files whose name stays the same when we replace them: images and the
+# favicon and app icons. 30 days (WEB-47: PageSpeed flagged one hour as too
+# short). The catch: a replaced file can take up to 30 days to reach readers
+# who already have the old copy, so give a changed image a new file name.
 [[headers]]
   for = "/images/*"
   [headers.values]
-    Cache-Control = "public, max-age=3600"
+    Cache-Control = "public, max-age=2592000"
+
+# Netlify Image CDN output (post images, resized to WebP). The URL carries
+# the source path and size, so the same rule applies as for /images/*.
+[[headers]]
+  for = "/.netlify/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
 
 [[headers]]
   for = "/favicon.ico"
   [headers.values]
-    Cache-Control = "public, max-age=3600"
+    Cache-Control = "public, max-age=2592000"
 
 [[headers]]
   for = "/apple-touch-icon.png"
   [headers.values]
-    Cache-Control = "public, max-age=3600"
+    Cache-Control = "public, max-age=2592000"
 
 [[headers]]
   for = "/favicon-16x16.png"
   [headers.values]
-    Cache-Control = "public, max-age=3600"
+    Cache-Control = "public, max-age=2592000"
 
 [[headers]]
   for = "/favicon-32x32.png"
   [headers.values]
-    Cache-Control = "public, max-age=3600"
+    Cache-Control = "public, max-age=2592000"
 
 [[headers]]
   for = "/favicon-48x48.png"
   [headers.values]
-    Cache-Control = "public, max-age=3600"
+    Cache-Control = "public, max-age=2592000"
 
 [[headers]]
   for = "/favicon-192x192.png"
   [headers.values]
-    Cache-Control = "public, max-age=3600"
+    Cache-Control = "public, max-age=2592000"
 
 [[headers]]
   for = "/icon-512.png"
   [headers.values]
-    Cache-Control = "public, max-age=3600"
+    Cache-Control = "public, max-age=2592000"
 
 # Every redirect below replaces a Kit-hosted URL on this domain (Spec0024
 # Part 6 inventory, verified live 2026-09-03). 301, permanent, and force so a
