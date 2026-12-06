@@ -327,3 +327,44 @@
   to = "https://atchisonacademy.com/free/cost-attribution-worksheet/?utm_source=sai-podcast&utm_medium=podcast&utm_campaign=evergreen&utm_content=worksheet"
   status = 302
   force = true
+
+# Three more house-ad paths (WEB podcast ads, 2026-12-06). Same rules as
+# above. /deeper goes straight to /subscribe/, not via /join: chaining would
+# swap in /join's sai-podcast tags, and blast-radius is the approved source.
+# /nine is never the EVERYNINE coupon link.
+
+[[redirects]]
+  from = "/assessment"
+  to = "https://leeatchison.com/ai-cost-assessment/?utm_source=sai-podcast&utm_medium=podcast&utm_campaign=evergreen&utm_content=assessment"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/assessment/"
+  to = "https://leeatchison.com/ai-cost-assessment/?utm_source=sai-podcast&utm_medium=podcast&utm_campaign=evergreen&utm_content=assessment"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/nine"
+  to = "https://atchisonacademy.com/courses/architecting-for-cost/every-nine/?utm_source=sai-podcast&utm_medium=podcast&utm_campaign=evergreen&utm_content=nine"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/nine/"
+  to = "https://atchisonacademy.com/courses/architecting-for-cost/every-nine/?utm_source=sai-podcast&utm_medium=podcast&utm_campaign=evergreen&utm_content=nine"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/deeper"
+  to = "https://softwarearchitectureinsights.com/subscribe/?utm_source=blast-radius&utm_medium=podcast&utm_campaign=evergreen&utm_content=deeper"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/deeper/"
+  to = "https://softwarearchitectureinsights.com/subscribe/?utm_source=blast-radius&utm_medium=podcast&utm_campaign=evergreen&utm_content=deeper"
+  status = 302
+  force = true
