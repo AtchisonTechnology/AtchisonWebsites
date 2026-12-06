@@ -1,5 +1,5 @@
 # Dev servers for every site. Each bin/dev starts its site on that site's
-# own dev port -- see Projects/services.md.
+# own dev port -- see README.md.
 leeatchison: LeeAtchison/bin/dev
 tsc: TheSoftwareConductor/bin/dev
 stosa: stosa/bin/dev
