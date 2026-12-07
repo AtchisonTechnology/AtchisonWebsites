@@ -25,11 +25,12 @@ description: >-
   </div>
 
   <%
-    # RSS and Spotify (WEB-46). Apple and Overcast wait until the show is live
-    # there. To add one, add a line here: ["Apple Podcasts", "https://..."].
+    # RSS, Spotify (WEB-46) and Apple Podcasts (WEB-48). Overcast waits until the
+    # show is live there. To add one, add a line here: ["Overcast", "https://..."].
     subscribe_links = [
       ["RSS", site.metadata.blastradius_rss_url],
       ["Listen on Spotify", "https://open.spotify.com/show/6TiwsvNX5WZ1Qk8L0RPzVs"],
+      ["Listen on Apple Podcasts", "https://podcasts.apple.com/us/podcast/blast-radius/id6844164277"],
     ].select { |_label, url| url.to_s != "" }
   %>
   <ul class="podcast-subscribe-buttons">
