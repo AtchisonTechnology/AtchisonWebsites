@@ -1,21 +1,15 @@
 ---
 title: "Why Does Our Cloud Bill Keep Growing?"
 order: 3
-lead_magnet:
-  name: "The Cost Attribution Worksheet"
-  pitch: "How much of your cloud bill can you explain? Take your five biggest line items and find the decision behind each one."
-  button: "Get the free worksheet"
-  url: "https://atchisonacademy.com/free/cost-attribution-worksheet/"
-  campaign: "cost-attribution-worksheet"
 description: >-
   Most cloud bills grow because nobody designed them. The three defaults
   behind the growth, and how to make cost a real requirement.
 ---
+Your cloud bill keeps growing because nobody designed it. Most of the growth comes from three defaults: servers sized for the busiest hour that never scale down, resources nobody turned off, and AI features that charge for every call. Treat cost the way you treat latency and availability. Give it a target and an owner, and know what one transaction costs.
+
 Finance asks the same question every quarter. Traffic is flat and revenue is flat, so why did the cloud bill go up again?
 
 Most engineering teams can't answer, because nobody on the team decided to spend more. The bill grew anyway.
-
-It grew because nobody designed it.
 
 Every line on a cloud invoice traces back to an architecture choice somebody made, or never got around to making. Make those choices on purpose and cost is something you can steer. Leave them to defaults and it piles up.
 

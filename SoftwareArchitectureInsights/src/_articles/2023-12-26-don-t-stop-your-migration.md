@@ -19,6 +19,7 @@ meta_description: Migrations get worse before they get better. Why giving up in 
 slug: don-t-stop-your-migration
 description: >
   Application migrations rarely deliver benefits in a straight line — there's a painful low point where effort has gone up but nothing feels better yet. A real story of a company that quit at the bottom of that valley, and why sticking it out pays off.
+questions: [cloud-migration-stalled]
 categories:
   - "Cloud Strategy & Economics"
 

@@ -19,6 +19,7 @@ meta_description: Cloud migration is risky for complex applications. Piecemeal m
 slug: managing-complexity-in-a-cloud-migration
 description: >
   Why complex applications make cloud migration risky, and how piecemeal (service-by-service) migration, chaos engineering, and static software-intelligence analysis reduce that risk before and after the move.
+questions: [cloud-migration-stalled]
 categories:
   - "Cloud Strategy & Economics"
   - "Scalability & System Design"
