@@ -26,7 +26,7 @@ npm run esbuild-dev        # Watch mode (development)
 ```
 
 **Dev port.** `16000`, set in `bin/dev` and `config/puma.rb` (`BRIDGETOWN_PORT`
-overrides it). See `../Projects/services.md` for every site's port.
+overrides it). See `../README.md` for every site's port.
 
 ## Architecture
 
