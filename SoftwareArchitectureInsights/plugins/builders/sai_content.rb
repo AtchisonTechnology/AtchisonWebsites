@@ -59,7 +59,7 @@ class Builders::SaiContent < SiteBuilder
     \s*
   /x
 
-  QUESTION_SITEMAP_PRIORITY = 0.7
+  QUESTION_SITEMAP_PRIORITY = 0.8 # same as articles (WEB-14)
   QUESTION_SITEMAP_CHANGEFREQ = "weekly".freeze
 
   VALID_CHANGEFREQ = %w[always hourly daily weekly monthly yearly never].freeze

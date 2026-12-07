@@ -155,6 +155,46 @@
   }
 %>
 <script type="application/ld+json"><%== JSON.pretty_generate(breadcrumb_ld) %></script>
+<%
+  # Q&A markup for question pages (WEB-14), the same FAQPage pattern the
+  # Academy uses (WEB-12): one Question (the page title) and its accepted
+  # Answer (the page's first paragraph, which is written to stand alone).
+  # The Article and breadcrumb records above stay. The first paragraph is
+  # the first body block that is plain prose (not a heading, list, quote,
+  # rule, code fence or raw HTML), reduced to plain text. If there is none
+  # the record is left out rather than emitted empty.
+  # By the time the layout renders, resource.content is usually HTML already,
+  # so take the first <p>. If it is still Markdown, take the first prose block.
+  body = resource.content.to_s.gsub("\r\n", "\n")
+  answer_block = if body =~ /<p[ >]/
+    body[/<p(?:\s[^>]*)?>(.*?)<\/p>/m, 1]
+  else
+    body.strip.split(/\n{2,}/).find do |block|
+      block.strip !~ /\A(?:#|>|[-*+]\s|\d+[.)]\s|-{3,}|\*{3,}|_{3,}|`{3}|~{3}|<|\||\{%|\{\{)/
+    end
+  end
+  answer_text = answer_block.to_s
+  unless body =~ /<p[ >]/
+    answer_text = answer_text
+      .gsub(/!\[([^\]]*)\]\([^)]*\)/, '\1')
+      .gsub(/\[([^\]]+)\]\([^)]*\)/, '\1')
+      .gsub(/(\*\*|__|\*|`|~~)/, "")
+  end
+  answer_text = CGI.unescapeHTML(answer_text.gsub(/<[^>]+>/, "")).gsub(/\s+/, " ").strip
+  question_name = strip_html(strip_newlines(resource.data.title.to_s))
+  if answer_text != "" && question_name != ""
+    qa_ld = {
+      "@context" => "https://schema.org",
+      "@type" => "FAQPage",
+      "mainEntity" => [{
+        "@type" => "Question",
+        "name" => question_name,
+        "acceptedAnswer" => { "@type" => "Answer", "text" => answer_text }
+      }]
+    }
+%>
+<script type="application/ld+json"><%== JSON.pretty_generate(qa_ld) %></script>
+<% end %>
 <% end %>
 
 <link rel="icon" href="<%= relative_url '/favicon.ico' %>" />
