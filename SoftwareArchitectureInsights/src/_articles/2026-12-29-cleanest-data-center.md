@@ -39,7 +39,7 @@ Building a data center has turned into a political fight. The utility says the s
 
 Some version of that meeting is happening all over the country.
 
-On September 21, Texas Governor Greg Abbott ordered the state's environmental regulator to stop issuing permits for new data centers. His reasons were water and the power grid. At least a dozen states filed data center moratorium bills this year.
+On September 21, Texas Governor Greg Abbott ordered the state's environmental regulator to stop issuing permits for new data centers. His reasons were water and the power grid. The pause was lifted in November, but the fight over water and power didn't go away. At least a dozen states filed data center moratorium bills this year.
 
 Power and cooling have always been the two hardest problems in running a data center. Now they are political problems too.
 
