@@ -4,7 +4,7 @@ subtitle: "Unlimited sun in, waste heat radiated out. No water, no grid, no neig
 author: "Lee Atchison"
 status: published
 created: 2026-09-22
-date: 2027-06-01
+date: 2026-12-29
 published_on:
 
 sai_url:
@@ -39,7 +39,7 @@ Building a data center has turned into a political fight. The utility says the s
 
 Some version of that meeting is happening all over the country.
 
-On September 21, Texas Governor Greg Abbott ordered the state's environmental regulator to stop issuing permits for new data centers. His reasons were water and the power grid. At least a dozen states filed data center moratorium bills this year.
+On September 21, Texas Governor Greg Abbott ordered the state's environmental regulator to stop issuing permits for new data centers. His reasons were water and the power grid. The pause was lifted in November, but the fight over water and power didn't go away. At least a dozen states filed data center moratorium bills this year.
 
 Power and cooling have always been the two hardest problems in running a data center. Now they are political problems too.
 
@@ -55,7 +55,7 @@ AI is forcing the issue, because AI racks draw far more power than the racks tha
 
 ## What Orbit Changes
 
-SpaceX, which acquired xAI earlier this year, wants to move the whole thing off the planet. In January it filed with the FCC for up to a million satellites built as orbital data centers. The first dedicated compute satellites, called AI1, are planned for late 2027, each designed for about 120 kilowatts of compute.
+SpaceX, which acquired xAI earlier this year, wants to move the whole thing off the planet. In January it filed with the FCC for up to a million satellites built as orbital data centers, a constellation it now calls Starmind. The first prototype compute satellites, called AI1, are planned for early 2027, each designed for about 120 kilowatts of compute.
 
 Start with power. Above the atmosphere, in the right orbit, there is no night.
 
