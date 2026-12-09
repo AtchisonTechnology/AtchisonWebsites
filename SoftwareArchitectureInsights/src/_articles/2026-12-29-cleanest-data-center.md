@@ -55,7 +55,7 @@ AI is forcing the issue, because AI racks draw far more power than the racks tha
 
 ## What Orbit Changes
 
-SpaceX, which acquired xAI earlier this year, wants to move the whole thing off the planet. In January it filed with the FCC for up to a million satellites built as orbital data centers. The first dedicated compute satellites, called AI1, are planned for late 2027, each designed for about 120 kilowatts of compute.
+SpaceX, which acquired xAI earlier this year, wants to move the whole thing off the planet. In January it filed with the FCC for up to a million satellites built as orbital data centers, a constellation it now calls Starmind. The first prototype compute satellites, called AI1, are planned for early 2027, each designed for about 120 kilowatts of compute.
 
 Start with power. Above the atmosphere, in the right orbit, there is no night.
 
