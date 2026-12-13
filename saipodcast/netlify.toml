@@ -15,8 +15,7 @@
 #   - Tags in the order utm_source, utm_medium, utm_campaign, utm_content.
 #   - Known paths come first; the catch-all /* is last. Netlify uses the
 #     first matching rule.
-#   - The incoming query string is dropped: `query = {}`-style matching is not
-#     used; the destination carries only the tags written here.
+#   - Incoming query strings: to be confirmed on the deploy preview (WEB-49).
 #   - Typed links forgive: Netlify matches a path with or without the trailing
 #     slash; case variants are listed explicitly where checked (see LINKS.md).
 
