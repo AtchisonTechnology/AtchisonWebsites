@@ -3,127 +3,65 @@ layout: page
 title: Choose your newsletters
 page_class: newsletters-page
 noindex: true
-description: Turn each newsletter on or off, one at a time.
-# PNW Ferry #1002. Reached from the "Choose your newsletters" button in every
-# SAI and Blast Radius email footer. The rows come from src/_data/newsletters.json
-# and are saved by netlify/functions/newsletters.mts. noindex: it is a
-# settings page, not content.
+description: Add a newsletter, or stop one and keep Software Architecture Insights.
+# PNW Ferry #1065 (replaces the #1002 version). Reached from the "Choose your
+# newsletters" link in every SAI and Blast Radius email footer. Static: no
+# server code, no Kit key. Turning one on is a plain Kit form (rows come from
+# src/_data/newsletters.json). Turning one off happens in Kit, from the email:
+# the "Stop these, keep SAI" footer link adds tag sbr-no-thanks and a Kit
+# automation removes SBR. The link then lands here with ?status=sbr-off (UTM
+# tags ride along), which only shows the confirmation line below. noindex: it
+# is a settings page.
 ---
 
-<noscript><p>This page needs JavaScript to save your choices.</p></noscript>
+<p id="nl-confirm" class="nl-status" role="status" aria-live="polite" hidden>
+  Got it. You'll keep getting Software Architecture Insights. Blast Radius
+  emails stop within a few minutes.
+</p>
 
-<p id="nl-status" class="nl-status" role="status" aria-live="polite"></p>
+<h2>Add a newsletter</h2>
+<p>Enter your email under the newsletter you want. Kit sends a note to confirm.</p>
 
-<ul id="nl-list" class="nl-list" hidden>
+<ul class="nl-list">
   <% site.data.newsletters["newsletters"].each do |n| %>
   <li class="nl-row" data-key="<%= n["key"] %>">
     <div class="nl-text">
       <strong><%= n["name"] %></strong>
       <span><%= n["line"] %></span>
     </div>
-    <button type="button" class="nl-switch" role="switch" aria-checked="false"
-            aria-label="<%= n["name"] %>"><span class="nl-switch-label">Off</span></button>
+    <div class="nl-form">
+      <% if n["form"] == "inline" %>
+        <%= render "kit_form", uid: site.metadata.kit_inline_form_uid %>
+      <% elsif n["kit_form_id"] %>
+        <%= render "free_signup_form",
+              form_id: n["kit_form_id"],
+              button: "Sign me up",
+              disclaimer: "Unsubscribe anytime.",
+              fathom_event: "newsletters-#{n["key"]}",
+              success_message: "Check your email to confirm." %>
+      <% else %>
+        <p class="nl-soon">Coming soon.</p>
+      <% end %>
+    </div>
   </li>
   <% end %>
 </ul>
 
-<p id="nl-nolink" class="nl-nolink" hidden>
-  To change your newsletters, open this page from the "Choose your newsletters"
-  button in one of our emails. Not subscribed yet?
-  <a href="<%= relative_url '/subscribe/' %>">Subscribe here</a>.
-</p>
-
-<p id="nl-footer" class="nl-footer" hidden>
-  <small>Want out of everything? Use the unsubscribe link at the bottom of any
-  email we send.</small>
-</p>
+<h2>Stop a newsletter</h2>
+<p>Use the link at the bottom of the email.</p>
+<p>Blast Radius only stops through that link in an email. Opening this page
+changes nothing.</p>
+<ul>
+  <li><strong>Stop Blast Radius, keep Software Architecture Insights:</strong>
+    click "Stop these, keep SAI" at the bottom of any Blast Radius email.
+    Blast Radius stops within a few minutes. You'll keep getting
+    Software Architecture Insights.</li>
+  <li><strong>Stop everything:</strong> click "Unsubscribe" at the bottom of
+    any email we send.</li>
+</ul>
 
 <script>
-(() => {
-  const $ = (id) => document.getElementById(id)
-  const status = $("nl-status"), listEl = $("nl-list")
-  const API = "/api/newsletters"
-
-  // Who: id and email from the email link. Keep them for reloads in this tab
-  // only, then take them out of the address bar so they are not copied,
-  // bookmarked or sent anywhere in a Referer header.
-  const q = new URLSearchParams(location.search)
-  let who = null
-  if (q.get("id") && q.get("e")) {
-    who = { id: q.get("id"), e: q.get("e") }
-    try { sessionStorage.setItem("nl-who", JSON.stringify(who)) } catch (_) {}
-  } else {
-    try { who = JSON.parse(sessionStorage.getItem("nl-who") || "null") } catch (_) {}
+  if (new URLSearchParams(location.search).get("status") === "sbr-off") {
+    document.getElementById("nl-confirm").hidden = false
   }
-  const off = q.get("off")
-  if (location.search) history.replaceState(null, "", location.pathname)
-
-  const say = (t, bad) => { status.textContent = t; status.classList.toggle("is-error", !!bad) }
-  const fail = () => say("Something went wrong saving that. Please try again in a minute.", true)
-
-  function draw(rows) {
-    for (const r of rows) {
-      const li = listEl.querySelector(`[data-key="${r.key}"]`)
-      if (!li) continue
-      const b = li.querySelector("button")
-      b.setAttribute("aria-checked", String(r.on))
-      b.querySelector(".nl-switch-label").textContent = r.on ? "On" : "Off"
-    }
-    listEl.hidden = false
-    $("nl-footer").hidden = false
-  }
-
-  async function post(key, on) {
-    const res = await fetch(API, {
-      method: "POST", headers: { "content-type": "application/json" },
-      body: JSON.stringify({ ...who, key, on }),
-    })
-    if (!res.ok) throw new Error(String(res.status))
-    return res.json()
-  }
-
-  const stillOn = (body, key) => {
-    const kept = body.newsletters.filter((r) => r.on && r.key !== key).map((r) => r.name)
-    return kept.length ? ` You still get ${kept.join(" and ")}.` : ""
-  }
-  function note(body, key, on) {
-    const row = body.newsletters.find((r) => r.key === key)
-    say(on ? row.on_message : `${row.off_message}${stillOn(body, key)}`)
-  }
-
-  async function start() {
-    if (!who) { $("nl-nolink").hidden = false; return }
-    say("Loading your choices…")
-    try {
-      const res = await fetch(`${API}?${new URLSearchParams(who)}`)
-      if (res.status === 403) { say(""); $("nl-nolink").hidden = false; return }
-      if (!res.ok) throw new Error(String(res.status))
-      let body = await res.json()
-      say("")
-      // One-click "Stop these" link: ?off=<key>. Done by this page load, not by
-      // a bare GET, so an email scanner that only fetches the link cannot
-      // switch anything off.
-      if (off && body.newsletters.some((r) => r.key === off && r.on)) {
-        body = await post(off, false)
-        draw(body.newsletters); note(body, off, false); return
-      }
-      draw(body.newsletters)
-      const r = off && body.newsletters.find((x) => x.key === off)
-      if (r) say(`${r.name} is already off.`)
-    } catch (_) { fail() }
-  }
-
-  listEl.addEventListener("click", async (e) => {
-    const b = e.target.closest("button.nl-switch"); if (!b) return
-    const key = b.closest("li").dataset.key
-    const on = b.getAttribute("aria-checked") !== "true"
-    b.disabled = true
-    try {
-      const body = await post(key, on)
-      draw(body.newsletters); note(body, key, on)
-    } catch (_) { fail() } finally { b.disabled = false }
-  })
-
-  start()
-})()
 </script>
