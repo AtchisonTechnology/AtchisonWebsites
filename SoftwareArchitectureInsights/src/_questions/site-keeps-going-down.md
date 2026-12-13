@@ -5,6 +5,8 @@ description: >-
   Repeat outages usually come from risks nobody counted. Planned downtime,
   services everyone calls critical, and single points of failure in people.
 ---
+Your site keeps going down because of risks nobody counted as risks. Planned maintenance is still downtime to your customers. When every service is called Tier 1, none of them gets enough. And some single points of failure are people and logins, not servers. Count your planned downtime, give each service a tier and one owning team, and look for the failure points that aren't on the diagram.
+
 The status page is green. Last month's postmortem is filed, and every action item is closed. Then a customer writes in to ask why the site was down again on Sunday night.
 
 Sunday night was the maintenance window. Nobody on the team counted it as an outage.

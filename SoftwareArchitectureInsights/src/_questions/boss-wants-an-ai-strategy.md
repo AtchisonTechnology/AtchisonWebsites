@@ -1,22 +1,15 @@
 ---
 title: "My Boss Wants an AI Strategy. Where Do I Start?"
 order: 5
-lead_magnet:
-  name: "AI Maturity Self-Check"
-  pitch: "Which level is your AI system really at? A one-page self-check."
-  button: "Get the free self-check"
-  # The SAI-site page (WEB-15). On-site, so it is linked untagged and needs
-  # no campaign.
-  url: "https://softwarearchitectureinsights.com/free/ai-maturity-self-check/"
 description: >-
   When leadership asks for an AI strategy, start with the business goal behind
   the request. Four questions to ask before anyone writes a line of code.
 ---
+When your boss asks for an AI strategy, start with the business goal behind the request, because it's rarely about AI. Ask what number they want to move, whether you have the data for it, whether something simpler would work, and who owns it after launch. Then write one page that turns "we need AI" into a decision they can make.
+
 Your manager forwards a link to a competitor's launch announcement. The message under it is one line. "We need an AI strategy. Can you put something together by Friday?"
 
 You are now the AI strategy person, and nobody asked whether you wanted the job.
-
-Start with the request itself, because it is rarely about AI.
 
 When leadership says "we need AI," they usually mean something else. We need to look innovative. We can't fall behind that competitor. Our support costs are too high. Customers keep asking for something we can't deliver.
 

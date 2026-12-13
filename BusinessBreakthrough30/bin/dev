@@ -2,7 +2,7 @@
 # Start this site's Bridgetown dev server on its dev port.
 #
 # Each site has its own fixed dev port so all of them can run at once
-# (see ../Projects/services.md). Set BRIDGETOWN_PORT to override it.
+# (see ../README.md). Set BRIDGETOWN_PORT to override it.
 set -euo pipefail
 
 cd "$(cd "$(dirname "$0")/.." && pwd)"

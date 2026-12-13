@@ -23,6 +23,7 @@ description: >
   moment a model depends on them. The context supply chain deserves the same
   rigor we learned to give service contracts, and it is where AI security
   actually lives.
+questions: [ai-feature-failing-in-production]
 categories:
   - "AI-Native Architecture"
   - "Security & Risk"

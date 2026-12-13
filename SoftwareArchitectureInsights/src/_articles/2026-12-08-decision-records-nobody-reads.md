@@ -5,10 +5,10 @@ author: "Lee Atchison"
 status: published
 created: 2026-11-20
 date: 2026-12-08
-published_on:
+published_on: 2026-12-08
 
-sai_url:
-email_sent:
+sai_url: https://softwarearchitectureinsights.com/posts/decision-records-nobody-reads
+email_sent: 2026-12-08
 linkedin_url:
 
 hero_image: decision-records-nobody-reads.png
