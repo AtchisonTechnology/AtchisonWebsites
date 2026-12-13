@@ -54,7 +54,7 @@ layout: default
   <% end %>
 
   <div class="article-body">
-    <%= yield %>
+    <%== with_book_card(yield, render("book_card")) %>
   </div>
 
   <footer class="article-bio">
