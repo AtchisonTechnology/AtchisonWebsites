@@ -15,9 +15,14 @@
 #   - Tags in the order utm_source, utm_medium, utm_campaign, utm_content.
 #   - Known paths come first; the catch-all /* is last. Netlify uses the
 #     first matching rule.
-#   - Incoming query strings: to be confirmed on the deploy preview (WEB-49).
+#   - Incoming query strings: confirmed on the deploy preview (WEB-49). A rule
+#     matches with any query string, and the redirect carries only the rule's
+#     own tags; the incoming query is dropped (/cost?utm_source=x gets the
+#     cost tags, not utm_source=x).
 #   - Typed links forgive: Netlify matches a path with or without the trailing
-#     slash; case variants are listed explicitly where checked (see LINKS.md).
+#     slash (/adventures/ works). Paths are case-sensitive, so /Adventures
+#     fell to the catch-all on the preview; case variants are listed
+#     explicitly (see LINKS.md).
 
 [build]
   publish = "public"
@@ -46,6 +51,13 @@
 # as leeatchison.com/adventures (WEB-26).
 [[redirects]]
   from = "/adventures"
+  to = "https://softwarearchitectureinsights.com/subscribe/?utm_source=adventures&utm_medium=podcast-guest&utm_campaign=visibility&utm_content=subscribe"
+  status = 302
+
+# Case variant: paths are case-sensitive, and /Adventures is likely when typed
+# from the show name. Same destination and tags as /adventures.
+[[redirects]]
+  from = "/Adventures"
   to = "https://softwarearchitectureinsights.com/subscribe/?utm_source=adventures&utm_medium=podcast-guest&utm_campaign=visibility&utm_content=subscribe"
   status = 302
 
