@@ -1,33 +1,42 @@
 <%
-  # Sign-up form for the Blast Radius digest and/or SAI (PNW Ferry #1035).
+  # Sign-up form for the Blast Radius digest and/or SAI (WEB-51).
   # Posts to the subscribe action in netlify/functions/newsletters.mts
-  # (/api/newsletters), which adds the Kit tags; it is not a Kit form.
+  # (/api/newsletters), which adds the Kit tags and the Kit form; it is not a
+  # Kit embed.
   #
   # Locals:
   #   mode      "blast": signs up for Blast Radius, with an "also get SAI" box
-  #             "both":  one box each for SAI and Blast Radius
+  #                      (unticked by default, for clean consent)
+  #             "both":  one box per newsletter, from src/_data/newsletters.json
   #   position  1, 2, ... when a page carries the form more than once
   #
-  # Field names (what the function reads): email, sai, sbr, website (hidden
-  # honeypot). Needs JavaScript; without it the noscript line points to the
-  # Kit form on the home page.
+  # Field names (what the function reads): email, first_name, sai, sbr,
+  # website (hidden honeypot). Needs JavaScript.
   pos = defined?(position) ? position : 1
   both = (mode == "both")
+  rows = site.data.newsletters["newsletters"]
 %>
 <form class="free-signup nl-signup" data-nl-signup data-mode="<%= mode %>" novalidate>
+  <% unless both %>
+    <p class="nl-signup-intro">Every Friday: the week's Blast Radius stories, with my take on each, in one short email. Free.</p>
+  <% end %>
   <div class="free-signup-row">
     <label class="sr-only" for="nl-email-<%= pos %>">Email address</label>
     <input id="nl-email-<%= pos %>" class="free-signup-email" type="email" name="email"
            placeholder="Your email address" autocomplete="email" required />
-    <button class="free-signup-button" type="submit"><%= both ? "Subscribe" : "Get Blast Radius" %></button>
+    <label class="sr-only" for="nl-first-<%= pos %>">First name (optional)</label>
+    <input id="nl-first-<%= pos %>" class="free-signup-email" type="text" name="first_name"
+           placeholder="First name (optional)" autocomplete="given-name" maxlength="100" />
+    <button class="free-signup-button" type="submit"><%= both ? "Subscribe" : "Get the Friday digest" %></button>
   </div>
   <div class="nl-signup-boxes">
     <% if both %>
-      <label><input type="checkbox" name="sai" checked /> Software Architecture Insights (Tuesdays)</label>
-      <label><input type="checkbox" name="sbr" /> Blast Radius (Fridays)</label>
+      <% rows.each do |n| %>
+        <label><input type="checkbox" name="<%= n["key"] %>" <%= "checked" if n["signup_default"] %> /> <%= n["signup_line"] %></label>
+      <% end %>
     <% else %>
       <input type="hidden" name="sbr" value="on" />
-      <label><input type="checkbox" name="sai" /> Also send me Software Architecture Insights (Tuesdays)</label>
+      <label><input type="checkbox" name="sai" /> Also send me Software Architecture Insights, Lee's weekly article</label>
     <% end %>
   </div>
   <div class="nl-honeypot" aria-hidden="true">
@@ -51,6 +60,7 @@
     const body = {
       action: "subscribe",
       email: f.email.value,
+      first_name: f.first_name.value,
       sai: !!(f.sai && f.sai.checked),
       sbr: !!(f.sbr && (f.sbr.type === "hidden" || f.sbr.checked)),
       website: f.website.value,
@@ -65,10 +75,18 @@
       })
       if (!res.ok) throw new Error(String(res.status))
       form.classList.add("is-done")
-      say("Almost done. Check your email for a message from us and confirm your address.", "success")
-      if (window.fathom) window.fathom.trackEvent("newsletter signup " + form.dataset.mode)
+      say("Check your email to confirm.", "success")
+      // Fathom events (WEB-51). No personal data.
+      const fa = window.fathom
+      if (fa) {
+        const blastPage = form.dataset.mode === "blast"
+        if (body.sbr && blastPage) fa.trackEvent("br-signup-blastradius-page")
+        if (body.sbr && !blastPage) fa.trackEvent("br-signup-subscribe-page")
+        if (body.sbr && body.sai) fa.trackEvent("sai-signup-with-br")
+      }
     } catch (_) {
-      say("Something went wrong. Please try again in a minute.", "error")
+      // Keep what was typed so the reader can just try again.
+      say("Something went wrong, please try again.", "error")
       btn.disabled = false
     }
   })

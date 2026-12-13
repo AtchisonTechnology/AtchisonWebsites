@@ -1642,3 +1642,6 @@ body.episode main {
 .nl-signup-boxes label { display: flex; align-items: center; gap: 0.5rem; cursor: pointer; }
 .nl-signup.is-done .nl-signup-boxes { display: none; }
 .nl-honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.nl-confirm { margin: 1rem 0 1.5rem; }
+.nl-confirm p { font-weight: 700; margin-bottom: 0.75rem; }
+.nl-signup-intro { margin: 0 0 0.75rem; }

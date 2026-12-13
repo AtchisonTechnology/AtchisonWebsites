@@ -47,6 +47,13 @@
   to = "https://atchisonacademy.com/free/cost-attribution-worksheet/?utm_source=sai-podcast&utm_medium=podcast&utm_campaign=evergreen&utm_content=worksheet"
   status = 302
 
+# Blast Radius digest sign-up (WEB-51): podcast post-roll ad and show notes,
+# used in Blast Radius episodes from Jan 1.
+[[redirects]]
+  from = "/blastradius"
+  to = "https://softwarearchitectureinsights.com/blastradius/?utm_source=blast-radius&utm_medium=podcast&utm_campaign=promo-br-newsletter-post-1&utm_content=subscribe"
+  status = 302
+
 # SAI house ads promo-assessment-mid-1 and promo-everynine-mid-1. Same
 # destinations as softwarearchitectureinsights.com /assessment and /nine (PR #95),
 # with sai-podcast tags. Capital-letter variants follow each rule.

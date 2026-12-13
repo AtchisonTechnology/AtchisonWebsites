@@ -14,6 +14,11 @@ description: Turn each newsletter on or off, one at a time.
 
 <p id="nl-status" class="nl-status" role="status" aria-live="polite"></p>
 
+<div id="nl-confirm" class="nl-confirm" hidden>
+  <p id="nl-confirm-text"></p>
+  <button type="button" id="nl-confirm-btn" class="free-signup-button"></button>
+</div>
+
 <ul id="nl-list" class="nl-list" hidden>
   <% site.data.newsletters["newsletters"].each do |n| %>
   <li class="nl-row" data-key="<%= n["key"] %>">
@@ -55,12 +60,30 @@ description: Turn each newsletter on or off, one at a time.
   } else {
     try { who = JSON.parse(sessionStorage.getItem("nl-who") || "null") } catch (_) {}
   }
-  const off = q.get("off")
+  // ?on=<key> / ?off=<key> from an email button: the page only ASKS. Nothing
+  // changes until the reader clicks (mail scanners fetch links).
+  const want = q.get("on") ? { key: q.get("on"), on: true } : q.get("off") ? { key: q.get("off"), on: false } : null
+  const source = q.get("utm_source") || ""
   // "No thanks, just SAI" (Dec 22 announcement): Kit's link action adds the
   // sbr-no-thanks tag, then lands here with ?from=nothanks. Confirm it worked
   // even when the link carries no id/email.
   const noThanks = q.get("from") === "nothanks"
-  if (location.search) history.replaceState(null, "", location.pathname)
+  // Take id and email out of the address bar, but keep utm_* so Fathom
+  // still sees where the reader came from.
+  if (location.search) {
+    const keep = new URLSearchParams()
+    for (const [k, v] of q) if (k.startsWith("utm_")) keep.set(k, v)
+    const qs = keep.toString()
+    history.replaceState(null, "", location.pathname + (qs ? `?${qs}` : ""))
+  }
+  const track = (name) => { try { if (window.fathom) window.fathom.trackEvent(name) } catch (_) {} }
+  // Fathom events: br-opt-out on any Blast Radius off; cross-* when a reader
+  // confirms an email ad button that carried the other newsletter's utm_source.
+  function trackChange(key, on, fromConfirm) {
+    if (key === "sbr" && !on) track("br-opt-out")
+    if (fromConfirm && on && key === "sbr" && source === "sai-email") track("cross-sai-to-br")
+    if (fromConfirm && on && key === "sai" && source === "sbr-email") track("cross-br-to-sai")
+  }
 
   const say = (t, bad) => { status.textContent = t; status.classList.toggle("is-error", !!bad) }
   const fail = () => say("Something went wrong saving that. Please try again in a minute.", true)
@@ -108,16 +131,23 @@ description: Turn each newsletter on or off, one at a time.
       if (!res.ok) throw new Error(String(res.status))
       let body = await res.json()
       say("")
-      // One-click "Stop these" link: ?off=<key>. Done by this page load, not by
-      // a bare GET, so an email scanner that only fetches the link cannot
-      // switch anything off.
-      if (off && body.newsletters.some((r) => r.key === off && r.on)) {
-        body = await post(off, false)
-        draw(body.newsletters); note(body, off, false); return
-      }
       draw(body.newsletters)
-      const r = off && body.newsletters.find((x) => x.key === off)
-      if (r) say(`${r.name} is already off.`)
+      const r = want && body.newsletters.find((x) => x.key === want.key)
+      if (!r) return
+      if (r.on === want.on) { say(`${r.name} is already ${want.on ? "on" : "off"}.`); return }
+      // Ask, and wait for the click.
+      $("nl-confirm-text").textContent = (want.on ? r.confirm_on : r.confirm_off) || `${want.on ? "Add" : "Stop"} ${r.name}?`
+      $("nl-confirm-btn").textContent = want.on ? "Yes, add it" : "Yes, stop it"
+      $("nl-confirm").hidden = false
+      $("nl-confirm-btn").onclick = async () => {
+        const btn = $("nl-confirm-btn"); btn.disabled = true
+        try {
+          const done = await post(r.key, want.on)
+          $("nl-confirm").hidden = true
+          draw(done.newsletters); note(done, r.key, want.on)
+          trackChange(r.key, want.on, true)
+        } catch (_) { fail(); btn.disabled = false }
+      }
     } catch (_) { fail() }
   }
 
@@ -129,6 +159,8 @@ description: Turn each newsletter on or off, one at a time.
     try {
       const body = await post(key, on)
       draw(body.newsletters); note(body, key, on)
+      $("nl-confirm").hidden = true
+      trackChange(key, on, false)
     } catch (_) { fail() } finally { b.disabled = false }
   })
 
