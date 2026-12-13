@@ -49,10 +49,11 @@
   to = "https://softwarearchitectureinsights.com/subscribe/?utm_source=adventures&utm_medium=podcast-guest&utm_campaign=visibility&utm_content=subscribe"
   status = 302
 
-# Catch-all: any unknown path goes to the SAI home page. Keep LAST.
+# Catch-all: the bare domain (/) and any unknown path go to the SAI podcast
+# page. Keep LAST. (There is no index.html, so / reaches this rule.)
 [[redirects]]
   from = "/*"
-  to = "https://softwarearchitectureinsights.com/?utm_source=sai-podcast&utm_medium=podcast&utm_campaign=evergreen&utm_content=catchall"
+  to = "https://softwarearchitectureinsights.com/podcast/?utm_source=sai-podcast&utm_medium=podcast&utm_campaign=evergreen&utm_content=catchall"
   status = 302
 
 [[headers]]
