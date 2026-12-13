@@ -1556,3 +1556,26 @@ body.episode main {
   .free-signup-row { flex-direction: column; }
   .free-signup-button { width: 100%; }
 }
+
+/* ---------------------------------------------------------------- */
+/* Newsletter choices (/newsletters/, PNW Ferry #1002)               */
+/* ---------------------------------------------------------------- */
+
+.nl-list { list-style: none; margin: 1.5rem 0; padding: 0; }
+.nl-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 1rem 0; border-bottom: 1px solid var(--rule);
+}
+.nl-text { display: flex; flex-direction: column; gap: 0.25rem; }
+.nl-text span { color: var(--stone-600); }
+.nl-switch {
+  flex: none; min-width: 5rem; padding: 0.5rem 1rem; border-radius: 999px;
+  border: 2px solid var(--steel); background: var(--card); color: var(--steel);
+  font: inherit; font-weight: 700; cursor: pointer;
+}
+.nl-switch[aria-checked="true"] { background: var(--brand-blue); border-color: var(--brand-blue); color: #fff; }
+.nl-switch:disabled { opacity: 0.6; cursor: wait; }
+.nl-switch:focus-visible { outline: 3px solid var(--brand-cyan); outline-offset: 2px; }
+.nl-status { min-height: 1.5rem; font-weight: 700; color: var(--success); }
+.nl-status.is-error { color: var(--error); }
+.nl-footer { margin-top: 2rem; color: var(--stone-600); }
