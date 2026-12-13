@@ -9,8 +9,9 @@ description: Add a newsletter, or stop one and keep Software Architecture Insigh
 # server code, no Kit key. Turning one on is a plain Kit form (rows come from
 # src/_data/newsletters.json). Turning one off happens in Kit, from the email:
 # the "Stop these, keep SAI" footer link adds tag sbr-no-thanks and a Kit
-# automation removes SBR. The link then lands here with ?from=nothanks, which
-# only shows the confirmation line below. noindex: it is a settings page.
+# automation removes SBR. The link then lands here with ?status=sbr-off (UTM
+# tags ride along), which only shows the confirmation line below. noindex: it
+# is a settings page.
 ---
 
 <p id="nl-confirm" class="nl-status" role="status" aria-live="polite" hidden>
@@ -48,6 +49,8 @@ description: Add a newsletter, or stop one and keep Software Architecture Insigh
 
 <h2>Stop a newsletter</h2>
 <p>Use the link at the bottom of the email.</p>
+<p>Blast Radius only stops through that link in an email. Opening this page
+changes nothing.</p>
 <ul>
   <li><strong>Stop Blast Radius, keep Software Architecture Insights:</strong>
     click "Stop these, keep SAI" at the bottom of any Blast Radius email.
@@ -58,7 +61,7 @@ description: Add a newsletter, or stop one and keep Software Architecture Insigh
 </ul>
 
 <script>
-  if (new URLSearchParams(location.search).get("from") === "nothanks") {
+  if (new URLSearchParams(location.search).get("status") === "sbr-off") {
     document.getElementById("nl-confirm").hidden = false
   }
 </script>
