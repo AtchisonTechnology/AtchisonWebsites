@@ -19,6 +19,7 @@ development process:
 | `AtchisonAcademy` | Atchison Academy | atchisonacademy.com |
 | `SoftwareArchitectureInsights` | Software Architecture Insights (weekly newsletter site; email stays on Kit; does not join `shared/`) | softwarearchitectureinsights.com |
 | `Orcarra` | Orcarra demand-test page (one page, its own look; no link to Lee's sites; does not join `shared/`) | orcarra.com |
+| `saipodcast` | Short-link domain (redirect-only, no pages, no build; `LINKS.md` registry; does not join `shared/`) | saipodcast.com |
 
 Each site has its own `CLAUDE.md` with its architecture, layouts, CSS tokens,
 and content conventions. **Read the site's own CLAUDE.md before changing
