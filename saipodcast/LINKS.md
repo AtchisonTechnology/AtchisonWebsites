@@ -1,0 +1,22 @@
+# saipodcast.com link registry
+
+Every link on saipodcast.com, one row per path. Lee asks what a link is for; Leo answers from this file.
+
+## How to add a link
+
+1. Add the redirect to `netlify.toml` (302, tags in the order source, medium, campaign, content).
+2. Add its row here.
+3. Same pull request. A link never exists without its entry.
+
+Rules: paths are never reused. A retired path stays in this file, marked retired with the date. Tags for talks, books, courses and QR codes are agreed with Lee first. Blast Radius paths use `utm_source=blast-radius`.
+
+Tags are written `source / medium / campaign / content`.
+
+| Path | Destination | Tags | Date created | Created for | Where used |
+| -- | -- | -- | -- | -- | -- |
+| `/subscribe` | `https://softwarearchitectureinsights.com/subscribe/` | `sai-podcast` / `podcast` / `evergreen` / `subscribe` | 2026-12-13 | Subscribe link for the SAI podcast | SAI podcast house ads (see `Software Architecture Insights/Podcast/Ads/Campaigns.md`) and anywhere Lee says a link aloud |
+| `/academy` | `https://atchisonacademy.com/` | `sai-podcast` / `podcast` / `evergreen` / `academy` | 2026-12-13 | Atchison Academy home | SAI podcast house ads (see `Software Architecture Insights/Podcast/Ads/Campaigns.md`) and anywhere Lee says a link aloud |
+| `/cost` | `https://atchisonacademy.com/courses/architecting-for-cost/` | `sai-podcast` / `podcast` / `evergreen` / `cost` | 2026-12-13 | Architecting for Cost course | SAI podcast house ads (see `Software Architecture Insights/Podcast/Ads/Campaigns.md`) and anywhere Lee says a link aloud |
+| `/worksheet` | `https://atchisonacademy.com/free/cost-attribution-worksheet/` | `sai-podcast` / `podcast` / `evergreen` / `worksheet` | 2026-12-13 | Cost Attribution Worksheet | SAI podcast house ads (see `Software Architecture Insights/Podcast/Ads/Campaigns.md`) and anywhere Lee says a link aloud |
+| `/adventures` | `https://softwarearchitectureinsights.com/subscribe/` | `adventures` / `podcast-guest` / `visibility` / `subscribe` | 2026-12-13 | Lee's guest spot on Adventures in DevOps; same as leeatchison.com/adventures | Adventures in DevOps, recorded Tue Dec 15, 2026, air date not yet known |
+| `/*` (catch-all) | `https://softwarearchitectureinsights.com/` | `sai-podcast` / `podcast` / `evergreen` / `catchall` | 2026-12-13 | Any unknown or mistyped path lands on the SAI home page | Not a link to say; safety net |
