@@ -1,0 +1,60 @@
+---
+layout: none
+permalink: /llms.txt
+sitemap_exclude: true
+---
+<%
+  # llms.txt for AI tools (WEB-13, SAI only). Built from the site's own
+  # collections, so it can't go stale. By the time this renders,
+  # plugins/builders/sai_content.rb has already dropped future-dated articles
+  # and not-yet-live questions from a production build, so only what is
+  # actually published is listed. Absolute URLs throughout.
+  one_line = ->(text) { text.to_s.gsub(/\s+/, " ").strip }
+  link = ->(title, path, desc) do
+    line = "- [#{one_line.(title).gsub(/[\[\]]/, "")}](#{site.config.url}#{path})"
+    line += ": #{one_line.(desc)}" unless one_line.(desc).empty?
+    line
+  end
+
+  questions = site.collections.questions.resources.sort_by { |q| q.data.order || 999 }
+  articles = site.collections.articles.resources.sort_by { |r| r.data.date.to_s }.reverse
+  series_labels = articles.map { |r| r.data.series }.compact.uniq
+  series_list = site.data.series.select { |s| series_labels.include?(s["label"]) }.sort_by { |s| s["order"] || 999 }
+-%>
+# <%== site.metadata.title %>
+
+> <%== one_line.(site.metadata.description) %>
+
+Written by Lee Atchison. A new article is published every Tuesday.
+<% if questions.any? %>
+
+## Questions
+
+Short answers to the problems architects and engineering leaders run into, each with the articles that go deeper.
+
+<% questions.each do |q| %>
+<%== link.(q.data.title, q.relative_url, q.data.description) %>
+<% end %>
+<% end %>
+<% if series_list.any? %>
+
+## Series
+
+<% series_list.each do |s| %>
+<%== link.(s["label"], "/series/#{s["key"]}/", s["description"]) %>
+<% end %>
+<% end %>
+
+## Articles
+
+<% articles.each do |a| %>
+<%== link.(a.data.title, a.relative_url, a.data.meta_description || a.data.subtitle) %>
+<% end %>
+
+## Other
+
+- [Questions index](<%= site.config.url %>/questions/)
+- [All articles](<%= site.config.url %>/posts/)
+- [About Lee Atchison](<%= site.config.url %>/about/)
+- [Podcast](<%= site.config.url %>/podcast/)
+- [Sitemap](<%= site.config.url %>/sitemap.xml)

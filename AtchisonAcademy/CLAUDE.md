@@ -26,7 +26,7 @@ npm run esbuild-dev        # Watch mode (development)
 ```
 
 **Dev port.** `16000`, set in `bin/dev` and `config/puma.rb` (`BRIDGETOWN_PORT`
-overrides it). See `../Projects/services.md` for every site's port.
+overrides it). See `../README.md` for every site's port.
 
 ## Architecture
 
@@ -236,7 +236,7 @@ with the same two keys.
 
 **Offer file — `src/_offers/<product>-<offer-slug>.md`.** Required: `product`,
 `permalink`, `price`, `buy_url` (the coupon link). Optional overrides:
-`headline`, `intro` (a callout under the headline, replacing the pitch), `buy_label`, `ends_at` and
+`headline`, `intro` (a callout under the headline, replacing the pitch), `buy_label`, `opens_at`, `ends_at` and
 `redirect_at` (timestamps with a UTC offset), `show_end`, `end_line` (replaces
 the generated "Ends Sunday, November 22 at midnight Pacific"),
 `utm_campaign`, `extra_sections` (partials inserted before the price section),
@@ -292,12 +292,25 @@ Netlify serves an existing file over an unforced rule. The server rule only
 appears at the next deploy after `redirect_at`, so deploy that day.
 `netlify.toml` still has no `[[redirects]]`; Netlify reads `_redirects` first.
 
+**Before an offer opens** (WEB-45). `opens_at` makes an offer safe to merge
+early: until then `offer_state` is `upcoming` (so `current_offer` skips it),
+and the in-page redirect sends visitors to the sales page. There is
+deliberately **no server rule** for this: a forced 302 written at build time
+would keep the page closed after it opens, until the next deploy. On a Netlify
+deploy preview only, `?preview` in the URL skips the pre-open redirect so the
+page can be checked; production ignores it.
+
 **Buy buttons.** `src/_partials/sales/_buy.erb`. Each is
 `<a class="btn btn-buy" data-buy data-commerce>`:
 
-- `data-commerce` plus Kit's `commerce.js` (loaded once by `_page.erb`) opens
-  Kit's checkout as an overlay on the page, the same embed as
-  SoftwareArchitectureInsights' `donate.erb`.
+- `data-commerce` plus Kit's `commerce.js` opens Kit's checkout as an
+  overlay on the page, the same embed as SoftwareArchitectureInsights'
+  `donate.erb`. On sales and offer pages, `_page.erb` only names the script
+  (`data-kit-commerce-src`), and `index.js` adds it on the first scroll,
+  touch or key, or hover or focus on a Buy link (WEB-41): `commerce.js`
+  preloads a checkout frame per Buy link, which pulls in Stripe and
+  hCaptcha, over 10 s of phone blocking time at page open. Before it loads,
+  a Buy link is a plain link to the Kit product page.
 - The href carries
   `utm_source=atchisonacademy&utm_medium=web[&utm_campaign=<offer's>]&utm_content=<hero|price|footer>`,
   appended with `&` when the coupon link already has a query string.

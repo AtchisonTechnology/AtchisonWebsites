@@ -14,8 +14,8 @@
 #
 # At `:site, :post_read` this builder validates every offer and fails the
 # build with a readable message if one is wrong, marks every offer noindex
-# and sitemap-excluded, computes its `offer_state` (`active`/`ended`) from
-# `redirect_at`, and drops hidden offers. It runs at high priority so it sees
+# and sitemap-excluded, computes its `offer_state` (`upcoming`/`active`/
+# `ended`) from `opens_at` and `redirect_at`, and drops hidden offers. It runs at high priority so it sees
 # each product's sales page before `shared_content.rb` drops hidden courses —
 # an offer inherits its sales page's hidden state.
 require "uri"
@@ -207,8 +207,23 @@ class Builders::Offers < SiteBuilder
       raise "#{where}: redirect_at (#{redirect_at}) is earlier than ends_at (#{ends_at})"
     end
 
+    # Rule 7 (WEB-45): an offer may open later than its merge. Before
+    # `opens_at`, the page sends visitors to the sales page, in the page only
+    # (see offer.erb and index.js). No server rule: a forced 302 written now
+    # would keep the page closed after it opens, until the next deploy.
+    opens_at = time_or_nil!(where, data, :opens_at)
+    if opens_at && (ends_at || redirect_at) && opens_at >= (ends_at || redirect_at)
+      raise "#{where}: opens_at (#{opens_at}) must be earlier than ends_at and redirect_at"
+    end
+
+    data.opens_at = opens_at
     data.redirect_at = redirect_at
-    data.offer_state = redirect_at && Time.now >= redirect_at ? "ended" : "active"
+    now = Time.now
+    data.offer_state =
+      if redirect_at && now >= redirect_at then "ended"
+      elsif opens_at && now < opens_at then "upcoming"
+      else "active"
+      end
 
     # Always unlisted. No opt-out.
     data.noindex = true
