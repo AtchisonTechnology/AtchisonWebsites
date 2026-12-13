@@ -1,0 +1,76 @@
+<%
+  # Sign-up form for the Blast Radius digest and/or SAI (PNW Ferry #1035).
+  # Posts to the subscribe action in netlify/functions/newsletters.mts
+  # (/api/newsletters), which adds the Kit tags; it is not a Kit form.
+  #
+  # Locals:
+  #   mode      "blast": signs up for Blast Radius, with an "also get SAI" box
+  #             "both":  one box each for SAI and Blast Radius
+  #   position  1, 2, ... when a page carries the form more than once
+  #
+  # Field names (what the function reads): email, sai, sbr, website (hidden
+  # honeypot). Needs JavaScript; without it the noscript line points to the
+  # Kit form on the home page.
+  pos = defined?(position) ? position : 1
+  both = (mode == "both")
+%>
+<form class="free-signup nl-signup" data-nl-signup data-mode="<%= mode %>" novalidate>
+  <div class="free-signup-row">
+    <label class="sr-only" for="nl-email-<%= pos %>">Email address</label>
+    <input id="nl-email-<%= pos %>" class="free-signup-email" type="email" name="email"
+           placeholder="Your email address" autocomplete="email" required />
+    <button class="free-signup-button" type="submit"><%= both ? "Subscribe" : "Get Blast Radius" %></button>
+  </div>
+  <div class="nl-signup-boxes">
+    <% if both %>
+      <label><input type="checkbox" name="sai" checked /> Software Architecture Insights (Tuesdays)</label>
+      <label><input type="checkbox" name="sbr" /> Blast Radius (Fridays)</label>
+    <% else %>
+      <input type="hidden" name="sbr" value="on" />
+      <label><input type="checkbox" name="sai" /> Also send me Software Architecture Insights (Tuesdays)</label>
+    <% end %>
+  </div>
+  <div class="nl-honeypot" aria-hidden="true">
+    <label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+  </div>
+  <p class="free-signup-status" role="status" aria-live="polite"></p>
+  <noscript><p>This form needs JavaScript. You can also <a href="<%= relative_url '/' %>">subscribe to Software Architecture Insights from the home page</a>.</p></noscript>
+</form>
+<script>
+(() => {
+  if (window.__nlSignup) return
+  window.__nlSignup = true
+  document.addEventListener("submit", async (ev) => {
+    const form = ev.target.closest && ev.target.closest("form[data-nl-signup]")
+    if (!form) return
+    ev.preventDefault()
+    const status = form.querySelector(".free-signup-status")
+    const btn = form.querySelector("button[type=submit]")
+    const say = (t, kind) => { status.textContent = t; status.dataset.kind = kind }
+    const f = form.elements
+    const body = {
+      action: "subscribe",
+      email: f.email.value,
+      sai: !!(f.sai && f.sai.checked),
+      sbr: !!(f.sbr && (f.sbr.type === "hidden" || f.sbr.checked)),
+      website: f.website.value,
+    }
+    if (!f.email.value || !f.email.checkValidity()) return say("Please enter a valid email address.", "error")
+    if (!body.sai && !body.sbr) return say("Pick at least one newsletter.", "error")
+    btn.disabled = true
+    say("Signing you up…", "")
+    try {
+      const res = await fetch("/api/newsletters", {
+        method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body),
+      })
+      if (!res.ok) throw new Error(String(res.status))
+      form.classList.add("is-done")
+      say("Almost done. Check your email for a message from us and confirm your address.", "success")
+      if (window.fathom) window.fathom.trackEvent("newsletter signup " + form.dataset.mode)
+    } catch (_) {
+      say("Something went wrong. Please try again in a minute.", "error")
+      btn.disabled = false
+    }
+  })
+})()
+</script>

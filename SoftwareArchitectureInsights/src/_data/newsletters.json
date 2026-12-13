@@ -1,5 +1,10 @@
 {
   "_comment": "The one list of newsletters. The /newsletters/ page and netlify/functions/newsletters.mts both read this file. Adding a newsletter = add one row here (a Kit tag and a line). The function only ever touches tag IDs listed here. Never add the AI/ligned tag (Lee, 2026-12-13).",
+  "subscribe": {
+    "_comment": "Used by the subscribe action (PNW Ferry #1035). form_uid is the Kit inline form's uid (same as kit_inline_form_uid in site_metadata.yml); the function looks up its numeric id so a new sign-up is also added to that form (Kit sends the confirmation email). no_auto_sai_tag_id: Kit's New Subscriber automation adds SAI after 5 minutes unless the person has this tag; it removes the tag and stops. Every sign-up that does not tick SAI must carry it.",
+    "form_uid": "c448363077",
+    "no_auto_sai_tag_id": 22555610
+  },
   "newsletters": [
     {
       "key": "sai",

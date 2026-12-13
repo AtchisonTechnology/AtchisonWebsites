@@ -56,6 +56,10 @@ description: Turn each newsletter on or off, one at a time.
     try { who = JSON.parse(sessionStorage.getItem("nl-who") || "null") } catch (_) {}
   }
   const off = q.get("off")
+  // "No thanks, just SAI" (Dec 22 announcement): Kit's link action adds the
+  // sbr-no-thanks tag, then lands here with ?from=nothanks. Confirm it worked
+  // even when the link carries no id/email.
+  const noThanks = q.get("from") === "nothanks"
   if (location.search) history.replaceState(null, "", location.pathname)
 
   const say = (t, bad) => { status.textContent = t; status.classList.toggle("is-error", !!bad) }
@@ -92,8 +96,12 @@ description: Turn each newsletter on or off, one at a time.
   }
 
   async function start() {
-    if (!who) { $("nl-nolink").hidden = false; return }
-    say("Loading your choices…")
+    if (!who) {
+      if (noThanks) say("Got it. You'll keep getting Software Architecture Insights, and no Blast Radius emails.")
+      else $("nl-nolink").hidden = false
+      return
+    }
+    say(noThanks ? "Got it. You'll keep getting Software Architecture Insights, and no Blast Radius emails." : "Loading your choices…")
     try {
       const res = await fetch(`${API}?${new URLSearchParams(who)}`)
       if (res.status === 403) { say(""); $("nl-nolink").hidden = false; return }

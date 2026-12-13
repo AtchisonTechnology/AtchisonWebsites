@@ -1579,3 +1579,9 @@ body.episode main {
 .nl-status { min-height: 1.5rem; font-weight: 700; color: var(--success); }
 .nl-status.is-error { color: var(--error); }
 .nl-footer { margin-top: 2rem; color: var(--stone-600); }
+
+/* Sign-up form for Blast Radius / SAI (/blastradius/, /subscribe/, #1035) */
+.nl-signup-boxes { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.75rem; }
+.nl-signup-boxes label { display: flex; align-items: center; gap: 0.5rem; cursor: pointer; }
+.nl-signup.is-done .nl-signup-boxes { display: none; }
+.nl-honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
