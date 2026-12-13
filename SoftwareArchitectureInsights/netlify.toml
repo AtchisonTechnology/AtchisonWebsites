@@ -71,20 +71,6 @@
     # what a returning reader actually sees, and this site publishes weekly.
     Cache-Control = "public, max-age=3600, s-max-age=604800"
 
-# The newsletter choices page (PNW Ferry #1002). Its address carries the
-# reader's Kit id and email from the email link; the page removes them from the
-# address bar on load, and these headers stop them leaving in a Referer header.
-[[headers]]
-  for = "/newsletters/*"
-  [headers.values]
-    Referrer-Policy = "no-referrer"
-
-[[headers]]
-  for = "/api/newsletters"
-  [headers.values]
-    Referrer-Policy = "no-referrer"
-    Cache-Control = "no-store"
-
 # esbuild's CSS and JS output (and anything it bundles, such as fonts). Each
 # file name carries a content hash (index.S3N7ETO4.css), so a changed file is
 # a new URL and the old copy can be cached for a year without going stale.

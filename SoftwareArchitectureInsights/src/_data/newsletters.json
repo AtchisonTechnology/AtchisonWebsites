@@ -1,22 +1,17 @@
 {
-  "_comment": "The one list of newsletters. The /newsletters/ page and netlify/functions/newsletters.mts both read this file. Adding a newsletter = add one row here (a Kit tag and a line). The function only ever touches tag IDs listed here. Never add the AI/ligned tag (Lee, 2026-12-13).",
+  "_comment": "The one list of newsletters the /newsletters/ page shows. No server code and no Kit key: turning one on is a plain Kit form. Set form to inline to use kit_inline_form_uid (site_metadata.yml), or put a numeric Kit form ID in kit_form_id (drawn by _free_signup_form.erb). A row with neither shows Coming soon. Never add the AI/ligned newsletter (Lee, 2026-12-13).",
   "newsletters": [
     {
       "key": "sai",
       "name": "Software Architecture Insights",
       "line": "Tuesdays. One architecture article a week.",
-      "tag_id": 3586597,
-      "on_message": "You'll get Software Architecture Insights on Tuesdays.",
-      "off_message": "Software Architecture Insights stopped."
+      "form": "inline"
     },
     {
       "key": "sbr",
       "name": "Blast Radius",
       "line": "Fridays. The week's Blast Radius stories and Lee's take.",
-      "tag_id": 27328204,
-      "on_message": "You'll get Blast Radius on Fridays.",
-      "off_message": "Blast Radius stopped.",
-      "on_remove_tag_names": ["sbr-no-thanks"]
+      "kit_form_id": null
     }
   ]
 }
