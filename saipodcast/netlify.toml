@@ -47,6 +47,29 @@
   to = "https://atchisonacademy.com/free/cost-attribution-worksheet/?utm_source=sai-podcast&utm_medium=podcast&utm_campaign=evergreen&utm_content=worksheet"
   status = 302
 
+# SAI house ads promo-assessment-mid-1 and promo-everynine-mid-1. Same
+# destinations as softwarearchitectureinsights.com /assessment and /nine (PR #95),
+# with sai-podcast tags. Capital-letter variants follow each rule.
+[[redirects]]
+  from = "/assessment"
+  to = "https://leeatchison.com/ai-cost-assessment/?utm_source=sai-podcast&utm_medium=podcast&utm_campaign=evergreen&utm_content=assessment"
+  status = 302
+
+[[redirects]]
+  from = "/Assessment"
+  to = "https://leeatchison.com/ai-cost-assessment/?utm_source=sai-podcast&utm_medium=podcast&utm_campaign=evergreen&utm_content=assessment"
+  status = 302
+
+[[redirects]]
+  from = "/nine"
+  to = "https://atchisonacademy.com/courses/architecting-for-cost/every-nine/?utm_source=sai-podcast&utm_medium=podcast&utm_campaign=evergreen&utm_content=nine"
+  status = 302
+
+[[redirects]]
+  from = "/Nine"
+  to = "https://atchisonacademy.com/courses/architecting-for-cost/every-nine/?utm_source=sai-podcast&utm_medium=podcast&utm_campaign=evergreen&utm_content=nine"
+  status = 302
+
 # Adventures in DevOps, recording Tue Dec 15, 2026. Same destination and tags
 # as leeatchison.com/adventures (WEB-26).
 [[redirects]]
