@@ -1608,6 +1608,26 @@ body.episode main {
   margin: 1rem 0 1.5rem;
 }
 
+/* Blast Radius / SAI sign-up (WEB-51): the line above the email box and the
+   newsletter checkboxes under it. */
+.newsletter-signup-line {
+  margin: 0 0 0.75rem;
+}
+
+.newsletter-signup-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin: 0.6rem 0 0;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.newsletter-signup-check input {
+  margin-top: 0.25rem;
+  flex: 0 0 auto;
+}
+
 @media (max-width: 480px) {
   .free-hero h1 { font-size: 1.9rem; }
   .free-signup-row { flex-direction: column; }
