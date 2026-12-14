@@ -84,6 +84,13 @@
   to = "https://softwarearchitectureinsights.com/subscribe/?utm_source=adventures&utm_medium=podcast-guest&utm_campaign=visibility&utm_content=subscribe"
   status = 302
 
+# Blast Radius digest sign-up, for the post-roll ad and show notes (WEB-51).
+# Blast Radius paths use utm_source=blast-radius.
+[[redirects]]
+  from = "/blastradius"
+  to = "https://softwarearchitectureinsights.com/blastradius/?utm_source=blast-radius&utm_medium=podcast&utm_campaign=promo-br-newsletter-post-1&utm_content=subscribe"
+  status = 302
+
 # Catch-all: the bare domain (/) and any unknown path go to the SAI podcast
 # page. Keep LAST. (There is no index.html, so / reaches this rule.)
 [[redirects]]

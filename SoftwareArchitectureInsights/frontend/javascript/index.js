@@ -57,6 +57,36 @@ document.addEventListener("DOMContentLoaded", () => {
 // plain form post so the signup still goes through and Kit shows its own
 // page (AGENT-1059 follow-up to WEB-34: the Cascadras form here got HTTP
 // 200 with no subscriber and showed an error, so the signup was lost).
+// Which Kit form and Fathom events a Blast Radius / SAI sign-up uses
+// (src/_partials/_newsletter_signup.erb). /blastradius/ always wants Blast
+// Radius; its one box adds SAI. /subscribe/ has a box per newsletter.
+function pickNewsletterForm(form) {
+  const ids = {
+    brOnly: form.dataset.formBrOnly,
+    brSai: form.dataset.formBrSai,
+    saiOnly: form.dataset.formSaiOnly,
+  }
+  const ticked = (key) => !!form.querySelector(`input[data-pick=${key}]`)?.checked
+  const onBlastRadiusPage = form.dataset.newsletterSignup === "blastradius"
+  const sai = ticked("sai")
+  const br = onBlastRadiusPage || ticked("br")
+
+  if (!br && !sai) return { error: "Pick at least one newsletter." }
+  const unavailable = { error: "Sign-up isn't available right now. Please try again later." }
+
+  if (br && sai) {
+    if (!ids.brSai) return unavailable
+    const events = [onBlastRadiusPage ? "br-signup-blastradius-page" : "br-signup-subscribe-page", "sai-signup-with-br"]
+    return { id: ids.brSai, events }
+  }
+  if (br) {
+    if (!ids.brOnly) return unavailable
+    return { id: ids.brOnly, events: [onBlastRadiusPage ? "br-signup-blastradius-page" : "br-signup-subscribe-page"] }
+  }
+  if (!ids.saiOnly) return unavailable
+  return { id: ids.saiOnly, events: [] }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("[data-free-signup]").forEach((form) => {
     const status = form.querySelector(".free-signup-status")
@@ -72,6 +102,18 @@ document.addEventListener("DOMContentLoaded", () => {
     form.addEventListener("submit", async (e) => {
       e.preventDefault()
       if (sending) return
+
+      // Blast Radius / SAI sign-up (WEB-51): the ticked boxes pick which Kit
+      // form gets the post, and which Fathom events a success fires.
+      if (form.dataset.newsletterSignup) {
+        const pick = pickNewsletterForm(form)
+        if (!pick.id) {
+          say(pick.error, "error")
+          return
+        }
+        form.action = `https://app.kit.com/forms/${pick.id}/subscriptions`
+        form.dataset.fathomEvent = pick.events.join(",")
+      }
       sending = true
       // Measure the form before "Sending…" adds a line to it, so the
       // thank-you swap holds the form's own height (WEB-34).
@@ -95,8 +137,9 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       if (result.status === "success") {
-        const name = form.dataset.fathomEvent
-        if (name && window.fathom?.trackEvent) window.fathom.trackEvent(name)
+        // One name, or several separated by commas. No personal data.
+        const names = (form.dataset.fathomEvent || "").split(",").filter(Boolean)
+        if (window.fathom?.trackEvent) names.forEach((n) => window.fathom.trackEvent(n))
 
         const next = form.dataset.successUrl
         if (next) {
