@@ -1345,8 +1345,7 @@ body.episode main {
 }
 
 /* The Cascadras page (WEB-32, redesigned in WEB-34, /free/cascadras/).
-   SAI's look; Mandy's layout: a kicker with the Cascadras glyph, an offer
-   box, then a form card with several fields and a thank-you panel that
+   SAI's look; Mandy's layout: a kicker with the Cascadras glyph, then a form card with several fields and a thank-you panel that
    replaces them on success. */
 .free-signup.is-done .free-signup-fields {
   display: none;
@@ -1366,52 +1365,6 @@ body.episode main {
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-}
-
-.cascadras-offer {
-  margin: 1.75rem 0 1.25rem;
-  padding: 1.25rem 1.5rem;
-  border: 1px solid var(--rule);
-  border-left: 4px solid #2e8b80;
-  border-radius: 8px;
-  background: var(--card);
-}
-
-.cascadras-offer-price {
-  margin: 0;
-  color: var(--ink);
-  font-family: var(--font-heading);
-  font-size: 1.3rem;
-  font-weight: 700;
-}
-
-.cascadras-offer-price span {
-  color: var(--stone-600);
-  font-family: var(--font-body);
-  font-size: 1.05rem;
-  font-weight: 400;
-}
-
-.cascadras-offer-planned {
-  margin: 0.15rem 0 0.75rem;
-  color: var(--stone-600);
-  font-size: 0.9rem;
-}
-
-.cascadras-offer ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem 1.4rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: 1rem;
-}
-
-.cascadras-offer li::before {
-  content: "✓ ";
-  color: #2e8b80;
-  font-weight: 700;
 }
 
 .cascadras-more {
