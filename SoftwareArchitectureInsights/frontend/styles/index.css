@@ -308,6 +308,8 @@ body.article main {
 
 .footer-copyright { margin-top: 0.75rem; }
 
+.footer-associate { margin-top: 0.25rem; }
+
 /* ---------------------------------------------------------------- */
 /* Home page                                                          */
 /* ---------------------------------------------------------------- */
@@ -992,14 +994,8 @@ a.article-list-category:hover { color: var(--brand-blue); }
 }
 
 .book-card-links {
-  margin: 0 0 0.5rem;
-  font-weight: 600;
-}
-
-.book-card-note {
   margin: 0;
-  color: var(--stone-600);
-  font-size: 0.8rem;
+  font-weight: 600;
 }
 
 .article-list-book {
