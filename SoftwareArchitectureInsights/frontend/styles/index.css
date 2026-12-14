@@ -1591,5 +1591,5 @@ body.episode main {
 .nl-row { padding: 1rem 0; border-bottom: 1px solid var(--rule); }
 .nl-text { display: flex; flex-direction: column; gap: 0.25rem; margin-bottom: 0.75rem; }
 .nl-text span { color: var(--stone-600); }
-.nl-soon { margin: 0; color: var(--stone-600); font-style: italic; }
+.newsletter-manage { margin: 0.75rem 0 0; color: var(--stone-600); font-size: 0.95em; }
 .nl-status { font-weight: 700; color: var(--success); }

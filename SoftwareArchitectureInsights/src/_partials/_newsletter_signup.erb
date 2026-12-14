@@ -4,7 +4,7 @@
   # WHICH Kit form is posted to. Kit's own rules add the tags, so this page
   # sends none.
   #
-  #   Blast Radius only  -> kit_br_only_form_id  (Kit adds SBR + no-auto-sai)
+  #   Blast Radius only  -> kit_br_only_form_id  (Kit adds SBR)
   #   Blast Radius + SAI -> kit_br_sai_form_id   (Kit adds SBR; automation adds SAI)
   #   SAI only           -> kit_sai_form_id      (the existing SAI form)
   #
@@ -46,12 +46,12 @@
     <% if is_br_page && br_sai != "" %>
       <label class="newsletter-signup-check">
         <input type="checkbox" data-pick="sai" />
-        Also send me Software Architecture Insights, Lee's weekly article
+        Also send me Software Architecture Insights: Lee's weekly architecture article, every Tuesday.
       </label>
     <% elsif !is_br_page %>
       <label class="newsletter-signup-check">
         <input type="checkbox" data-pick="sai" checked />
-        Software Architecture Insights: Lee's weekly article, every Tuesday.
+        Software Architecture Insights: Lee's weekly architecture article, every Tuesday.
       </label>
       <label class="newsletter-signup-check">
         <input type="checkbox" data-pick="br" />
@@ -61,3 +61,4 @@
   </div>
   <p class="free-signup-status" role="status" aria-live="polite"></p>
 </form>
+<p class="newsletter-manage">Already subscribed? Use "Manage your newsletters" at the bottom of any email.</p>
