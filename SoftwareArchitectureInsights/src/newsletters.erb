@@ -10,13 +10,20 @@ description: Add a newsletter, or stop one and keep Software Architecture Insigh
 # src/_data/newsletters.json). Turning one off happens in Kit, from the email:
 # the "Stop these, keep SAI" footer link adds tag sbr-no-thanks and a Kit
 # automation removes SBR. The link then lands here with ?status=sbr-off (UTM
-# tags ride along), which only shows the confirmation line below. noindex: it
+# tags ride along), which only shows the confirmation line below. ?status=sai-off
+# (SAI footer opt-out, PNW Ferry #1115) shows its own line the same way. noindex: it
 # is a settings page.
 ---
 
 <p id="nl-confirm" class="nl-status" role="status" aria-live="polite" hidden>
   Got it. You'll keep getting Software Architecture Insights. Blast Radius
   emails stop within a few minutes.
+</p>
+
+<p id="nl-confirm-sai" class="nl-status" role="status" aria-live="polite" hidden>
+  Got it. You're off Software Architecture Insights. You'll keep getting
+  Blast Radius. Software Architecture Insights emails stop within a few
+  minutes.
 </p>
 
 <h2>Add a newsletter</h2>
@@ -61,7 +68,10 @@ changes nothing.</p>
 </ul>
 
 <script>
-  if (new URLSearchParams(location.search).get("status") === "sbr-off") {
+  var nlStatus = new URLSearchParams(location.search).get("status")
+  if (nlStatus === "sbr-off") {
     document.getElementById("nl-confirm").hidden = false
+  } else if (nlStatus === "sai-off") {
+    document.getElementById("nl-confirm-sai").hidden = false
   }
 </script>
