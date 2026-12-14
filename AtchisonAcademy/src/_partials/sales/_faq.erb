@@ -6,7 +6,9 @@
     <dl class="sales-faq">
       <% faq.items.each do |item| %>
         <dt><%= item.q %></dt>
-        <dd><%= sales_text((item.a_team_pack && page.sales.team_pack && !page.offer?) ? item.a_team_pack : item.a, page.sales) %></dd>
+        <% answer = page.faq_answer(item) %>
+        <%# Before price_change.at, the team answer is swapped for `a` by index.js. %>
+        <dd<% if page.pending? && item.a_team_pack && answer == item.a_team_pack %> data-after-html="<%== ERB::Util.html_escape(sales_text(item.a, page.sales).to_str) %>"<% end %>><%= sales_text(answer, page.sales) %></dd>
       <% end %>
     </dl>
   </div>

@@ -109,7 +109,7 @@ This is the idea at the center of my course *Architecting for Cost*.
 
 The lesson "The Fourth Axis" shows how to treat cost the way you already treat availability, latency and scalability. You design for it on purpose, and you make the trade-offs out loud.
 
-For this series, the course is $495 through February 21. That's $200 off the regular price. [Take a look at it here.](https://atchisonacademy.com/courses/architecting-for-cost/every-nine/?utm_source=sai-email&utm_medium=email&utm_campaign=every-nine-has-a-price&utm_content=cta)
+The course is $99. [Take a look at it here.](https://softwarearchitectureinsights.kit.com/products/architecting-for-cost?utm_source=sai-email&utm_medium=email&utm_campaign=every-nine-has-a-price&utm_content=cta)
 
 *Next in the series: the other half of the math, what an hour of downtime actually costs you.*
 

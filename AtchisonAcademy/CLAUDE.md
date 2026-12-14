@@ -300,6 +300,17 @@ would keep the page closed after it opens, until the next deploy. On a Netlify
 deploy preview only, `?preview` in the URL skips the pre-open redirect so the
 page can be checked; production ignores it.
 
+**Price change (WEB-55).** A sales data file may carry `price_change: {at:, price:}`
+(Architecting for Cost: $99 from 2027-01-01 00:00 Pacific, permanent). From `at`
+the sales page (not offers) shows the new price, and the team pack, the
+pay-yourself note and the team FAQ answer are dropped (`SellingPage#switched?`).
+A build before `at` renders today's page and also ships the new text as
+`data-after-*` attributes behind a `data-price-switch-at` marker; `index.js`
+swaps them in once the visitor's clock passes `at`, so merging early is safe.
+On a deploy preview, `?preview=after` or `?preview=before` forces a side. Keep
+`price:` at the old value, since offers are validated against it. The Every Nine
+offer page was retired in the same change; there is no page at that URL (404).
+
 **Buy buttons.** `src/_partials/sales/_buy.erb`. Each is
 `<a class="btn btn-buy" data-buy data-commerce>`:
 

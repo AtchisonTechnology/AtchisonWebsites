@@ -97,7 +97,7 @@ Then take it to the person who owns that service's budget, and ask whether it ma
 
 The lesson in my course *Architecting for Cost* that goes deepest on this is "What Your RPO and RTO Cost." It puts a dollar figure on your recovery targets, including how much data you can afford to lose. Then finance can stop just reporting the number and start helping you choose it.
 
-The course is $495 through February 21, $200 off the regular price. [See the course here.](https://atchisonacademy.com/courses/architecting-for-cost/every-nine/?utm_source=sai-email&utm_medium=email&utm_campaign=an-hour-of-downtime&utm_content=cta)
+The course is $99. [See the course here.](https://softwarearchitectureinsights.kit.com/products/architecting-for-cost?utm_source=sai-email&utm_medium=email&utm_campaign=an-hour-of-downtime&utm_content=cta)
 
 *Next in the series: the redundancy you pay for every month, and can't use when you need it.*
 

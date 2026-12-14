@@ -32,6 +32,16 @@ roi_line: "On a **$50,000** monthly cloud bill, a **1%** saving pays for this co
 description: "Finance can't fix your cloud bill. Your architecture caused it, and only architecture decisions can change it. A self-paced video course for software architects and engineering leaders."
 
 price: 695
+# WEB-55: the one price change. From `at` the sales page shows `price` below
+# and drops the team pack, the "paying for this yourself" note and the
+# `a_team_pack` FAQ answer. Before `at` the page is exactly as it was. The
+# build applies it when it runs after `at`; a build before `at` also ships the
+# new text for index.js to swap in once the visitor's clock passes `at`
+# (same idea as an offer's opens_at), so merging early is safe. Keep
+# `price: 695` above: offers are checked against it.
+price_change:
+  at: 2027-01-01T00:00:00-08:00
+  price: 99
 currency: USD
 buy_url: "https://softwarearchitectureinsights.kit.com/products/architecting-for-cost"  # Lee 2026-10-02 (Q2)
 buy_label: "Buy the course"
@@ -40,7 +50,7 @@ buy_label: "Buy the course"
 fathom_event: buy-architecting-for-cost
 
 # Contact link for the copy's [contact] (Spec0031 Q1, Lee 2026-10-02).
-contact_url: "https://leeatchison.com/contact"
+contact_url: "https://leeatchison.com/contact/"
 contact_label: "Contact me"
 
 # Fallback image for the hero while there is no trailer, and the trailer's
@@ -148,6 +158,11 @@ manager:
   message:
     - "Architecting for Cost teaches architects to trace our cloud bill back to the design decisions behind it, and to change the ones worth changing. It ends with a one-page cost case for finance, which I'd write about our own system."
     - "It's $695, with a 30-day refund. On a $50,000 monthly cloud bill, a 1% saving pays for it in six weeks."
+    - "https://atchisonacademy.com/courses/architecting-for-cost/"
+  # From price_change.at the message says $99 (same paragraphs otherwise).
+  message_after:
+    - "Architecting for Cost teaches architects to trace our cloud bill back to the design decisions behind it, and to change the ones worth changing. It ends with a one-page cost case for finance, which I'd write about our own system."
+    - "It's $99, with a 30-day refund. On a $50,000 monthly cloud bill, a 1% saving pays for it in six weeks."
     - "https://atchisonacademy.com/courses/architecting-for-cost/"
   after: "On any bill over $25,000 a month, a 1% saving pays for the course in under three months."
   # The Buy 5 seats link uses team_pack's checkout, with utm_content=manager.

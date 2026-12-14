@@ -14,6 +14,13 @@
 <div hidden data-kit-commerce-src="https://<%= URI.parse(page.sales.buy_url).host %>/commerce.js"></div>
 <% end %>
 
+<%# WEB-55: only while the price change is still ahead. index.js swaps the
+    [data-after-*] text in once the visitor's clock passes it. On a deploy
+    preview, ?preview=after / ?preview=before forces either side. %>
+<% if page.pending? %>
+<div hidden data-price-switch-at="<%= page.change_at.iso8601 %>"<% if ENV["CONTEXT"] == "deploy-preview" %> data-switch-preview-allowed<% end %>></div>
+<% end %>
+
 <%= render "sales/hero", page: page %>
 
 <% page.sales.sections.each do |name| %>

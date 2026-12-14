@@ -98,7 +98,7 @@ Fix the cheapest one first.
 
 My course *Architecting for Cost* covers this in "Designing for Peak, Paying for Trough." That lesson treats your standby and headroom as design decisions with a monthly invoice attached. Then you can decide which ones are worth paying for.
 
-The course is $495 through February 21, $200 off the regular price. [Take a look at it here.](https://atchisonacademy.com/courses/architecting-for-cost/every-nine/?utm_source=sai-email&utm_medium=email&utm_campaign=redundancy-you-cant-use&utm_content=cta)
+The course is $99. [Take a look at it here.](https://softwarearchitectureinsights.kit.com/products/architecting-for-cost?utm_source=sai-email&utm_medium=email&utm_campaign=redundancy-you-cant-use&utm_content=cta)
 
 *Next in the series: the retry policy that multiplies your bill during the incidents it's meant to handle.*
 

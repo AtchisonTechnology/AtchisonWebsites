@@ -11,7 +11,7 @@
 <% buy_detail = (defined?(detail) && detail) || nil %>
 <div class="sales-buy">
   <p class="sales-price">
-    <span class="sales-price-amount"><%= page.money(page.price) %></span>
+    <span class="sales-price-amount"<% if page.pending? %> data-after-text="<%= page.money(page.after_price) %>"<% end %>><%= page.money(page.price) %></span>
     <% if page.offer? %>
       <span class="sales-price-regular">(regularly <%= page.money(page.standard_price) %>)</span>
     <% end %>

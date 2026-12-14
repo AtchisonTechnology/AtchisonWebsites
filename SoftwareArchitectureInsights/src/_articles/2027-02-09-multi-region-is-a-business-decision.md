@@ -92,7 +92,7 @@ Then take that page to whoever owns the business risk, and let them choose.
 
 My course *Architecting for Cost* covers this in "Translating a Design Trade-off Into a Finance Argument." It shows how to put an engineering choice in terms your finance team can weigh. Then the conversation with the decision-maker gets a lot shorter.
 
-The course is $495 through February 21, $200 off the regular price. [You can find it here.](https://atchisonacademy.com/courses/architecting-for-cost/every-nine/?utm_source=sai-email&utm_medium=email&utm_campaign=multi-region-is-a-business-decision&utm_content=cta)
+The course is $99. [You can find it here.](https://softwarearchitectureinsights.kit.com/products/architecting-for-cost?utm_source=sai-email&utm_medium=email&utm_campaign=multi-region-is-a-business-decision&utm_content=cta)
 
 *Next week, the last entry in the series: when the cheapest availability decision is to plan the outage.*
 
