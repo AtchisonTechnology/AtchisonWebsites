@@ -1,16 +1,16 @@
 {
-  "_comment": "The one list of newsletters the /newsletters/ page shows. No server code and no Kit key: turning one on is a plain Kit form. Set form to inline to use kit_inline_form_uid (site_metadata.yml), or put a numeric Kit form ID in kit_form_id (drawn by _free_signup_form.erb). A row with neither shows Coming soon. Never add the AI/ligned newsletter (Lee, 2026-12-13).",
+  "_comment": "The one list of newsletters the /newsletters/ page shows. No server code and no Kit key: each row is a plain Kit form, drawn by _free_signup_form.erb from kit_form_id. The same names and lines are used on /subscribe/ and /blastradius/ (_newsletter_signup.erb); change them in both places. Never add the AI/ligned newsletter (Lee, 2026-12-13).",
   "newsletters": [
     {
       "key": "sai",
       "name": "Software Architecture Insights",
-      "line": "Tuesdays. One architecture article a week.",
-      "form": "inline"
+      "line": "Lee's weekly architecture article, every Tuesday.",
+      "kit_form_id": "9879353"
     },
     {
       "key": "sbr",
       "name": "Blast Radius",
-      "line": "Fridays. The week's Blast Radius stories and Lee's take.",
+      "line": "The week's tech news in one Friday email, with Lee's take.",
       "kit_form_id": "10328612"
     }
   ]

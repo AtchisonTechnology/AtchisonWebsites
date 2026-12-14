@@ -3,16 +3,14 @@ layout: page
 title: Choose your newsletters
 page_class: newsletters-page
 noindex: true
-description: Add a newsletter, or stop one and keep Software Architecture Insights.
-# PNW Ferry #1065 (replaces the #1002 version). Reached from the "Choose your
-# newsletters" link in every SAI and Blast Radius email footer. Static: no
-# server code, no Kit key. Turning one on is a plain Kit form (rows come from
-# src/_data/newsletters.json). Turning one off happens in Kit, from the email:
-# the "Stop these, keep SAI" footer link adds tag sbr-no-thanks and a Kit
-# automation removes SBR. The link then lands here with ?status=sbr-off (UTM
-# tags ride along), which only shows the confirmation line below. ?status=sai-off
-# (SAI footer opt-out, PNW Ferry #1115) shows its own line the same way. noindex: it
-# is a settings page.
+description: Sign up for Software Architecture Insights or Blast Radius.
+# PNW Ferry #1065, reworked for #1156 (Lee, 2026-12-14). Sign-up only: each
+# row is a plain Kit form (rows come from src/_data/newsletters.json). Seeing
+# and changing what a reader gets happens on Kit's own preferences page,
+# linked as "Manage your newsletters" in every email footer. A link that lands
+# here with ?status=sbr-off (the Blast Radius "no thanks" button in an SAI
+# email) only shows the confirmation line below. Static: no server code, no
+# Kit key. noindex: it is a settings page.
 ---
 
 <p id="nl-confirm" class="nl-status" role="status" aria-live="polite" hidden>
@@ -20,11 +18,6 @@ description: Add a newsletter, or stop one and keep Software Architecture Insigh
   emails stop within a few minutes.
 </p>
 
-<p id="nl-confirm-sai" class="nl-status" role="status" aria-live="polite" hidden>
-  Got it. You're off Software Architecture Insights. You'll keep getting
-  Blast Radius. Software Architecture Insights emails stop within a few
-  minutes.
-</p>
 
 <h2>Add a newsletter</h2>
 <p>Enter your email under the newsletter you want. Kit sends a note to confirm.</p>
@@ -37,41 +30,27 @@ description: Add a newsletter, or stop one and keep Software Architecture Insigh
       <span><%= n["line"] %></span>
     </div>
     <div class="nl-form">
-      <% if n["form"] == "inline" %>
-        <%= render "kit_form", uid: site.metadata.kit_inline_form_uid %>
-      <% elsif n["kit_form_id"] %>
+      <% if n["kit_form_id"] %>
         <%= render "free_signup_form",
               form_id: n["kit_form_id"],
-              button: "Sign me up",
+              button: "Subscribe",
               disclaimer: "Unsubscribe anytime.",
               fathom_event: "newsletters-#{n["key"]}",
               success_message: "Check your email to confirm." %>
-      <% else %>
-        <p class="nl-soon">Coming soon.</p>
       <% end %>
     </div>
   </li>
   <% end %>
 </ul>
 
-<h2>Stop a newsletter</h2>
-<p>Use the link at the bottom of the email.</p>
-<p>Blast Radius only stops through that link in an email. Opening this page
+<h2>Already subscribed?</h2>
+<p>Use "Manage your newsletters" at the bottom of any email. It shows both
+newsletters, and you can switch either one on or off. Opening this page
 changes nothing.</p>
-<ul>
-  <li><strong>Stop Blast Radius, keep Software Architecture Insights:</strong>
-    click "Stop these, keep SAI" at the bottom of any Blast Radius email.
-    Blast Radius stops within a few minutes. You'll keep getting
-    Software Architecture Insights.</li>
-  <li><strong>Stop everything:</strong> click "Unsubscribe" at the bottom of
-    any email we send.</li>
-</ul>
 
 <script>
   var nlStatus = new URLSearchParams(location.search).get("status")
   if (nlStatus === "sbr-off") {
     document.getElementById("nl-confirm").hidden = false
-  } else if (nlStatus === "sai-off") {
-    document.getElementById("nl-confirm-sai").hidden = false
   }
 </script>
