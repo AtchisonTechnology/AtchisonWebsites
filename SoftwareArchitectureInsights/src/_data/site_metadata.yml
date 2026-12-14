@@ -28,8 +28,8 @@ kit_inline_form_uid: "c448363077"
 # above (needed so /subscribe/ can post "SAI only" itself); blank keeps the
 # existing embed on /subscribe/.
 kit_br_only_form_id: "10328612"   # "Blast Radius only": SBR + no-auto-sai
-kit_br_sai_form_id: ""            # "Blast Radius + SAI": SBR (ID from #1055)
-kit_sai_form_id: ""         # the existing SAI form's numeric ID (#1055)
+kit_br_sai_form_id: "10328787"    # "Blast Radius + SAI": SBR (embed uid 307e4a4e4f)
+kit_sai_form_id: "9879353"        # "Basic Form (SAI)" numeric ID (embed uid c448363077)
 # Fathom site ID for this domain (Open Question 14) — the same ID every
 # other site in this repo uses (one Fathom property covers all of Lee's
 # sites; confirmed 2026-09-03).
