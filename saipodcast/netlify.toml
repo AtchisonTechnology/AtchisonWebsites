@@ -1,0 +1,107 @@
+# saipodcast.com (WEB-49). The short-link domain: redirects only, no pages.
+# Netlify site settings to match:
+#   Site name:          saipodcast
+#   Base directory:     saipodcast
+#   Build command:      (none)
+#   Publish directory:  (from this file) public, relative to the base
+#
+# HOW TO ADD A LINK: add the redirect below AND its row in LINKS.md, in the
+# same pull request. Never reuse a path. Retire a path by removing the rule
+# and marking its row retired in LINKS.md (keep the row).
+#
+# Rules:
+#   - 302 only (a destination can change later), never force = true, so a
+#     real file in public/ would win over a rule (there are none but robots.txt).
+#   - Tags in the order utm_source, utm_medium, utm_campaign, utm_content.
+#   - Known paths come first; the catch-all /* is last. Netlify uses the
+#     first matching rule.
+#   - Incoming query strings: confirmed on the deploy preview (WEB-49). A rule
+#     matches with any query string, and the redirect carries only the rule's
+#     own tags; the incoming query is dropped (/cost?utm_source=x gets the
+#     cost tags, not utm_source=x).
+#   - Typed links forgive: Netlify matches a path with or without the trailing
+#     slash (/adventures/ works). Paths are case-sensitive, so /Adventures
+#     fell to the catch-all on the preview; case variants are listed
+#     explicitly (see LINKS.md).
+
+[build]
+  publish = "public"
+
+[[redirects]]
+  from = "/subscribe"
+  to = "https://softwarearchitectureinsights.com/subscribe/?utm_source=sai-podcast&utm_medium=podcast&utm_campaign=evergreen&utm_content=subscribe"
+  status = 302
+
+[[redirects]]
+  from = "/academy"
+  to = "https://atchisonacademy.com/?utm_source=sai-podcast&utm_medium=podcast&utm_campaign=evergreen&utm_content=academy"
+  status = 302
+
+[[redirects]]
+  from = "/cost"
+  to = "https://atchisonacademy.com/courses/architecting-for-cost/?utm_source=sai-podcast&utm_medium=podcast&utm_campaign=evergreen&utm_content=cost"
+  status = 302
+
+[[redirects]]
+  from = "/worksheet"
+  to = "https://atchisonacademy.com/free/cost-attribution-worksheet/?utm_source=sai-podcast&utm_medium=podcast&utm_campaign=evergreen&utm_content=worksheet"
+  status = 302
+
+# SAI house ads promo-assessment-mid-1 and promo-everynine-mid-1. Same
+# destinations as softwarearchitectureinsights.com /assessment and /nine (PR #95),
+# with sai-podcast tags. Capital-letter variants follow each rule.
+[[redirects]]
+  from = "/assessment"
+  to = "https://leeatchison.com/ai-cost-assessment/?utm_source=sai-podcast&utm_medium=podcast&utm_campaign=evergreen&utm_content=assessment"
+  status = 302
+
+[[redirects]]
+  from = "/Assessment"
+  to = "https://leeatchison.com/ai-cost-assessment/?utm_source=sai-podcast&utm_medium=podcast&utm_campaign=evergreen&utm_content=assessment"
+  status = 302
+
+[[redirects]]
+  from = "/nine"
+  to = "https://atchisonacademy.com/courses/architecting-for-cost/every-nine/?utm_source=sai-podcast&utm_medium=podcast&utm_campaign=evergreen&utm_content=nine"
+  status = 302
+
+[[redirects]]
+  from = "/Nine"
+  to = "https://atchisonacademy.com/courses/architecting-for-cost/every-nine/?utm_source=sai-podcast&utm_medium=podcast&utm_campaign=evergreen&utm_content=nine"
+  status = 302
+
+# Adventures in DevOps, recording Tue Dec 15, 2026. Same destination and tags
+# as leeatchison.com/adventures (WEB-26).
+[[redirects]]
+  from = "/adventures"
+  to = "https://softwarearchitectureinsights.com/subscribe/?utm_source=adventures&utm_medium=podcast-guest&utm_campaign=visibility&utm_content=subscribe"
+  status = 302
+
+# Case variant: paths are case-sensitive, and /Adventures is likely when typed
+# from the show name. Same destination and tags as /adventures.
+[[redirects]]
+  from = "/Adventures"
+  to = "https://softwarearchitectureinsights.com/subscribe/?utm_source=adventures&utm_medium=podcast-guest&utm_campaign=visibility&utm_content=subscribe"
+  status = 302
+
+# Blast Radius digest sign-up, for the post-roll ad and show notes (WEB-51).
+# Blast Radius paths use utm_source=blast-radius.
+[[redirects]]
+  from = "/blastradius"
+  to = "https://softwarearchitectureinsights.com/blastradius/?utm_source=blast-radius&utm_medium=podcast&utm_campaign=promo-br-newsletter-post-1&utm_content=subscribe"
+  status = 302
+
+# Catch-all: the bare domain (/) and any unknown path go to the SAI podcast
+# page. Keep LAST. (There is no index.html, so / reaches this rule.)
+[[redirects]]
+  from = "/*"
+  to = "https://softwarearchitectureinsights.com/podcast/?utm_source=sai-podcast&utm_medium=podcast&utm_campaign=evergreen&utm_content=catchall"
+  status = 302
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Strict-Transport-Security = "max-age=15552000; includeSubDomains"
+    Referrer-Policy = "no-referrer-when-downgrade"
+    Cache-Control = "public, max-age=0, must-revalidate"

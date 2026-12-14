@@ -308,6 +308,8 @@ body.article main {
 
 .footer-copyright { margin-top: 0.75rem; }
 
+.footer-associate { margin-top: 0.25rem; }
+
 /* ---------------------------------------------------------------- */
 /* Home page                                                          */
 /* ---------------------------------------------------------------- */
@@ -964,7 +966,58 @@ a.article-list-category:hover { color: var(--brand-blue); }
 }
 
 /* ---------------------------------------------------------------- */
-/* Error pages                                                        */
+/* Book card (WEB-50)                                                 */
+/* ---------------------------------------------------------------- */
+
+.book-card {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+  margin: 2rem 0;
+  padding: 1.25rem 1.5rem;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--muted-cyan);
+  border-radius: 4px;
+}
+
+.book-card-cover {
+  flex: none;
+  width: 90px;
+  height: auto;
+  border-radius: 2px;
+}
+
+.book-card-hook {
+  margin: 0 0 0.5rem;
+  font-size: 1.05rem;
+}
+
+.book-card-links {
+  margin: 0;
+  font-weight: 600;
+}
+
+.article-list-book {
+  list-style: none;
+}
+
+.disclosures-list li {
+  margin-bottom: 0.75rem;
+}
+
+@media (max-width: 480px) {
+  .book-card {
+    padding: 1rem;
+  }
+
+  .book-card-cover {
+    width: 70px;
+  }
+}
+
+/* ---------------------------------------------------------------- */
+/* Error pages                                                       */
 /* ---------------------------------------------------------------- */
 
 .error-page {
@@ -1504,8 +1557,39 @@ body.episode main {
   margin: 1rem 0 1.5rem;
 }
 
+/* Blast Radius / SAI sign-up (WEB-51): the line above the email box and the
+   newsletter checkboxes under it. */
+.newsletter-signup-line {
+  margin: 0 0 0.75rem;
+}
+
+.newsletter-signup-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin: 0.6rem 0 0;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.newsletter-signup-check input {
+  margin-top: 0.25rem;
+  flex: 0 0 auto;
+}
+
 @media (max-width: 480px) {
   .free-hero h1 { font-size: 1.9rem; }
   .free-signup-row { flex-direction: column; }
   .free-signup-button { width: 100%; }
 }
+
+/* ---------------------------------------------------------------- */
+/* Newsletter choices (/newsletters/, PNW Ferry #1002)               */
+/* ---------------------------------------------------------------- */
+
+.nl-list { list-style: none; margin: 1.5rem 0; padding: 0; }
+.nl-row { padding: 1rem 0; border-bottom: 1px solid var(--rule); }
+.nl-text { display: flex; flex-direction: column; gap: 0.25rem; margin-bottom: 0.75rem; }
+.nl-text span { color: var(--stone-600); }
+.nl-soon { margin: 0; color: var(--stone-600); font-style: italic; }
+.nl-status { font-weight: 700; color: var(--success); }

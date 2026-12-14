@@ -1,0 +1,63 @@
+<%
+  # Blast Radius / SAI sign-up (WEB-51). Plain Kit forms, no server code: the
+  # same background post as _free_signup_form.erb, but the checkboxes pick
+  # WHICH Kit form is posted to. Kit's own rules add the tags, so this page
+  # sends none.
+  #
+  #   Blast Radius only  -> kit_br_only_form_id  (Kit adds SBR + no-auto-sai)
+  #   Blast Radius + SAI -> kit_br_sai_form_id   (Kit adds SBR; automation adds SAI)
+  #   SAI only           -> kit_sai_form_id      (the existing SAI form)
+  #
+  # IDs live in src/_data/site_metadata.yml. A blank ID means "not supplied
+  # yet" (#1055): the option that needs it is left out of the page, so
+  # nothing live can post to a form that doesn't exist.
+  #
+  # Locals:
+  #   page  "blastradius" (one email box, optional SAI tick) or
+  #         "subscribe"   (one tick per newsletter, SAI ticked)
+  #   position  optional: 1, 2, ... when a page has more than one form
+  m = site.metadata
+  br_only = m.kit_br_only_form_id.to_s
+  br_sai  = m.kit_br_sai_form_id.to_s
+  sai_only = m.kit_sai_form_id.to_s
+  pos = defined?(position) ? position : 1
+  is_br_page = (page == "blastradius")
+  default_form = is_br_page ? br_only : (sai_only != "" ? sai_only : br_only)
+  base = "newsletter-signup-#{page}-#{pos}"
+%>
+<form class="free-signup newsletter-signup" action="https://app.kit.com/forms/<%= default_form %>/subscriptions" method="post"
+      data-free-signup data-newsletter-signup="<%= page %>"
+      data-form-br-only="<%= br_only %>" data-form-br-sai="<%= br_sai %>" data-form-sai-only="<%= sai_only %>"
+      data-success-message="Check your email to confirm.">
+  <div class="free-signup-fields">
+    <% if is_br_page %>
+      <p class="newsletter-signup-line">Every Friday: the week's Blast Radius stories, with my take on each, in one short email. Free.</p>
+    <% end %>
+    <div class="free-signup-row">
+      <label class="sr-only" for="<%= base %>-email">Email address</label>
+      <input id="<%= base %>-email" class="free-signup-email" type="email" name="email_address"
+             placeholder="Your email address" autocomplete="email" required />
+      <% if is_br_page %>
+        <button class="free-signup-button" type="submit">Get the Friday digest</button>
+      <% else %>
+        <button class="free-signup-button" type="submit">Subscribe</button>
+      <% end %>
+    </div>
+    <% if is_br_page && br_sai != "" %>
+      <label class="newsletter-signup-check">
+        <input type="checkbox" data-pick="sai" />
+        Also send me Software Architecture Insights, Lee's weekly article
+      </label>
+    <% elsif !is_br_page %>
+      <label class="newsletter-signup-check">
+        <input type="checkbox" data-pick="sai" checked />
+        Software Architecture Insights: Lee's weekly article, every Tuesday.
+      </label>
+      <label class="newsletter-signup-check">
+        <input type="checkbox" data-pick="br" />
+        Blast Radius: the week's tech news in one Friday email, with Lee's take.
+      </label>
+    <% end %>
+  </div>
+  <p class="free-signup-status" role="status" aria-live="polite"></p>
+</form>

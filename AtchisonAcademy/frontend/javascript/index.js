@@ -96,12 +96,23 @@ document.addEventListener("DOMContentLoaded", () => {
 // Runs as soon as this deferred script executes, before DOMContentLoaded
 // listeners, so an expired offer never gets a chance to sell. The forced 302
 // in _redirects takes over from the next deploy after redirect_at.
+//
+// An offer that hasn't opened yet (data-offer-opens-at, WEB-45) does the same
+// until its start. On a deploy preview, ?preview in the URL skips that, so the
+// page can be checked early.
 ;(() => {
-  const marker = document.querySelector("[data-offer-redirect-at]")
+  const marker = document.querySelector("[data-offer-redirect-to]")
   if (!marker) return
 
-  const at = Date.parse(marker.dataset.offerRedirectAt)
-  if (!Number.isNaN(at) && Date.now() >= at) {
+  const now = Date.now()
+  const endsAt = Date.parse(marker.dataset.offerRedirectAt ?? "")
+  const opensAt = Date.parse(marker.dataset.offerOpensAt ?? "")
+  const previewing = marker.hasAttribute("data-offer-preview-allowed") &&
+    new URLSearchParams(window.location.search).has("preview")
+
+  const ended = !Number.isNaN(endsAt) && now >= endsAt
+  const notYetOpen = !Number.isNaN(opensAt) && now < opensAt && !previewing
+  if (ended || notYetOpen) {
     window.location.replace(marker.dataset.offerRedirectTo)
   }
 })()
@@ -130,6 +141,39 @@ document.addEventListener("DOMContentLoaded", () => {
       if (name && window.fathom?.trackEvent) window.fathom.trackEvent(name)
     })
   })
+})
+
+// Kit checkout on first interaction (WEB-41). commerce.js preloads a hidden
+// checkout frame for every [data-commerce] link as soon as it runs, and those
+// frames pull in Stripe and hCaptcha: over 10 s of blocking time on a phone
+// when it loaded at page open. So _page.erb only names the script, in
+// [data-kit-commerce-src], and it is added here on the first scroll, touch or
+// key, or when a Buy link gets hover or focus. commerce.js scans the page for
+// [data-commerce] links when it runs, so links already on the page are wired
+// up then. A Buy click before that is a plain link to the Kit product page,
+// coupon (?promo=) and tracking tags included. Registered after the Buy link
+// handler above, so arrival utm_ tags are on the hrefs before Kit reads them.
+document.addEventListener("DOMContentLoaded", () => {
+  const marker = document.querySelector("[data-kit-commerce-src]")
+  if (!marker) return
+
+  const windowEvents = ["scroll", "touchstart", "keydown"]
+  const linkEvents = ["pointerover", "focusin"]
+  const links = document.querySelectorAll("[data-commerce]")
+
+  const load = () => {
+    windowEvents.forEach((type) => window.removeEventListener(type, load))
+    links.forEach((link) => linkEvents.forEach((type) => link.removeEventListener(type, load)))
+    if (document.querySelector("script[data-kit-commerce]")) return
+    const script = document.createElement("script")
+    script.src = marker.dataset.kitCommerceSrc
+    script.async = true
+    script.setAttribute("data-kit-commerce", "")
+    document.body.appendChild(script)
+  }
+
+  windowEvents.forEach((type) => window.addEventListener(type, load, { passive: true }))
+  links.forEach((link) => linkEvents.forEach((type) => link.addEventListener(type, load)))
 })
 
 // Fire a Fathom event. Fathom's script is deferred and loads from its CDN,
