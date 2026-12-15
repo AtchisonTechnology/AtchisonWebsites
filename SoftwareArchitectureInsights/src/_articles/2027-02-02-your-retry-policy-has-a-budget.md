@@ -103,7 +103,7 @@ If the number surprises you, it will surprise your database during the next inci
 
 My course *Architecting for Cost* covers this in "Synchronous, Asynchronous, and the Price of Waiting." It shows how coupling choices turn into idle compute and retry storms. Often the cheapest architecture is the one that stops waiting.
 
-The course is $495 through February 21, $200 off the regular price. [Here's where to find it.](https://atchisonacademy.com/courses/architecting-for-cost/every-nine/?utm_source=sai-email&utm_medium=email&utm_campaign=your-retry-policy-has-a-budget&utm_content=cta)
+The course is $99. [Here's where to find it.](https://softwarearchitectureinsights.kit.com/products/architecting-for-cost?utm_source=sai-email&utm_medium=email&utm_campaign=your-retry-policy-has-a-budget&utm_content=cta)
 
 *Next in the series: multi-region, the most expensive availability decision most teams make, and who should be making it.*
 

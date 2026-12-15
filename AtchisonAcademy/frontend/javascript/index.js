@@ -117,6 +117,29 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 })()
 
+// A sales page built before its price change (data-price-switch-at, WEB-55)
+// carries the new text alongside the old. From that moment, swap it in:
+// data-after-text (plain text), data-after-html (HTML), data-after-hide
+// (remove) and data-copy-text-after (the Copy button's text). On a deploy
+// preview, ?preview=after or ?preview=before forces either side. Runs before
+// DOMContentLoaded listeners, so the Buy links and Copy button see the result.
+;(() => {
+  const marker = document.querySelector("[data-price-switch-at]")
+  if (!marker) return
+
+  const switchAt = Date.parse(marker.dataset.priceSwitchAt ?? "")
+  const forced = marker.hasAttribute("data-switch-preview-allowed")
+    ? new URLSearchParams(window.location.search).get("preview")
+    : null
+  const switched = forced === "after" || (forced !== "before" && !Number.isNaN(switchAt) && Date.now() >= switchAt)
+  if (!switched) return
+
+  document.querySelectorAll("[data-after-text]").forEach((el) => { el.textContent = el.dataset.afterText })
+  document.querySelectorAll("[data-after-html]").forEach((el) => { el.innerHTML = el.dataset.afterHtml })
+  document.querySelectorAll("[data-copy-text-after]").forEach((el) => { el.dataset.copyText = el.dataset.copyTextAfter })
+  document.querySelectorAll("[data-after-hide]").forEach((el) => el.remove())
+})()
+
 // Buy links (§A8). Each [data-buy] link already carries this page's own
 // utm_ tags. Copy any utm_* parameters the visitor arrived with onto it, so
 // the newsletter or LinkedIn source survives to checkout. Arrival

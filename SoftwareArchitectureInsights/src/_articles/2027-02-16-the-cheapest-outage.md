@@ -95,7 +95,7 @@ If the window wins, take that comparison to the people who use the system. Most 
 
 My course *Architecting for Cost* builds this habit in "Trade-off, Not Reduction." It treats every cost decision as a question about what the money buys. That way you spend it where it matters, and stop spending it where it doesn't.
 
-The course is $495 through February 21, $200 off the regular price. [Start the course here.](https://atchisonacademy.com/courses/architecting-for-cost/every-nine/?utm_source=sai-email&utm_medium=email&utm_campaign=the-cheapest-outage&utm_content=cta)
+The course is $99. [Start the course here.](https://softwarearchitectureinsights.kit.com/products/architecting-for-cost?utm_source=sai-email&utm_medium=email&utm_campaign=the-cheapest-outage&utm_content=cta)
 
 *This is the last entry in Every Nine Has a Price. Thanks for reading the series.*
 
