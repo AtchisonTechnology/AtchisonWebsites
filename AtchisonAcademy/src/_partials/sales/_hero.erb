@@ -18,7 +18,7 @@
       <% end %>
       <%# ROI callout: the sales page only (WEB-36). %>
       <% if page.roi_line %>
-        <p class="sales-roi"><span class="sales-roi-badge" aria-hidden="true">$</span><span><%= sales_text page.roi_line, sales %></span></p>
+        <p class="sales-roi"><span class="sales-roi-badge" aria-hidden="true">$</span><span<% if page.roi_line_after %> data-after-html="<%== ERB::Util.html_escape(sales_text(page.roi_line_after, sales).to_str) %>"<% end %>><%= sales_text page.roi_line, sales %></span></p>
       <% end %>
       <% if sales.tagline %>
         <p class="sales-tagline"><%= sales_text sales.tagline, sales %></p>

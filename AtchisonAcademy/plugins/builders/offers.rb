@@ -316,7 +316,17 @@ class Builders::Offers < SiteBuilder
       sales.headline || sales.hook
     end
     def pitch = (!offer? && sales.lede) || sales.pitch
-    def roi_line = offer? ? nil : sales.roi_line
+    def roi_line
+      return nil if offer?
+
+      (switched? && sales.roi_line_after) || sales.roi_line
+    end
+    # The $99 hero line a pending page swaps in (WEB-55).
+    def roi_line_after = (pending? && !offer?) ? sales.roi_line_after : nil
+    # The payback line under the manager box, for the current state, and the
+    # new one a pending page swaps in.
+    def manager_after = (switched? && sales.manager.after_switched) || sales.manager.after
+    def manager_after_switched = pending? ? sales.manager.after_switched : nil
     # An offer's short paragraph under the headline; nil on a sales page.
     def intro = offer? ? offer.data.intro : nil
     def buy_label = (offer? && offer.data.buy_label) || sales.buy_label

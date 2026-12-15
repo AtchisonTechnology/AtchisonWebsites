@@ -28,8 +28,10 @@
         <% end %>
       </div>
     </div>
-    <% if mgr.after %>
-      <p class="sales-manager-after"><%= sales_text mgr.after, page.sales %></p>
+    <% mgr_after = page.manager_after %>
+    <% if mgr_after %>
+      <% mgr_after_new = page.manager_after_switched %>
+      <p class="sales-manager-after"<% if mgr_after_new %> data-after-html="<%== ERB::Util.html_escape(sales_text(mgr_after_new, page.sales).to_str) %>"<% end %>><%= sales_text mgr_after, page.sales %></p>
     <% end %>
     <% team = page.team_pack %>
     <% if team %>
