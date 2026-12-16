@@ -31,14 +31,14 @@
       data-success-message="Check your email to confirm.">
   <div class="free-signup-fields">
     <% if is_br_page %>
-      <p class="newsletter-signup-line">Every Friday: the week's Blast Radius stories, with my take on each, in one short email. Free.</p>
+      <p class="newsletter-signup-line">Every Friday, one short email: my take on the tech news that matters for the systems you build, including stories that don't make the show. Free.</p>
     <% end %>
     <div class="free-signup-row">
       <label class="sr-only" for="<%= base %>-email">Email address</label>
       <input id="<%= base %>-email" class="free-signup-email" type="email" name="email_address"
              placeholder="Your email address" autocomplete="email" required />
       <% if is_br_page %>
-        <button class="free-signup-button" type="submit">Get the Friday digest</button>
+        <button class="free-signup-button" type="submit">Get the Friday email</button>
       <% else %>
         <button class="free-signup-button" type="submit">Subscribe</button>
       <% end %>
