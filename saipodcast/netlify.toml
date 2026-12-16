@@ -70,6 +70,13 @@
   to = "https://atchisonacademy.com/courses/architecting-for-cost/?utm_source=sai-podcast&utm_medium=podcast&utm_campaign=evergreen&utm_content=nine"
   status = 302
 
+# Digit variant of /nine, in case listeners type the number. Netlify matches
+# /9 and /9/ with one rule. Same destination and tags as /nine.
+[[redirects]]
+  from = "/9"
+  to = "https://atchisonacademy.com/courses/architecting-for-cost/?utm_source=sai-podcast&utm_medium=podcast&utm_campaign=evergreen&utm_content=nine"
+  status = 302
+
 # Adventures in DevOps, recording Tue Dec 15, 2026. Same destination and tags
 # as leeatchison.com/adventures (WEB-26).
 [[redirects]]
