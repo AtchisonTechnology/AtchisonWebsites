@@ -1,0 +1,15 @@
+<%
+  # RSS, Spotify (WEB-46) and Apple Podcasts (WEB-48). Overcast waits until the
+  # show is live there. To add one, add a line here: ["Overcast", "https://..."].
+  # Shared by /blastradius/ and /blastradius/player (WEB-56).
+  subscribe_links = [
+    ["RSS", site.metadata.blastradius_rss_url],
+    ["Listen on Spotify", "https://open.spotify.com/show/6TiwsvNX5WZ1Qk8L0RPzVs"],
+    ["Listen on Apple Podcasts", "https://podcasts.apple.com/us/podcast/blast-radius/id6844164277"],
+  ].select { |_label, url| url.to_s != "" }
+%>
+<ul class="podcast-subscribe-buttons">
+  <% subscribe_links.each do |label, url| %>
+    <li><a href="<%= url %>" class="podcast-subscribe-button" target="_blank" rel="noopener"><%= label %></a></li>
+  <% end %>
+</ul>
