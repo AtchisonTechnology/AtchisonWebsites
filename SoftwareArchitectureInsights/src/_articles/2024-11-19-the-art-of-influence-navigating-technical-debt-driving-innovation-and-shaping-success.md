@@ -18,6 +18,7 @@ meta_description: Architects are risk managers, not just technical decision make
 slug: the-art-of-influence-navigating-technical-debt-driving-innovation-and-shaping-success
 description: >
   Architects aren't just technical decision makers, they're risk managers whose choices ripple through the whole organization. How they turn technical debt into a strategic lever, drive innovation responsibly, and catalyze success through collaboration rather than top-down dictation.
+questions: [leadership-technical-debt]
 categories:
   - "The Architect's Role"
   - "Scalability & System Design"
