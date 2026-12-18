@@ -19,6 +19,7 @@ meta_description: "The Principle of Least Privilege: grant each service only the
 slug: less-is-more-the-principle-of-least-privilege
 description: >
   A two-service message queue example shows why granting only the minimum necessary permissions — write-only for the sender, read-only for the receiver — keeps a compromised service's blast radius as small as possible.
+questions: [ai-assistant-security-risk]
 categories:
   - "Security & Risk"
 
