@@ -96,8 +96,11 @@ document.addEventListener("DOMContentLoaded", () => {
 document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("[data-fathom-click]").forEach((link) => {
     link.addEventListener("click", () => {
-      const name = link.dataset.fathomClick
-      if (name && window.fathom?.trackEvent) window.fathom.trackEvent(name)
+      // A comma-separated value fires each name (WEB-57).
+      link.dataset.fathomClick.split(",").forEach((raw) => {
+        const name = raw.trim()
+        if (name && window.fathom?.trackEvent) window.fathom.trackEvent(name)
+      })
     })
   })
 })
