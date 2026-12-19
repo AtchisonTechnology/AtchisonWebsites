@@ -1,21 +1,20 @@
 ---
 layout: default
 page_class: homepage
-title: For companies that build for engineers
-full_title: "For companies that build for engineers · Lee Atchison"
-description: "Lee Atchison writes about the problem your product solves, under his own name, for the engineers who buy it."
+title: Written by Lee
+full_title: "Written by Lee: bylined technical articles for companies that sell to engineers"
+description: "One article a month under Lee Atchison's byline, for companies that sell to engineers. Written by someone who built systems at Amazon and New Relic."
 permalink: /build-for-engineers/
-# WEB-38. No prices anywhere on this page (Lee, 2026-11-24): no tiers, no
-# "starting at", no term length. Linked from the home page "Work with Lee"
-# section and one line above the contact form, never from the navigation.
-# Copy is final text from the spec: change it only when the spec changes.
+# WEB-38, rewritten in WEB-57 as offer 1, "Written by Lee". No prices anywhere
+# on this page (Lee, 2026-11-24): no tiers, no "starting at". Linked from the
+# home page "Work with Lee" section, /consulting/, the LinkedIn series and one
+# line above the contact form, never from the navigation. Keep the URL.
+# Copy is final text from the WEB-57 spec: change it only when the spec changes.
 ---
 
 <section class="collection-hero">
   <div class="collection-hero-inner">
-    <span class="hero-eyebrow">Work with Lee</span>
-    <h1>For companies that build for engineers</h1>
-    <p>Your buyers are engineers. They can tell when marketing wrote it.</p>
+    <h1>Your buyers are engineers. They can tell when marketing wrote it.</h1>
   </div>
 </section>
 
@@ -28,14 +27,13 @@ permalink: /build-for-engineers/
 
 <section class="about-page-section consult-band consult-band--grey">
   <div class="about-page-section-inner consult-narrow">
-    <h2 class="section-title">What I do</h2>
+    <h2 class="section-title">One article a month, under my name</h2>
     <div class="consult-why">
       <%= render "why_photo" %>
       <div class="consult-why-text">
-        <p>I write about the problem your product solves, under my own name. Your buyers read it because it comes from someone who has built and run these systems.</p>
+        <p>I write about the problem your product solves, under my own byline. It runs on your blog, or in an outlet you choose. You see each piece first and tell me whether it meets your needs, yes or no. What gets written is my call.</p>
+        <p>I don&rsquo;t ghostwrite on this offer. If you want pieces under your own name, or help with your team&rsquo;s voice, see <a href="<%= relative_url '/your-message-sharpened/' %>">Your message, sharpened</a>.</p>
         <p>I spent seven years at Amazon, where I helped build AWS Elastic Beanstalk. Then eight years at New Relic, leading architecture for its observability platform. I wrote <em>Architecting for Scale</em> and <em>Overcoming IT Complexity</em> for O&rsquo;Reilly, and I write Software Architecture Insights for architects and engineering leaders.</p>
-        <p>Every piece carries my byline. I decide what I write. You see it before it goes out, and you tell me whether it meets your needs.</p>
-        <p>I don&rsquo;t ghostwrite. My name on the work is what you&rsquo;re buying.</p>
       </div>
     </div>
   </div>
@@ -43,9 +41,16 @@ permalink: /build-for-engineers/
 
 <section class="about-page-section consult-band">
   <div class="about-page-section-inner consult-narrow">
-    <h2 class="section-title">What working together looks like</h2>
-    <p>It starts with one article a month, on a problem your buyers have and how to think about it. You publish it on your blog, or in an outlet your buyers already read.</p>
-    <p>Bigger programs add white papers, webinars, and time with your founders on positioning and who buys first.</p>
+    <h2 class="section-title">Why not an AI agent?</h2>
+    <p>An agent can write a clean article in a minute. Your buyers have read plenty of them. They rarely read someone who has run systems at scale and will say what breaks. My name is on every piece, so I only write what I&rsquo;d defend to your buyer&rsquo;s face.</p>
+  </div>
+</section>
+
+<section class="about-page-section consult-band consult-band--grey">
+  <div class="about-page-section-inner consult-narrow">
+    <h2 class="section-title">Why not an agency?</h2>
+    <p>An agency gives you a team: a writer, an editor, an account manager. That works when you need volume. With me there&rsquo;s one person. I write it, my name is on it, and you talk to me directly.</p>
+    <p class="services-lead"><em>For agencies:</em> if you place named authors with technical vendors, I can write for your clients through you. <a href="<%= relative_url '/contact/?about=technical-voice' %>">Send me a note</a>.</p>
   </div>
 </section>
 
@@ -104,12 +109,12 @@ permalink: /build-for-engineers/
 
 <section class="about-page-cta">
   <div class="about-page-cta-inner">
-    <span class="section-label">Work with Lee</span>
-    <h2 class="section-title">Let&rsquo;s talk about your buyers</h2>
-    <p>A 30-minute call. Tell me what you sell, who buys it, and what they don&rsquo;t believe yet. If I&rsquo;m not the right person to write about it, I&rsquo;ll say so.</p>
+    <h2 class="section-title">Start with a 30-minute call</h2>
+    <p>Tell me what you sell, who buys it, and what they don&rsquo;t believe yet. If I&rsquo;m not the right person to write about it, I&rsquo;ll say so.</p>
+    <%# WEB-57: both event names fire until the Fathom view uses the new one. %>
     <div class="btn-group" style="justify-content:center; margin-top:2rem;">
-      <a href="https://savvycal.com/leeatchison/intro" class="btn btn-primary cta-book" target="_blank" rel="noopener" data-fathom-click="book-call-technical-voice">Book a call &rarr;</a>
+      <a href="https://savvycal.com/leeatchison/intro" class="btn btn-primary cta-book" target="_blank" rel="noopener" data-fathom-click="book-call-written-by-lee,book-call-technical-voice">Book a call &rarr;</a>
+      <a href="<%= relative_url '/contact/?about=technical-voice' %>" class="btn btn-outline cta-book" data-fathom-click="note-technical-voice">Send me a note</a>
     </div>
-    <p class="cta-note">Rather write first? <a href="<%= relative_url '/contact/?about=technical-voice' %>" data-fathom-click="note-technical-voice">Send me a note.</a></p>
   </div>
 </section>
