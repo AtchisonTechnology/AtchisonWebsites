@@ -4,6 +4,12 @@ order: 3
 description: >-
   Most cloud bills grow because nobody designed them. The three defaults
   behind the growth, and how to make cost a real requirement.
+lead_magnet:
+  name: "Cost Attribution Worksheet"
+  url: "https://atchisonacademy.com/free/cost-attribution-worksheet/"
+  campaign: "cost-attribution-worksheet"
+  pitch: "Work out who and what is behind your cloud bill."
+  button: "Get the worksheet"
 ---
 Your cloud bill keeps growing because nobody designed it. Most of the growth comes from three defaults: servers sized for the busiest hour that never scale down, resources nobody turned off, and AI features that charge for every call. Treat cost the way you treat latency and availability. Give it a target and an owner, and know what one transaction costs.
 

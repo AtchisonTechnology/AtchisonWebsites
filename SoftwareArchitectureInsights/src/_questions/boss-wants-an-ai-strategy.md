@@ -4,6 +4,11 @@ order: 5
 description: >-
   When leadership asks for an AI strategy, start with the business goal behind
   the request. Four questions to ask before anyone writes a line of code.
+lead_magnet:
+  name: "AI Maturity Self-Check"
+  url: "https://softwarearchitectureinsights.com/free/ai-maturity-self-check/"
+  pitch: "A one-page check of where your team really stands on AI."
+  button: "Get the self-check"
 ---
 When your boss asks for an AI strategy, start with the business goal behind the request, because it's rarely about AI. Ask what number they want to move, whether you have the data for it, whether something simpler would work, and who owns it after launch. Then write one page that turns "we need AI" into a decision they can make.
 
