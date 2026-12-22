@@ -91,13 +91,13 @@ Some work should retry hard. A background job that processes payments or sends i
 
 The difference is who's waiting. If a person is on the other end, a fast, clear failure usually beats a slow retry they've already given up on. If a queue is on the other end, patience is cheap.
 
-Make that choice on purpose, per call path, instead of copying the same default into every client library.
+Make that choice for each call path, instead of copying the same default into every client library.
 
 ## Trace One Request
 
 Pick one user request that matters, and trace it through every service it touches.
 
-At each hop, write down how many times it retries and how long it waits. Multiply the attempts together to get the number of calls one user request can become at the bottom of your stack.
+At each hop, find out how many times it retries and how long it waits. Multiply the attempts together to get the number of calls one user request can become at the bottom of your stack.
 
 If the number surprises you, it will surprise your database during the next incident too. Pick the layer that should own retries, and turn them off at the others.
 

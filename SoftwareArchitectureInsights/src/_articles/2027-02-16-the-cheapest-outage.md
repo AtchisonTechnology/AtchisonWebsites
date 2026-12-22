@@ -35,7 +35,7 @@ categories:
 
 ---
 
-Some of your systems should go down on purpose.
+Some of your systems should go down.
 
 That sounds strange coming from me. Three years ago I wrote that [planned outages are still outages](https://softwarearchitectureinsights.com/posts/planned-outages-are-still-outages/?utm_source=sai-email&utm_medium=email&utm_campaign=the-cheapest-outage&utm_content=body), and that the fix is maintenance your customers never notice. I still believe that, for the systems I was writing about.
 
@@ -83,7 +83,7 @@ Every dollar you don't spend on zero-downtime machinery for a back-office tool i
 
 Each nine, each standby, each retry and each second region has a price. Paying it everywhere means paying too much in places where it buys you nothing.
 
-A planned outage is the cheapest availability decision you can make, as long as you make it on purpose.
+A planned outage is the cheapest availability decision you can make, as long as you choose the system and the hour.
 
 ## Plan One Outage This Quarter
 
