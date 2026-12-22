@@ -99,15 +99,15 @@ For a lot of services, though, three nines is plenty. The fourth one costs real 
 
 ## Try It on One Service
 
-Pick one service you own that has an availability target. Write down the target, and who set it.
+Pick one service you own that has an availability target. Find out who set it.
 
-Then write down what it would take to drop it by one nine, and what that would save each month. Do the same for adding a nine.
+Then work out what it would take to drop it by one nine, and what that would save each month. Do the same for adding a nine.
 
 Take both numbers to whoever set the target. Ask them which one they'd pick now that they can see the price. You'll learn more about what your business actually needs from that conversation than from any SLA document.
 
 This is the idea at the center of my course *Architecting for Cost*.
 
-The lesson "The Fourth Axis" shows how to treat cost the way you already treat availability, latency and scalability. You design for it on purpose, and you make the trade-offs out loud.
+The lesson "The Fourth Axis" shows how to treat cost the way you already treat availability, latency and scalability. You design for it from the start, and you make the trade-offs out loud.
 
 The course is $99. [Take a look at it here.](https://softwarearchitectureinsights.kit.com/products/architecting-for-cost?utm_source=sai-email&utm_medium=email&utm_campaign=every-nine-has-a-price&utm_content=cta)
 
