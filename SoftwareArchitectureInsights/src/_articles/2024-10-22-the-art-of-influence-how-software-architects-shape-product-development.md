@@ -18,7 +18,7 @@ meta_description: Architects shape products the way a conductor shapes an orches
 slug: the-art-of-influence-how-software-architects-shape-product-development
 description: >
   A software architect's influence on a product rarely comes from the code they personally write. Like an orchestra conductor, their real leverage is breadth of perspective, coaching teams toward architectural judgment, and setting the standards that shape every decision underneath them.
-questions: [leadership-technical-debt]
+questions: [leadership-technical-debt, architecture-decisions-stick]
 categories:
   - "The Architect's Role"
 
