@@ -65,7 +65,7 @@ Next is the cost nobody wants to estimate, the customers who leave or don't rene
 
 Finally, add the data. If the outage loses the last fifteen minutes of orders, that's a different cost than one where nothing was lost. Recovering lost data, or explaining to a customer why it's gone, can cost more than the downtime itself.
 
-Write it all down with your assumptions next to each line. That page is your price.
+Add it all up, and you have your price.
 
 ## The Number Isn't One Number
 
