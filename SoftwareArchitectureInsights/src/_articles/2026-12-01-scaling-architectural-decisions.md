@@ -15,6 +15,7 @@ hero_image: scaling-architectural-decisions.png
 
 meta_description: "More architects fix the bottleneck and create a consistency problem. Domain owners and decision rights keep several architects giving one answer."
 slug: scaling-architectural-decisions
+questions: [architecture-decisions-stick]
 description: >
   The sequel to The Single-Architect Availability Problem. Once architectural
   judgment is spread across several architects, the bottleneck turns into a

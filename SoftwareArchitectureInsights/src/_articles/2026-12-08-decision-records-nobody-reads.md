@@ -15,6 +15,7 @@ hero_image: decision-records-nobody-reads.png
 
 meta_description: "Most teams write architecture decisions down, then can't find them. Tie records to services, mark what replaced what, and link them to risks and tiers."
 slug: decision-records-nobody-reads
+questions: [lead-architect-leaves, architecture-decisions-stick]
 description: >
   Most teams keep some kind of architecture decision record. Few can find the
   right one when it matters. Records fail because of where they live and how
