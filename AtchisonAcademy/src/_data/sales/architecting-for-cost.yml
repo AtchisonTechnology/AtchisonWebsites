@@ -42,7 +42,7 @@ price: 695
 # (same idea as an offer's opens_at), so merging early is safe. Keep
 # `price: 695` above: offers are checked against it.
 price_change:
-  at: 2027-01-01T00:00:00-08:00
+  at: 2026-12-23T00:00:00-08:00   # Lee moved this up from 2027-01-01 on 2026-12-23 (PNW Ferry #1920)
   price: 99
 currency: USD
 buy_url: "https://softwarearchitectureinsights.kit.com/products/architecting-for-cost"  # Lee 2026-10-02 (Q2)
