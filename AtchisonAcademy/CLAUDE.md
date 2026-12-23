@@ -301,7 +301,7 @@ deploy preview only, `?preview` in the URL skips the pre-open redirect so the
 page can be checked; production ignores it.
 
 **Price change (WEB-55).** A sales data file may carry `price_change: {at:, price:}`
-(Architecting for Cost: $99 from 2027-01-01 00:00 Pacific, permanent). From `at`
+(Architecting for Cost: $99 from 2026-12-23 00:00 Pacific, permanent; moved up from 2027-01-01). From `at`
 the sales page (not offers) shows the new price, and the team pack, the
 pay-yourself note and the team FAQ answer are dropped (`SellingPage#switched?`).
 A build before `at` renders today's page and also ships the new text as
