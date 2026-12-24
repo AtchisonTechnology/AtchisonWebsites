@@ -25,6 +25,7 @@ description: >
   person meets the failure, and a severity rubric built from reach,
   reversibility, and detection lag.
 meta_description: "AI belongs on the same risk matrix as everything else. What changes is the scoring: a new likelihood rubric and a new severity rubric."
+questions: [who-is-accountable-for-ai]
 categories:
   - "Security & Risk"
   - "AI-Native Architecture"
