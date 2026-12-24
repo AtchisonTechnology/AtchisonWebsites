@@ -19,6 +19,7 @@ meta_description: The EU AI Act applies based on output use, not company locatio
 slug: what-the-eu-ai-act-actually-requires-and-what-it-doesn-t
 description: >
   The EU AI Act's reach extends to any company whose AI system's output is used by people in the EU, no European office required. A plain-language breakdown of the four risk tiers, what high-risk systems (hiring, credit, biometrics) must actually do, and what the Act does not require.
+questions: [who-is-accountable-for-ai]
 categories:
   - "AI Ethics & Responsibility"
 

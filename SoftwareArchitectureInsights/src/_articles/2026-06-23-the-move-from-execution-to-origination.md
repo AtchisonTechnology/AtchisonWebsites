@@ -18,6 +18,7 @@ meta_description: Programmer employment fell 27% in two years while design-orien
 slug: the-move-from-execution-to-origination
 description: >
   Programmer employment fell more than 27% over two years while the Bureau of Labor Statistics projects growth in design-oriented development roles. The real dividing line isn't AI versus humans — it's execution versus origination, and your career depends on which side you're building toward.
+questions: [ai-replace-our-developers]
 categories:
   - "AI Strategy & Adoption"
   - "The Architect's Role"
