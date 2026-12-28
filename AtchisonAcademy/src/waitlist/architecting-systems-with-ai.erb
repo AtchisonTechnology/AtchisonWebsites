@@ -1,0 +1,39 @@
+---
+layout: bare
+page_class: "course selling waitlist-page"
+title: "Architecting Systems That Use AI opens April 12"
+description: "Join the waiting list for Architecting Systems That Use AI, and you'll hear three days before my other readers."
+# One-offer landing page (WEB-60): join the waiting list. No demo, no price,
+# no Buy button, and no links anywhere (bare layout). Shares the course page's
+# Kit form and tag (form 10133868, tag 27726628) on purpose: one waiting list.
+kit_form_uid: "2c980b5c9a"
+fathom_event: "waitlist-page-architecting-systems-with-ai"
+---
+
+<div class="selling-page">
+  <header class="selling-page-header">
+    <div class="sales-inner">
+      <h1>Architecting Systems That Use AI opens April 12.</h1>
+      <p>Join the waiting list, and you'll hear three days before my other readers.</p>
+    </div>
+  </header>
+
+  <div class="selling-page-body">
+    <div class="sales-inner">
+      <p>AI adds new ways for your system to fail. Providers go down, answers drift, and costs climb. This course shows you how to design for those failures. Put your email below to join.</p>
+
+      <% if data.kit_form_uid.to_s != "" %>
+        <div class="sales-kit-form" data-kit-form data-fathom-event="<%= data.fathom_event %>" data-success-message="Thanks. Check your inbox for an email from me, and if it asks you to confirm, click the button. The course opens Monday, April 12, and I'll email you that morning.">
+          <script async data-uid="<%= data.kit_form_uid %>" src="https://softwarearchitectureinsights.kit.com/<%= data.kit_form_uid %>/index.js"></script>
+        </div>
+      <% else %>
+        <p class="selling-placeholder">Signup form not configured yet: set <code>kit_form_uid</code> in this page's front matter.</p>
+      <% end %>
+
+      <p class="waitlist-fineprint">A short welcome note now, and an email the morning it opens.</p>
+      <%# Newsletter line: wording copied from the live webinar pages
+          (webinars/architecting-with-ai.erb), as the spec asks. %>
+      <p class="waitlist-fineprint">You'll also join my weekly newsletter, Software Architecture Insights. Unsubscribe anytime.</p>
+    </div>
+  </div>
+</div>

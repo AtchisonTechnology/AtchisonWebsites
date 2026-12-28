@@ -3343,6 +3343,13 @@ body.webinar .webinar-replay-lead {
   margin: 0 0 0.75rem;
 }
 body.webinar .webinar-replay-form .sales-kit-form { margin-top: 0; }
+/* Waiting-list landing page (WEB-60): small print under the form. */
+body.waitlist-page .waitlist-fineprint {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--aa-ink-muted);
+  margin: 0.75rem 0 0;
+}
 body.webinar .webinar-form-note {
   font-size: 0.85rem;
   line-height: 1.5;
