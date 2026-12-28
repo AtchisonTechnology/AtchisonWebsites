@@ -64,15 +64,9 @@ sections:
 # Delete this line on launch morning with the stage flip.
 preview_stage: open
 
-# TODO-PLACEHOLDER: each item below is waiting on Lee's answer (Will's open
-# questions A and D). Search this file for "TODO-PLACEHOLDER" to find the text.
-# Do not mark the pull request ready, or flip the stage, until Leo comments
-# with Lee's answer and these are resolved and this list is emptied.
+# Lee approved (a) to (d) on 2026-12-28. Only (e) is still open. Do not flip
+# the stage until it is resolved and this list is emptied.
 open_blockers:
-  - "(a) FAQ 'What if it isn't for me?' answer: Cost's refund wording, not yet approved for this course"
-  - "(b) Line under the price (price_section.refund): Cost's '30-day refund' and 'access does not expire' wording, not yet approved"
-  - "(c) 'Need more than one seat?' line (price_section.team_line and the FAQ team answer): copy not yet approved"
-  - "(d) utm_campaign=systems-launch in price_section.team_line's contact link: campaign name not yet approved"
   - "(e) buy_url: the Kit product slug is a guess. The product is made by Apr 9; match its real slug"
 
 open_sections:
@@ -89,7 +83,7 @@ open_sections:
 
 price: 149
 currency: USD
-# TODO-PLACEHOLDER (e): Kit product slug unverified.
+# (e): Kit product slug unverified.
 buy_url: "https://softwarearchitectureinsights.kit.com/products/architecting-systems-with-ai"
 buy_label: "Buy the course"
 fathom_event: buy-architecting-systems-with-ai
@@ -118,13 +112,11 @@ hero_demo_button: true
 price_section:
   heading: "Get the full course"
   summary: "One price, all ten modules, every worksheet and template, the final quiz and your certificate."
-  # TODO-PLACEHOLDER (b): Cost's wording, pending Lee's yes.
   refund: "30-day refund, no questions asked. Your course access does not expire."
   not_sure: "Watch Module 1 free. No card, nothing to buy."
-  # TODO-PLACEHOLDER (c) and (d): wording pending Lee; the link's campaign name
-  # is also pending. {team_contact} becomes a "Contact me" link to
-  # team_contact_url (the plain {contact} link has no campaign tag).
-  team_line: "Each person buys their own seat at $149. For anything bigger, {team_contact}."
+  # {team_contact} becomes a "Contact me" link to team_contact_url (the plain
+  # {contact} link has no campaign tag). No team pack is priced.
+  team_line: "Need more than one seat? {team_contact}"
   team_contact_url: "https://leeatchison.com/contact/?utm_source=atchisonacademy&utm_medium=web&utm_campaign=systems-launch&utm_content=team"
 
 manager:
@@ -273,10 +265,8 @@ faq:
     - q: "Does it cover agents?"
       a: "Up to the edge. Module 9 covers what the model is allowed to do, and where AI as a dependency ends and AI as an orchestrator begins."
     - q: "Can I buy it for my team?"
-      a: "Yes, once it opens. There will be a five-seat pack. Need more seats? {contact}."
-      # TODO-PLACEHOLDER (c): wording pending Lee.
-      a_open: "Each person buys their own seat at $149. For anything bigger, {contact}."
-    # TODO-PLACEHOLDER (a): the answer is Cost's wording, pending Lee's yes.
+      a: "Yes, once it opens. Need more than one seat? {contact}."
+      a_open: "Need more than one seat? {contact}."
     - q: "What if it isn't for me?"
       open_only: true
       a: "Email within 30 days for a full refund. No questions asked."
