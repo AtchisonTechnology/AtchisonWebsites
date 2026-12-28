@@ -1,0 +1,237 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# gosai.link link generator (WEB-59).
+#
+# Reads every SAI article (SoftwareArchitectureInsights/src/_articles/*.md) and
+# gosai/links/campaigns.yml, and writes:
+#   gosai/links/codes.csv     append-only: slug, code, date (a code never changes)
+#   gosai/links/retired.csv   append-only: slug, date the article was first seen missing
+#   gosai/public/_redirects   every redirect, catch-all last
+#   gosai/LINKS.md            the registry, one row per redirect
+#
+# Run it from anywhere: `ruby gosai/bin/generate`. It is standard library only
+# and runs on the Ruby that Netlify's build image ships. It is idempotent, and
+# it fails (non-zero exit) if anything it wrote is inconsistent.
+#
+# Nobody runs this by hand for an article. The GitHub Action
+# (.github/workflows/gosai-links.yml) runs it on a pull request that touches
+# src/_articles/ and commits the result to the same branch, and Netlify's build
+# for gosai runs it again, so the deployed site always matches the articles.
+
+require 'csv'
+require 'date'
+require 'digest'
+require 'yaml'
+
+ROOT      = File.expand_path('..', __dir__)               # gosai/
+REPO      = File.expand_path('..', ROOT)
+ARTICLES  = File.join(REPO, 'SoftwareArchitectureInsights', 'src', '_articles')
+CODES     = File.join(ROOT, 'links', 'codes.csv')
+RETIRED   = File.join(ROOT, 'links', 'retired.csv')
+CAMPAIGNS = File.join(ROOT, 'links', 'campaigns.yml')
+REDIRECTS = File.join(ROOT, 'public', '_redirects')
+LINKS_MD  = File.join(ROOT, 'LINKS.md')
+
+ALPHABET = '23456789abcdefghjkmnpqrstuvwxyz'
+BASE     = ALPHABET.length # 32
+SPACE    = BASE**4
+SAI      = 'https://softwarearchitectureinsights.com'
+CATCH_ALL = "#{SAI}/?utm_source=gosai&utm_medium=shortlink&utm_campaign=evergreen&utm_content=catchall"
+
+# channel letter => [utm_source, name, how many links]
+CHANNELS = {
+  'p' => ['linkedin', 'LinkedIn', 6],
+  'x' => ['x', 'X', 9],
+  't' => ['threads', 'Threads', 9]
+}.freeze
+
+TODAY = ENV['GOSAI_TODAY'] || Date.today.iso8601
+
+def fail!(msg)
+  warn "gosai generate: #{msg}"
+  exit 1
+end
+
+def read_csv(path)
+  return [] unless File.exist?(path)
+  CSV.read(path).reject { |r| r.empty? || r[0].to_s.start_with?('#') }.drop(1)
+end
+
+def code_for(slug, taken)
+  n = Digest::SHA256.hexdigest(slug).to_i(16) % SPACE
+  loop do
+    code = +''
+    v = n
+    4.times do
+      code.prepend(ALPHABET[v % BASE])
+      v /= BASE
+    end
+    return code unless taken.include?(code)
+    n = (n + 1) % SPACE
+  end
+end
+
+# ---- inputs ---------------------------------------------------------------
+
+articles = Dir.glob(File.join(ARTICLES, '*.md')).sort.map do |file|
+  text = File.read(file)
+  m = text.match(/\A---\s*\n(.*?)\n---\s*(\n|\z)/m) or fail!("no front matter in #{file}")
+  fm = YAML.safe_load(m[1], permitted_classes: [Date, Time], aliases: true) || {}
+  slug = fm['slug'].to_s.strip
+  fail!("no slug in #{file}") if slug.empty?
+  fail!("slug has characters a URL path should not: #{slug}") unless slug.match?(/\A[a-z0-9][a-z0-9-]*\z/)
+  { slug: slug, title: fm['title'].to_s.strip, date: fm['date'].to_s[0, 10] }
+end
+dupes = articles.group_by { |a| a[:slug] }.select { |_, v| v.size > 1 }.keys
+fail!("duplicate slugs: #{dupes.join(', ')}") unless dupes.empty?
+
+campaigns = File.exist?(CAMPAIGNS) ? (YAML.safe_load(File.read(CAMPAIGNS), permitted_classes: [Date]) || {}) : {}
+campaigns = campaigns['campaigns'] || []
+campaigns.each do |c|
+  %w[code destination campaign].each { |k| fail!("campaign missing #{k}: #{c.inspect}") if c[k].to_s.strip.empty? }
+  unless c['code'].to_s.match?(/\A[#{ALPHABET}]{4}\z/)
+    fail!("campaign code must be 4 characters from #{ALPHABET}: #{c['code']}")
+  end
+end
+
+# ---- codes (append-only) ----------------------------------------------------
+
+codes = read_csv(CODES).map { |slug, code, date| { slug: slug, code: code, date: date } }
+by_slug = codes.each_with_object({}) { |c, h| h[c[:slug]] = c }
+taken = codes.map { |c| c[:code] }
+
+new_rows = []
+articles.sort_by { |a| [a[:date], a[:slug]] }.each do |a|
+  next if by_slug.key?(a[:slug])
+  code = code_for(a[:slug], taken)
+  taken << code
+  row = { slug: a[:slug], code: code, date: TODAY }
+  by_slug[a[:slug]] = row
+  new_rows << row
+end
+campaigns.each do |c|
+  key = "campaign:#{c['campaign']}"
+  if by_slug.key?(key)
+    fail!("campaign #{c['campaign']} already has code #{by_slug[key][:code]}; codes never change") if by_slug[key][:code] != c['code']
+    next
+  end
+  fail!("campaign code #{c['code']} is already taken") if taken.include?(c['code'])
+  taken << c['code']
+  row = { slug: key, code: c['code'], date: TODAY }
+  by_slug[key] = row
+  new_rows << row
+end
+
+unless new_rows.empty?
+  File.write(CODES, "slug,code,date\n") unless File.exist?(CODES)
+  File.open(CODES, 'a') { |f| new_rows.each { |r| f.puts [r[:slug], r[:code], r[:date]].to_csv } }
+  codes.concat(new_rows)
+end
+fail!('codes.csv has a duplicate code') if codes.map { |c| c[:code] }.uniq.size != codes.size
+fail!('codes.csv has a duplicate slug') if codes.map { |c| c[:slug] }.uniq.size != codes.size
+
+# ---- retired (append-only) --------------------------------------------------
+
+current = articles.map { |a| a[:slug] } + campaigns.map { |c| "campaign:#{c['campaign']}" }
+retired = read_csv(RETIRED).map { |slug, date| [slug, date] }.to_h
+missing = codes.map { |c| c[:slug] }.reject { |s| current.include?(s) }
+campaign_gone = missing.select { |s| s.start_with?('campaign:') }
+fail!("campaign removed from campaigns.yml (keep it and add `retired: YYYY-MM-DD`): #{campaign_gone.join(', ')}") unless campaign_gone.empty?
+fresh = missing.reject { |s| retired.key?(s) }
+unless fresh.empty?
+  File.write(RETIRED, "slug,date\n") unless File.exist?(RETIRED)
+  File.open(RETIRED, 'a') { |f| fresh.each { |s| f.puts [s, TODAY].to_csv; retired[s] = TODAY } }
+end
+campaigns.each { |c| retired["campaign:#{c['campaign']}"] = c['retired'].to_s if c['retired'] }
+
+# ---- links ------------------------------------------------------------------
+
+def tags(source, campaign, n)
+  "utm_source=#{source}&utm_medium=social&utm_campaign=#{campaign}&utm_content=post-#{n}"
+end
+
+def join_tags(dest, t)
+  dest + (dest.include?('?') ? '&' : '?') + t
+end
+
+links = [] # path, destination, tags (array), created, for, retired
+
+order = []
+articles.sort_by { |a| [a[:date], a[:slug]] }.each { |a| order << [:article, a] }
+campaigns.each { |c| order << [:campaign, c] }
+(missing - campaign_gone).each { |s| order << [:gone, { slug: s }] }
+
+order.each do |kind, item|
+  slug = kind == :campaign ? "campaign:#{item['campaign']}" : item[:slug]
+  code = by_slug[slug][:code]
+  created = by_slug[slug][:date]
+  retired_on = retired[slug]
+  name, base, utm_campaign =
+    case kind
+    when :article  then ["Article \"#{item[:title]}\"", "#{SAI}/posts/#{item[:slug]}/", item[:slug]]
+    when :campaign then ["Campaign \"#{item['campaign']}\"", item['destination'], item['campaign']]
+    else                ["Article #{item[:slug]} (removed from the site)", "#{SAI}/posts/#{item[:slug]}/", item[:slug]]
+    end
+  CHANNELS.each do |letter, (source, label, count)|
+    (1..count).each do |n|
+      links << {
+        path: "/#{code}#{letter}#{n}",
+        dest: join_tags(base, tags(source, utm_campaign, n)),
+        tags: [source, 'social', utm_campaign, "post-#{n}"],
+        created: created,
+        for: "#{name}, #{label} post #{n}",
+        retired: retired_on
+      }
+    end
+  end
+end
+
+fail!('a path is longer than 6 characters') if links.any? { |l| l[:path].length - 1 > 6 }
+fail!('duplicate path') if links.map { |l| l[:path] }.uniq.size != links.size
+
+# ---- _redirects -------------------------------------------------------------
+
+File.open(REDIRECTS, 'w') do |f|
+  f.puts '# GENERATED by gosai/bin/generate. Never hand-edit.'
+  f.puts '# 302 only, never forced. Known paths first, the catch-all last (Netlify uses the first match).'
+  f.puts '# Each path is listed again in capitals so a typed /K7M2P1 works (paths are case-sensitive).'
+  links.each do |l|
+    f.puts "#{l[:path]} #{l[:dest]} 302"
+    f.puts "#{l[:path].upcase} #{l[:dest]} 302"
+  end
+  f.puts "/* #{CATCH_ALL} 302"
+end
+
+# ---- LINKS.md ---------------------------------------------------------------
+
+File.open(LINKS_MD, 'w') do |f|
+  f.puts '<!-- GENERATED by gosai/bin/generate. Never hand-edit; edit the articles or gosai/links/campaigns.yml instead. -->'
+  f.puts
+  f.puts '# gosai.link link registry'
+  f.puts
+  f.puts 'Generated file. Do not edit by hand: a pull request that touches `SoftwareArchitectureInsights/src/_articles/` gets its links, this file and `public/_redirects` committed to the same branch by the `gosai-links` GitHub Action, and the Netlify build runs the same generator.'
+  f.puts
+  f.puts 'Every article gets 24 links: `<article code><channel letter><post number>`, channel `p` = LinkedIn (1 to 6), `x` = X (1 to 9), `t` = Threads (1 to 9). Campaigns that are not articles come from `links/campaigns.yml`. Each path also works in capitals (`/K7M2P1`), and with a trailing slash. Paths are never reused. A retired path stays here, marked retired with the date, and keeps redirecting. Anything not listed goes to the catch-all: `' + CATCH_ALL + '`.'
+  f.puts
+  f.puts 'Tags are written `source / medium / campaign / content`.'
+  f.puts
+  f.puts '| Path | Destination | Tags | Date created | Created for | Where used |'
+  f.puts '| -- | -- | -- | -- | -- | -- |'
+  links.each do |l|
+    made_for = l[:retired] ? "#{l[:for]} (retired #{l[:retired]})" : l[:for]
+    f.puts "| `#{l[:path]}` | `#{l[:dest]}` | `#{l[:tags].join(' / ')}` | #{l[:created]} | #{made_for} | |"
+  end
+end
+
+# ---- self-check -------------------------------------------------------------
+
+rules = File.readlines(REDIRECTS).reject { |l| l.start_with?('#') || l.strip.empty? }
+fail!('redirect count is not 2 per link + 1 catch-all') if rules.size != links.size * 2 + 1
+fail!('catch-all is not last') unless rules.last.start_with?('/* ')
+rows = File.readlines(LINKS_MD).grep(/\A\| `\//)
+fail!('LINKS.md rows do not match the redirects') if rows.size != links.size
+rule_paths = rules.first(rules.size - 1).each_slice(2).map { |a, _| a.split.first }
+fail!('LINKS.md paths do not match the redirects') if rows.map { |r| r[/`(\/[^`]+)`/, 1] } != rule_paths
+
+puts "gosai: #{articles.size} articles, #{campaigns.size} campaigns, #{links.size} links, #{new_rows.size} new codes"
