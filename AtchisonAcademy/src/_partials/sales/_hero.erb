@@ -40,6 +40,13 @@
         </div>
       <% else %>
         <%= render "sales/buy", page: page, content: "hero" %>
+        <%# Open stage of a course that has a free demo: a line and a second button. %>
+        <% if sales.hero_note %>
+          <p class="sales-hero-note"><%= sales_text sales.hero_note, sales %></p>
+        <% end %>
+        <% if sales.hero_demo_button %>
+          <div class="sales-cta-row"><a href="#demo" class="btn btn-outline btn-outline--dark">Try Module 1 free</a></div>
+        <% end %>
       <% end %>
     </div>
   </div>

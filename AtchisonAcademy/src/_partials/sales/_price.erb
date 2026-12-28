@@ -11,6 +11,14 @@
     <% elsif price&.note && page.offer? %>
       <p class="sales-price-note"><%= sales_text price.note, page.sales %></p>
     <% end %>
+    <%# Courses with a free demo (task 2338): a pointer to it, and the team line. %>
+    <% if price&.not_sure && !page.offer? %>
+      <p class="sales-price-note"><strong>Not sure yet?</strong> <%= sales_text price.not_sure, page.sales %>
+        <a href="#demo" class="btn btn-outline btn-outline--dark sales-price-demo">Get the free demo</a></p>
+    <% end %>
+    <% if price&.team_line && !page.offer? %>
+      <p class="sales-price-note"><strong>Buying for your team?</strong> <%= sales_text(price.team_line, page.sales).to_str.gsub("{team_contact}", %(<a href="#{ERB::Util.html_escape(price.team_contact_url || page.sales.contact_url)}">#{ERB::Util.html_escape(page.sales.contact_label)}</a>)).html_safe %></p>
+    <% end %>
     <%# 5-seat pack: main sales page only, and only until price_change.at.
         Every offer page hides it. %>
     <% team = page.team_pack %>

@@ -44,6 +44,89 @@ sections:
   - waitlist
   - faq
 
+# ---------------------------------------------------------------------------
+# THE OPEN VERSION (task 2338). Everything below up to `problem:` is read only
+# when the page is open. While `stage: coming_soon` it is ignored, so no price,
+# sale or Buy button can print early. Launch morning (Mon Jun 7, 2027, 8 am
+# Pacific) is one edit: `stage: open`, delete `preview_stage`, empty
+# `open_blockers`. A production build of an open page fails until the blockers
+# are gone.
+# Spec: Dropbox `Atchison Academy/architecting-systems-with-ai/Marketing/
+# Course Page Launch Spec.md`; copy: `Marketing/Course Launches/Velocity/
+# Sales Page Copy.md`.
+# ---------------------------------------------------------------------------
+
+# A Netlify DEPLOY PREVIEW renders the open page; production ignores this.
+# Delete this line on launch morning with the stage flip.
+preview_stage: open
+
+# TODO-PLACEHOLDER: each item below is waiting on Lee's answer (Will's open
+# questions A and D). Search this file for "TODO-PLACEHOLDER" to find the text.
+# Do not mark the pull request ready, or flip the stage, until Leo comments
+# with Lee's answer and these are resolved and this list is emptied.
+open_blockers:
+  - "(a) FAQ 'What if it isn't for me?' answer: Cost's refund wording, not yet approved for this course"
+  - "(b) Line under the price (price_section.refund): Cost's '30-day refund' and 'access does not expire' wording, not yet approved"
+  - "(c) 'Need more than one seat?' line (price_section.team_line and the FAQ team answer): copy not yet approved"
+  - "(d) utm_campaign=velocity-launch in price_section.team_line's contact link: campaign name not yet approved"
+  - "(e) buy_url: the Kit product slug is a guess. The product is made by Jun 4; match its real slug"
+
+open_sections:
+  - problem
+  - quotes
+  - who
+  - demo
+  - modules
+  - includes
+  - manager
+  - about
+  - price
+  - faq
+
+price: 149
+currency: USD
+# TODO-PLACEHOLDER (e): Kit product slug unverified.
+buy_url: "https://softwarearchitectureinsights.kit.com/products/architecting-for-ai-velocity"
+buy_label: "Buy the course"
+fathom_event: buy-architecting-for-ai-velocity
+
+# Launch sale: $99 with $149 struck through, Mon Jun 7 to Tue Jul 6, 2027,
+# 11:59 pm Pacific (Lee, 2026-12-28). Ends by script, no rebuild: see the
+# note on `sale:` in architecting-systems-with-ai.yml. The Kit coupon
+# VELOCITY99 must expire at the same moment.
+sale:
+  price: 99
+  regular_price: 149
+  starts: 2027-06-07T08:00:00-07:00
+  ends: 2027-07-06T23:59:00-07:00
+  coupon: VELOCITY99
+  line: "Launch price $99 through Tuesday, July 6 (11:59 pm Pacific)."
+  line_short: "Launch price $99 through Tuesday, July 6."
+
+# Under the Buy button, and the second hero button.
+hero_note: "Self-paced. Eight modules, 33 video lessons. Try Module 1 free first."
+hero_demo_button: true
+
+price_section:
+  heading: "Get the full course"
+  summary: "One price, all eight modules, the exercises, every quiz and your certificate."
+  # TODO-PLACEHOLDER (b): Cost's wording, pending Lee's yes.
+  refund: "30-day refund, no questions asked. Your course access does not expire."
+  not_sure: "Watch Module 1 free."
+  # TODO-PLACEHOLDER (c) and (d): wording pending Lee; the link's campaign name
+  # is also pending. {team_contact} becomes a "Contact me" link to
+  # team_contact_url (the plain {contact} link has no campaign tag).
+  team_line: "Each person buys their own seat at $149. For anything bigger, {team_contact}."
+  team_contact_url: "https://leeatchison.com/contact/?utm_source=atchisonacademy&utm_medium=web&utm_campaign=velocity-launch&utm_content=team"
+
+manager:
+  heading: "Need your manager's yes?"
+  subhead: "Send them this."
+  box_label: "Message to forward"
+  message:
+    - "Architecting for AI Velocity is a $149 self-paced course for architects on AI-assisted teams. It shows where our speed gains are leaking out, in refactoring, duplication, onboarding and review load, and how to point AI at the work it skips. I'd like to take it on our learning budget:"
+    - "https://atchisonacademy.com/courses/architecting-for-ai-velocity/"
+
 problem:
   heading: "More code, less system"
   paragraphs:
@@ -144,6 +227,8 @@ faq:
   items:
     - q: "When does the full course open?"
       a: "Soon. Join the waiting list and I'll email you the day it does."
+      q_open: "Is it open now?"
+      a_open: "Yes. Buy it above, or watch Module 1 free first."
     - q: "Is the demo free?"
       a: "Yes. The introduction, all four Module 1 videos and the Module 1 quiz. No card, and nothing to buy."
     - q: "How do I get into the demo?"
@@ -156,3 +241,9 @@ faq:
       a: "No. That's a different course, *Architecting Systems That Use AI*. This one is about the code your team writes with AI."
     - q: "Can I buy it for my team?"
       a: "Yes, once it opens. There will be a five-seat pack. Need more seats? {contact}."
+      # TODO-PLACEHOLDER (c): wording pending Lee.
+      a_open: "Each person buys their own seat at $149. For anything bigger, {contact}."
+    # TODO-PLACEHOLDER (a): the answer is Cost's wording, pending Lee's yes.
+    - q: "What if it isn't for me?"
+      open_only: true
+      a: "Email within 30 days for a full refund. No questions asked."

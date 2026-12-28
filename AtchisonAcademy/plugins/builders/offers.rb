@@ -57,7 +57,8 @@ class Builders::Offers < SiteBuilder
     # course listings use it for the "Coming Soon" label, so the label goes
     # away on its own when the page flips to `stage: open`.
     helper :coming_soon_course? do |resource|
-      sales_for(resource)&.stage == "coming_soon"
+      sales = sales_for(resource)
+      !sales.nil? && Builders::Offers.effective_stage(sales) == "coming_soon"
     end
 
     # Everything a selling-page partial needs, with the offer's overrides
@@ -113,6 +114,18 @@ class Builders::Offers < SiteBuilder
     end
   end
 
+  # The stage a build renders. It is the data file's `stage:`, except that a
+  # Netlify deploy preview honours `preview_stage: open` (so the open page can
+  # be checked while production stays coming soon). Production never reads it.
+  def self.effective_stage(sales)
+    stage = sales["stage"] || "open"
+    if stage == "coming_soon" && ENV["CONTEXT"] == "deploy-preview" && sales["preview_stage"] == "open"
+      "open"
+    else
+      stage
+    end
+  end
+
   def self.tag_url(url, content:, campaign: nil)
     uri = URI.parse(url)
     params = URI.decode_www_form(uri.query.to_s)
@@ -152,6 +165,7 @@ class Builders::Offers < SiteBuilder
         raise "src/_data/sales/#{key}.yml: stage: #{stage} is not valid — " \
               "expected one of #{STAGES.join(", ")}"
       end
+      validate_open_blockers!(key, sales)
       next unless stage == "coming_soon"
 
       %w[demo waitlist].each do |block|
@@ -167,6 +181,20 @@ class Builders::Offers < SiteBuilder
               "put the real Kit form id in before this page goes live"
       end
     end
+  end
+
+  # `open_blockers:` lists things still waiting on Lee's answer (task 2338).
+  # While any remain, a production build of an OPEN page fails, so the stage
+  # cannot be flipped with a placeholder still in the copy. A coming-soon
+  # build and a deploy preview are unaffected.
+  def validate_open_blockers!(key, sales)
+    blockers = Array(sales["open_blockers"])
+    return if blockers.empty?
+    return unless Builders::Offers.effective_stage(sales) == "open"
+    return unless Bridgetown.env.production? && ENV["CONTEXT"] != "deploy-preview"
+
+    raise "src/_data/sales/#{key}.yml: open_blockers still has #{blockers.size} item(s) — " \
+          "resolve each placeholder, then empty the list before the page opens:\n  - #{blockers.join("\n  - ")}"
   end
 
   def prepare_offer!(site, offer)
@@ -270,8 +298,29 @@ class Builders::Offers < SiteBuilder
     def offer? = !offer.nil?
     # "open" (the default) or "coming_soon": no price, no Buy button, a free
     # demo and a waiting list instead (WEB-17).
-    def stage = sales.stage || "open"
+    def stage = Builders::Offers.effective_stage(sales)
     def coming_soon? = stage == "coming_soon"
+    # The section list for the stage rendered. An open page may carry its own
+    # `open_sections:` (the data file keeps the coming-soon list in `sections:`).
+    def sections
+      coming_soon? ? sales.sections : (sales.open_sections || sales.sections)
+    end
+    # Launch sale (task 2338): a `sale:` block ({price, regular_price, ends,
+    # coupon, line, line_short}). Never on a coming-soon page, never on an
+    # offer, and gone once `ends` has passed. A page built before `ends` also
+    # carries the after-sale state as data-after-* attributes, which index.js
+    # swaps in once the visitor's clock passes `ends`: the sale ends with no
+    # rebuild and nobody awake.
+    def sale_ends
+      return nil if sales.sale.nil?
+
+      raw = sales.sale["ends"]
+      @sale_ends ||= raw.is_a?(Time) ? raw : Time.parse(raw.to_s)
+    end
+    def sale = (!offer? && !coming_soon? && sales.sale && Time.now < sale_ends) ? sales.sale : nil
+    def sale? = !sale.nil?
+    # The Buy href once the sale is over, for index.js to swap in.
+    def buy_url_after(content) = sale? ? Builders::Offers.tag_url(sales.buy_url, content: content) : nil
     # WEB-55: a sales page's `price_change:` ({at:, price:}) switches its
     # price, and drops the team pack and the pay-yourself note, at `at`.
     # `switched?`: the build is already past `at`, so the page renders the new
@@ -289,6 +338,7 @@ class Builders::Offers < SiteBuilder
     def after_price = sales.price_change&.price
     def price
       return offer.data.price if offer?
+      return sale.price if sale?
 
       switched? ? after_price : sales.price
     end
@@ -336,6 +386,7 @@ class Builders::Offers < SiteBuilder
 
     def buy_url(content)
       base = offer? ? offer.data.buy_url : sales.buy_url
+      base = with_promo(base, sale.coupon) if sale?
       Builders::Offers.tag_url(base, content: content, campaign: campaign)
     end
 
@@ -346,6 +397,13 @@ class Builders::Offers < SiteBuilder
     end
 
     def money(amount) = "$#{amount}"
+
+    # The Buy URL with the sale's coupon (?promo=CODE), keeping any query.
+    def with_promo(url, coupon)
+      uri = URI.parse(url)
+      uri.query = URI.encode_www_form(URI.decode_www_form(uri.query.to_s) + [["promo", coupon]])
+      uri.to_s
+    end
 
     # "Ends Sunday, November 22 at midnight Pacific", or nil when the offer
     # has no advertised end or doesn't show it. An offer's `end_line:`

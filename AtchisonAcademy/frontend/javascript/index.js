@@ -136,6 +136,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.querySelectorAll("[data-after-text]").forEach((el) => { el.textContent = el.dataset.afterText })
   document.querySelectorAll("[data-after-html]").forEach((el) => { el.innerHTML = el.dataset.afterHtml })
+  // The launch sale's Buy links go back to the plain product link (task 2338).
+  document.querySelectorAll("[data-after-href]").forEach((el) => { el.setAttribute("href", el.dataset.afterHref) })
   document.querySelectorAll("[data-copy-text-after]").forEach((el) => { el.dataset.copyText = el.dataset.copyTextAfter })
   document.querySelectorAll("[data-after-hide]").forEach((el) => el.remove())
 })()

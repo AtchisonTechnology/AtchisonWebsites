@@ -19,11 +19,14 @@
     preview, ?preview=after / ?preview=before forces either side. %>
 <% if page.pending? %>
 <div hidden data-price-switch-at="<%= page.change_at.iso8601 %>"<% if ENV["CONTEXT"] == "deploy-preview" %> data-switch-preview-allowed<% end %>></div>
+<% elsif page.sale? %>
+<%# Launch sale (task 2338): same swap, at the sale's end. No rebuild needed. %>
+<div hidden data-price-switch-at="<%= page.sale_ends.iso8601 %>"<% if ENV["CONTEXT"] == "deploy-preview" %> data-switch-preview-allowed<% end %>></div>
 <% end %>
 
 <%= render "sales/hero", page: page %>
 
-<% page.sales.sections.each do |name| %>
+<% page.sections.each do |name| %>
   <% if name == "price" %>
     <% if body.to_s.strip != "" %>
       <section class="sales-section sales-extra">
@@ -38,7 +41,7 @@
 <% end %>
 
 <%# Quotes from src/_data/testimonials.yml for this product's course page (WEB-25 §7). %>
-<% unless page.sales.sections.include?("reviews") %>
+<% unless page.sections.include?("reviews") %>
 <%= render "testimonials", slug: File.basename(page.sales.sales_url.to_s.chomp("/")) %>
 <% end %>
 
