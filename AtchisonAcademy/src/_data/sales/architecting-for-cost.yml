@@ -78,6 +78,7 @@ sections:
   - includes
   - manager            # sales page only (WEB-36)
   - about
+  - reviews            # testimonials.yml entries for this slug, just above the price box
   - price
   - faq
 
