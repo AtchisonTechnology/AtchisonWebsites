@@ -38,7 +38,9 @@
 <% end %>
 
 <%# Quotes from src/_data/testimonials.yml for this product's course page (WEB-25 §7). %>
+<% unless page.sales.sections.include?("reviews") %>
 <%= render "testimonials", slug: File.basename(page.sales.sales_url.to_s.chomp("/")) %>
+<% end %>
 
 <section class="sales-closing">
   <div class="sales-inner">

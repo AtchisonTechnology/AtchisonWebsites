@@ -1,4 +1,4 @@
-# Testimonials shown on this site (WEB-25 §7). Starts empty.
+# Testimonials shown on this site (WEB-25 §7).
 #
 # Each entry:
 #   - quote: "The words, trimmed if needed, never changed in meaning."
@@ -12,5 +12,19 @@
 #     netlify_submission: 12       # Academy `testimonial` form submission number: the consent record
 #
 # Course and book pages show up to three entries whose `slugs` include the
-# page's slug, in file order. No match, no block.
-[]
+# page's slug, in file order. No match, no block. On the Architecting for Cost
+# sales page they show just above the price box (the `reviews` section).
+# A quote may have several paragraphs, separated by a blank line.
+- quote: |
+    Most cloud cost courses teach you how to spend less. This one teaches you how to spend wisely, and how to prove it. Lee Atchison treats cost as a true architectural discipline, connecting design decisions to cost per unit and, ultimately, to business value.
+
+    What sets the course apart is that it doesn't stop at the technology: it shows you how to justify costs and budgets with the finance team, in terms they can act on. That is where many sound architectures win or lose their support.
+
+    The templates and worksheets are outstanding. They are practical, thoughtfully designed, and ready to turn cost management from a good intention into a working practice.
+
+    Highly recommended for architects who want greater business influence, and for technology leaders accountable for both innovation and the budget behind it.
+  name: "David Tanjaya"
+  title: "course graduate"
+  about: course
+  slugs: [architecting-for-cost]
+  date: 2026-12-28
