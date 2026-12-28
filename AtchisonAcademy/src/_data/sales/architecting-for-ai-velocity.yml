@@ -25,7 +25,7 @@ slogan: "Keep the speed. Keep the system."
 description: "AI is very good at exactly the work it defers. This course shows architects how to point it at that work, and keep the speed."
 
 # Contact link for the copy's [Contact me].
-contact_url: "https://leeatchison.com/contact/"
+contact_url: "https://leeatchison.com/contact/?utm_source=atchisonacademy&utm_medium=web&utm_campaign=velocity-launch&utm_content=team"
 contact_label: "Contact me"
 
 # No hero_image, trailer poster or og_image yet: the trailer shows a plain
@@ -106,8 +106,8 @@ price_section:
   summary: "One price, all eight modules, the exercises, every quiz and your certificate."
   refund: "30-day refund, no questions asked. Your course access does not expire."
   not_sure: "Watch Module 1 free."
-  # {team_contact} becomes a "Contact me" link to team_contact_url (the plain
-  # {contact} link has no campaign tag). No team pack is priced.
+  # {team_contact} becomes a "Contact me" link to team_contact_url; the FAQ's
+  # {contact} link uses contact_url, which carries the same UTM tags. No team pack is priced.
   team_line: "Need more than one seat? {team_contact}"
   team_contact_url: "https://leeatchison.com/contact/?utm_source=atchisonacademy&utm_medium=web&utm_campaign=velocity-launch&utm_content=team"
 
@@ -176,7 +176,7 @@ modules:
     - title: "AI Just Wants to Pass Tests"
       summary: "AI optimizes for the thing you asked for. Why tests and code share the same blind spot, and the design work that closes it."
     - title: "AI Only Goes Where You Point It"
-      summary: "Nobody asks AI to refactor, touch legacy code or integrate, so none of it happens. How to assign that work on purpose, and lower its risk."
+      summary: "Nobody asks AI to refactor, touch legacy code or integrate, so none of it happens. How to decide which work goes to AI, and lower its risk."
     - title: "DRY, and AI Does the Opposite"
       summary: "Duplication climbs and the code becomes a pile of features. How to make existing code findable, for AI and humans alike."
     - title: "Changed Code Is Destabilized Code"

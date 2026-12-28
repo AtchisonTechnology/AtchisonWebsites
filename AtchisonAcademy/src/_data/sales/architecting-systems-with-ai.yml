@@ -29,7 +29,7 @@ slogan: "Wrong is not the same as down."    # kept (Lee, 2026-10-30)
 description: "An AI feature is a distributed system with a badly behaved dependency. This course teaches you to architect around it."
 
 # Contact link for the copy's [Contact me].
-contact_url: "https://leeatchison.com/contact/"
+contact_url: "https://leeatchison.com/contact/?utm_source=atchisonacademy&utm_medium=web&utm_campaign=systems-launch&utm_content=team"
 contact_label: "Contact me"
 
 # No hero_image, trailer poster or og_image yet: the trailer shows a plain
@@ -114,8 +114,8 @@ price_section:
   summary: "One price, all ten modules, every worksheet and template, the final quiz and your certificate."
   refund: "30-day refund, no questions asked. Your course access does not expire."
   not_sure: "Watch Module 1 free. No card, nothing to buy."
-  # {team_contact} becomes a "Contact me" link to team_contact_url (the plain
-  # {contact} link has no campaign tag). No team pack is priced.
+  # {team_contact} becomes a "Contact me" link to team_contact_url; the FAQ's
+  # {contact} link uses contact_url, which carries the same UTM tags. No team pack is priced.
   team_line: "Need more than one seat? {team_contact}"
   team_contact_url: "https://leeatchison.com/contact/?utm_source=atchisonacademy&utm_medium=web&utm_campaign=systems-launch&utm_content=team"
 
