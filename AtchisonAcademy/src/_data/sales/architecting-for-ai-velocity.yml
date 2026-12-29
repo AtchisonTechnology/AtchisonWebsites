@@ -17,12 +17,12 @@ sales_url: /courses/architecting-for-ai-velocity/
 stage: coming_soon
 title: "Architecting for AI Velocity"
 hook: "Your team got faster. Some of the speed is leaking out."
-pitch: "AI is very good at exactly the work it defers. This course shows architects how to point it at that work, and keep the speed."
+pitch: "AI is good at exactly the work it defers. This course shows architects how to point it at that work, and keep the speed."
 # The line under the pitch, then the course's slogan under that.
 tagline: "A self-paced video course for software architects and engineering leaders on AI-assisted teams."
 slogan: "Keep the speed. Keep the system."
 # Meta and social description: the pitch line.
-description: "AI is very good at exactly the work it defers. This course shows architects how to point it at that work, and keep the speed."
+description: "AI is good at exactly the work it defers. This course shows architects how to point it at that work, and keep the speed."
 
 # Contact link for the copy's [Contact me].
 contact_url: "https://leeatchison.com/contact/?utm_source=atchisonacademy&utm_medium=web&utm_campaign=velocity-launch&utm_content=team"
@@ -127,9 +127,9 @@ problem:
     - text: "GitClear has measured this across hundreds of millions of code changes. Developers who lean on AI are about 25% faster. Over the same years, refactoring fell from about 21% of changed code to 3.8%, and duplicated code went up 81%."
       small: "Source: GitClear."
     - "The data shows these trends moving together. It doesn't prove AI caused them. But the timing is hard to ignore."
-    - "Refactoring, removing duplicates, and wiring new code into what's already there are all things AI does well. Nobody asks it to, so it doesn't."
+    - "AI is good at refactoring, removing duplicates, and wiring new code into what's already there. Nobody asks it to, so it doesn't."
     - "Your codebase is a road built for sixty. Your team is driving it at a hundred and twenty."
-    - "That's a direction problem, and direction is an architect's job."
+    - "Where the speed goes is a direction problem, and direction is an architect's job."
 
 # No peer quote yet. A quote from Ken Gavranovic goes in once he approves it;
 # the section stays hidden until then. Shape:
