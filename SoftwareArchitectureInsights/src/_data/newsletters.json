@@ -1,0 +1,17 @@
+{
+  "_comment": "The one list of newsletters the /newsletters/ page shows. No server code and no Kit key: each row is a plain Kit form, drawn by _free_signup_form.erb from kit_form_id. The same names and lines are used on /subscribe/ and /blastradius/ (_newsletter_signup.erb); change them in both places. Never add the AI/ligned newsletter (Lee, 2026-12-13).",
+  "newsletters": [
+    {
+      "key": "sai",
+      "name": "Software Architecture Insights",
+      "line": "Lee's weekly architecture article, every Tuesday.",
+      "kit_form_id": "9879353"
+    },
+    {
+      "key": "sbr",
+      "name": "Blast Radius",
+      "line": "The week's tech news in one Friday email, with Lee's take.",
+      "kit_form_id": "10328612"
+    }
+  ]
+}

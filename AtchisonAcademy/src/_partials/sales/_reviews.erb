@@ -1,0 +1,29 @@
+<%# Reviews from src/_data/testimonials.yml whose `slugs` include this product's
+    slug, shown in the same style as `quotes`. Placed in `sections:` (just above
+    `price`). While this section is listed, _page.erb skips the generic
+    testimonial block at the bottom of the page so a review shows once.
+    A quote may have several paragraphs, separated by a blank line.
+    No matching review, no section. %>
+<%
+  review_slug = File.basename(page.sales.sales_url.to_s.chomp("/"))
+  all_reviews = site.data.testimonials.is_a?(Array) ? site.data.testimonials : []
+  reviews = all_reviews.select { |t| Array(t["slugs"]).map(&:to_s).include?(review_slug) }.first(3)
+%>
+<% if reviews.any? %>
+<section class="sales-section sales-section--quotes">
+  <div class="sales-inner">
+    <div class="sales-quotes">
+      <% reviews.each do |t| %>
+        <figure class="sales-quote">
+          <blockquote>
+            <% t["quote"].to_s.strip.split(/\n\s*\n/).each do |para| %>
+              <p><%= para.strip %></p>
+            <% end %>
+          </blockquote>
+          <figcaption><strong><%= t["name"] %></strong><% unless t["title"].to_s.empty? %>, <%= t["title"] %><% end %></figcaption>
+        </figure>
+      <% end %>
+    </div>
+  </div>
+</section>
+<% end %>

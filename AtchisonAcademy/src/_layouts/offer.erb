@@ -10,10 +10,18 @@ layout: default
     The redirect marker is the in-page half of §A7: once `redirect_at` has
     passed on the visitor's clock, frontend/javascript/index.js sends them to
     the sales page. The durable half is the forced 302 in src/redirects.erb,
-    from the next deploy on. %>
+    from the next deploy on.
+
+    `opens_at` (WEB-45) is the same in-page redirect before the offer opens.
+    It has no server half (see offers.rb, rule 7). On a Netlify deploy
+    preview only, `?preview` in the URL skips it, so the page can be checked
+    before it opens; production ignores it. %>
 <% page = selling_page(resource) %>
-<% if data.redirect_at %>
-  <div hidden data-offer-redirect-at="<%= data.redirect_at.iso8601 %>"
+<% if data.redirect_at || data.opens_at %>
+  <div hidden
+       <% if data.redirect_at %>data-offer-redirect-at="<%= data.redirect_at.iso8601 %>"<% end %>
+       <% if data.opens_at %>data-offer-opens-at="<%= data.opens_at.iso8601 %>"<% end %>
+       <% if data.opens_at && ENV["CONTEXT"] == "deploy-preview" %>data-offer-preview-allowed<% end %>
        data-offer-redirect-to="<%= relative_url page.sales.sales_url %>"></div>
 <% end %>
 <%= render "sales/page", page: page, body: yield %>

@@ -7,7 +7,7 @@
 # This port number typically gets overridden by Bridgetown's boot & config loader
 # so you probably don't want to touch the number here
 #
-# This site's fixed dev port (see ../../Projects/services.md). BRIDGETOWN_PORT
+# This site's fixed dev port (see ../../README.md). BRIDGETOWN_PORT
 # (exported by bin/dev) always wins; this keeps a bare `bin/bridgetown start`
 # on the right port too.
 port ENV.fetch("BRIDGETOWN_PORT") { 3000 }

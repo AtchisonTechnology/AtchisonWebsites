@@ -1,0 +1,11 @@
+# Short links for things that are not SAI articles (webinar, Academy, courses,
+# books). One entry per campaign; each gets the same 24 links as an article
+# (p1-p6, x1-x9, t1-t9). Add entries in the pull request of the page being
+# promoted. Never remove an entry: to retire one, add `retired: YYYY-MM-DD`.
+#
+# campaigns:
+#   - code: 4k9m                      # 4 characters from 23456789abcdefghjkmnpqrstuvwxyz,
+#                                     # not already in links/codes.csv
+#     destination: https://atchisonacademy.com/courses/architecting-for-cost/
+#     campaign: cost-course-launch    # becomes utm_campaign
+campaigns: []

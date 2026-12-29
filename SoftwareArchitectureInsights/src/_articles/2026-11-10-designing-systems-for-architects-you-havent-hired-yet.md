@@ -19,6 +19,7 @@ subject: "Designing Systems for Architects You Haven't Hired Yet"
 preview_text: "Everything works while the people who designed it are still on the team."
 ad_slots: "Two. One directly above ## Where the Reasoning Lives. One directly above ## Who This Is For."
 slug: designing-systems-for-architects-you-havent-hired-yet
+questions: [lead-architect-leaves]
 description: >
   Most systems are designed by the people who understand them best. That's fine for now. But the question worth asking at design time is whether the system can be safely evolved by someone who wasn't in any of the original conversations.
 categories:

@@ -90,13 +90,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
 // Fathom click events (WEB-38, WEB-39). A link with [data-fathom-click] fires
 // that event name when clicked: book-call-technical-voice and
-// book-call-cost-assessment on the two consulting pages. The link opens in a
-// new tab, so the page stays put and the event has time to go out.
+// book-call-cost-assessment on the two consulting pages, and
+// note-technical-voice on the "Send me a note" link. The book-call links open
+// in a new tab, so the page stays put and the event has time to go out.
 document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("[data-fathom-click]").forEach((link) => {
     link.addEventListener("click", () => {
-      const name = link.dataset.fathomClick
-      if (name && window.fathom?.trackEvent) window.fathom.trackEvent(name)
+      // A comma-separated value fires each name (WEB-57).
+      link.dataset.fathomClick.split(",").forEach((raw) => {
+        const name = raw.trim()
+        if (name && window.fathom?.trackEvent) window.fathom.trackEvent(name)
+      })
     })
   })
 })

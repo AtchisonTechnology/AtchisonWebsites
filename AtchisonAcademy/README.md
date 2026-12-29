@@ -29,7 +29,7 @@ bin/bridgetown clean       # Delete output/ and .bridgetown-cache/
 ```
 
 This site's dev port is `16000` (`BRIDGETOWN_PORT` overrides it). See
-`../Projects/services.md` for every site's port.
+`../README.md` for every site's port.
 
 To rebuild frontend assets independently:
 

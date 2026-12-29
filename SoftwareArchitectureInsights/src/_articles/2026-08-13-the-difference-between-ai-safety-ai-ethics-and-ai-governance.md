@@ -19,6 +19,7 @@ meta_description: AI safety, AI ethics, and AI governance get treated as synonym
 slug: the-difference-between-ai-safety-ai-ethics-and-ai-governance
 description: >
   "AI safety concerns" means something different to engineering, legal, and the ethics lead — and that confusion wastes meetings. Safety asks what could go catastrophically wrong, ethics asks what we should do, and governance asks how we prove we did it. Three distinct disciplines, often mistaken for one.
+questions: [who-is-accountable-for-ai]
 categories:
   - "AI Ethics & Responsibility"
 

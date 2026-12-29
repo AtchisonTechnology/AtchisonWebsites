@@ -18,6 +18,7 @@ meta_description: AI is good at execution, not origination. What that asymmetry 
 slug: the-line-ai-is-drawing-in-your-architecture-team
 description: >
   Most software work sits on a spectrum from execution (implementing a decision already made) to origination (deciding what to build and why). AI is very good at the former and not at all good at the latter — and that asymmetry has real implications for how architecture teams should be structured.
+questions: [ai-replace-our-developers]
 categories:
   - "AI Strategy & Adoption"
   - "The Architect's Role"

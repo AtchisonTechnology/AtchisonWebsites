@@ -21,6 +21,15 @@ subscriber_count: "1,000+"
 # Question 14) — "Basic Form", created 2026-09-03, embedded on the home
 # page, the subscribe page, and at the foot of every article.
 kit_inline_form_uid: "c448363077"
+# Blast Radius sign-up forms (WEB-51, #1003). Plain Kit forms, posted to by
+# numeric ID from src/_partials/_newsletter_signup.erb; Kit's rules add the
+# tags. A blank ID is "not supplied yet" (#1055): the page leaves out the
+# option that needs it. kit_sai_form_id is the numeric ID of the inline form
+# above (needed so /subscribe/ can post "SAI only" itself); blank keeps the
+# existing embed on /subscribe/.
+kit_br_only_form_id: "10328612"   # "Blast Radius only": SBR + no-auto-sai
+kit_br_sai_form_id: "10328787"    # "Blast Radius + SAI": SBR (embed uid 307e4a4e4f)
+kit_sai_form_id: "9879353"        # "Basic Form (SAI)" numeric ID (embed uid c448363077)
 # Fathom site ID for this domain (Open Question 14) — the same ID every
 # other site in this repo uses (one Fathom property covers all of Lee's
 # sites; confirmed 2026-09-03).

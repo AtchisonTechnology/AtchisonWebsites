@@ -18,6 +18,7 @@ meta_description: AI is trained to sound confident, not to be right. Real cases 
 slug: when-your-ai-can-t-say-no
 description: >
   AI is trained by reinforcement learning to sound agreeable, not to be accurate — a pattern called sycophancy. Real cases where it went wrong (a fabricated Air Canada refund policy, sanctioned lawyers, fake ChatGPT case law) and how to design prompts and workflows that reward honesty over enthusiasm.
+questions: [ai-assistant-security-risk]
 categories:
   - "AI Ethics & Responsibility"
 

@@ -16,22 +16,26 @@
         <span class="sales-message-label"><%= mgr.box_label %></span>
         <button type="button" class="btn btn-deep-outline sales-copy-btn" data-copy-button hidden>Copy</button>
       </div>
-      <div class="sales-message-body" data-copy-text="<%= mgr.message.join("\n\n") %>">
-        <% mgr.message.each do |para| %>
+      <% message = page.manager_message %>
+      <% message_after = page.manager_message_after %>
+      <div class="sales-message-body" data-copy-text="<%= message.join("\n\n") %>"<% if message_after %> data-copy-text-after="<%= message_after.join("\n\n") %>"<% end %>>
+        <% message.each_with_index do |para, i| %>
           <% if para.match?(%r{\Ahttps?://\S+\z}) %>
             <p><a href="<%= para %>" class="sales-message-url"><%= para %></a></p>
           <% else %>
-            <p><%= para %></p>
+            <p<% if message_after && message_after[i] != para %> data-after-text="<%= message_after[i] %>"<% end %>><%= para %></p>
           <% end %>
         <% end %>
       </div>
     </div>
-    <% if mgr.after %>
-      <p class="sales-manager-after"><%= sales_text mgr.after, page.sales %></p>
+    <% mgr_after = page.manager_after %>
+    <% if mgr_after %>
+      <% mgr_after_new = page.manager_after_switched %>
+      <p class="sales-manager-after"<% if mgr_after_new %> data-after-html="<%== ERB::Util.html_escape(sales_text(mgr_after_new, page.sales).to_str) %>"<% end %>><%= sales_text mgr_after, page.sales %></p>
     <% end %>
-    <% team = page.sales.team_pack %>
+    <% team = page.team_pack %>
     <% if team %>
-      <p class="sales-manager-team">
+      <p class="sales-manager-team"<% if page.pending? %> data-after-hide<% end %>>
         <%= mgr.team_before %>
         <a href="<%= buy_link team.buy_url, content: "manager-team" %>" data-buy data-commerce
            data-fathom-event="<%= team.fathom_event %>"><strong><%= team.buy_label %></strong></a>.

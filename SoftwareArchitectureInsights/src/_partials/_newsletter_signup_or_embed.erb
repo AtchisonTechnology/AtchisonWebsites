@@ -1,0 +1,11 @@
+<%
+  # /subscribe/ (WEB-51): the newsletter picker once all three Kit form IDs
+  # are in site_metadata.yml; until then the original SAI embed, unchanged.
+  m = site.metadata
+  ready = [m.kit_br_only_form_id, m.kit_br_sai_form_id, m.kit_sai_form_id].all? { |v| v.to_s != "" }
+%>
+<% if ready %>
+  <%= render "newsletter_signup", page: "subscribe", position: position %>
+<% else %>
+  <%= render "kit_form", uid: m.kit_inline_form_uid %>
+<% end %>

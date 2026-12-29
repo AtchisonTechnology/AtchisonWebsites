@@ -1,0 +1,56 @@
+---
+layout: page
+title: Choose your newsletters
+page_class: newsletters-page
+noindex: true
+description: Sign up for Software Architecture Insights or Blast Radius.
+# PNW Ferry #1065, reworked for #1156 (Lee, 2026-12-14). Sign-up only: each
+# row is a plain Kit form (rows come from src/_data/newsletters.json). Seeing
+# and changing what a reader gets happens on Kit's own preferences page,
+# linked as "Manage your newsletters" in every email footer. A link that lands
+# here with ?status=sbr-off (the Blast Radius "no thanks" button in an SAI
+# email) only shows the confirmation line below. Static: no server code, no
+# Kit key. noindex: it is a settings page.
+---
+
+<p id="nl-confirm" class="nl-status" role="status" aria-live="polite" hidden>
+  Got it. You'll keep getting Software Architecture Insights. Blast Radius
+  emails stop within a few minutes.
+</p>
+
+
+<h2>Add a newsletter</h2>
+<p>Enter your email under the newsletter you want. Kit sends a note to confirm.</p>
+
+<ul class="nl-list">
+  <% site.data.newsletters["newsletters"].each do |n| %>
+  <li class="nl-row" data-key="<%= n["key"] %>">
+    <div class="nl-text">
+      <strong><%= n["name"] %></strong>
+      <span><%= n["line"] %></span>
+    </div>
+    <div class="nl-form">
+      <% if n["kit_form_id"] %>
+        <%= render "free_signup_form",
+              form_id: n["kit_form_id"],
+              button: "Subscribe",
+              disclaimer: "Unsubscribe anytime.",
+              fathom_event: "newsletters-#{n["key"]}",
+              success_message: "Check your email to confirm." %>
+      <% end %>
+    </div>
+  </li>
+  <% end %>
+</ul>
+
+<h2>Already subscribed?</h2>
+<p>Use "Manage your newsletters" at the bottom of any email. It shows both
+newsletters, and you can switch either one on or off. Opening this page
+changes nothing.</p>
+
+<script>
+  var nlStatus = new URLSearchParams(location.search).get("status")
+  if (nlStatus === "sbr-off") {
+    document.getElementById("nl-confirm").hidden = false
+  }
+</script>

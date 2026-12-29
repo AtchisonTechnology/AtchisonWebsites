@@ -24,18 +24,7 @@ description: >-
     <p>From Lee Atchison and Software Architecture Insights.</p>
   </div>
 
-  <%
-    # RSS only for now. Apple, Spotify and Overcast links wait for Lee's go to
-    # submit the show. To add one, add a line here: ["Apple Podcasts", "https://..."].
-    subscribe_links = [
-      ["RSS", site.metadata.blastradius_rss_url],
-    ].select { |_label, url| url.to_s != "" }
-  %>
-  <ul class="podcast-subscribe-buttons">
-    <% subscribe_links.each do |label, url| %>
-      <li><a href="<%= url %>" class="podcast-subscribe-button" target="_blank" rel="noopener"><%= label %></a></li>
-    <% end %>
-  </ul>
+  <%= render "blastradius_subscribe_links" %>
 </header>
 
 <section class="podcast-player">
@@ -49,7 +38,7 @@ description: >-
 
 <section class="podcast-subscribe">
   <div class="podcast-subscribe-inner">
-    <%= render "kit_form", uid: site.metadata.kit_inline_form_uid %>
+    <%= render "newsletter_signup", page: "blastradius" %>
   </div>
 </section>
 

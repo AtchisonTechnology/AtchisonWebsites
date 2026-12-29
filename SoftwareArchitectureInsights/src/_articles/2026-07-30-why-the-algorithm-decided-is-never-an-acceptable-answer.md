@@ -19,6 +19,7 @@ meta_description: "\"The algorithm decided\" shifts responsibility from a person
 slug: why-the-algorithm-decided-is-never-an-acceptable-answer
 description: >
   "The algorithm decided" isn't an explanation — it's a way organizations dodge accountability for the human choices baked into a system. What accountability actually requires as an architecture: explainable decisions, genuine human authority, auditable logs, and a real escalation path.
+questions: [who-is-accountable-for-ai]
 categories:
   - "AI Ethics & Responsibility"
 

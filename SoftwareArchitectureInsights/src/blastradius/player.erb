@@ -1,0 +1,55 @@
+---
+layout: default
+title: "Blast Radius Player"
+description: >-
+  Listen to Blast Radius, the short podcast on what today's tech news means for
+  your architecture.
+permalink: /blastradius/player/
+noindex: true
+sitemap_exclude: true
+---
+
+<%
+  # WEB-56. One page plays any Blast Radius episode: /blastradius/player?id=<episode id>.
+  # The script below swaps in Captivate's single-episode player when id is a UUID.
+  # Anything else (no id, nonsense, scripts off) keeps the show player.
+%>
+<header class="podcast-hero">
+  <h1>Blast Radius, from Software Architecture Insights</h1>
+  <%= render "blastradius_subscribe_links" %>
+</header>
+
+<section class="podcast-player">
+  <div id="br-player">
+    <noscript><%== site.metadata.blastradius_player_embed %></noscript>
+  </div>
+  <template id="br-show-player"><%== site.metadata.blastradius_player_embed %></template>
+</section>
+
+<script>
+  (function () {
+    var id = new URLSearchParams(window.location.search).get("id");
+    var box = document.getElementById("br-player");
+    if (!id || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) {
+      box.replaceChildren(document.getElementById("br-show-player").content.cloneNode(true));
+      return;
+    }
+    var wrap = document.createElement("div");
+    wrap.style.cssText = "width: 100%; height: 200px; margin-bottom: 20px; border-radius: 6px; overflow: hidden;";
+    var frame = document.createElement("iframe");
+    frame.style.cssText = "width: 100%; height: 200px;";
+    frame.setAttribute("frameborder", "no");
+    frame.setAttribute("scrolling", "no");
+    frame.setAttribute("allow", "clipboard-write");
+    frame.setAttribute("seamless", "");
+    frame.src = "https://player.captivate.fm/episode/" + id.toLowerCase();
+    wrap.appendChild(frame);
+    box.replaceChildren(wrap);
+  })();
+</script>
+
+<section class="podcast-subscribe">
+  <div class="podcast-subscribe-inner">
+    <%= render "newsletter_signup", page: "blastradius" %>
+  </div>
+</section>

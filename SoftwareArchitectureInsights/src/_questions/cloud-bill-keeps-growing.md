@@ -1,21 +1,21 @@
 ---
 title: "Why Does Our Cloud Bill Keep Growing?"
 order: 3
-lead_magnet:
-  name: "The Cost Attribution Worksheet"
-  pitch: "How much of your cloud bill can you explain? Take your five biggest line items and find the decision behind each one."
-  button: "Get the free worksheet"
-  url: "https://atchisonacademy.com/free/cost-attribution-worksheet/"
-  campaign: "cost-attribution-worksheet"
 description: >-
   Most cloud bills grow because nobody designed them. The three defaults
   behind the growth, and how to make cost a real requirement.
+lead_magnet:
+  name: "Cost Attribution Worksheet"
+  url: "https://atchisonacademy.com/free/cost-attribution-worksheet/"
+  campaign: "cost-attribution-worksheet"
+  pitch: "Work out who and what is behind your cloud bill."
+  button: "Get the worksheet"
 ---
+Your cloud bill keeps growing because nobody designed it. Most of the growth comes from three defaults: servers sized for the busiest hour that never scale down, resources nobody turned off, and AI features that charge for every call. Treat cost the way you treat latency and availability. Give it a target and an owner, and know what one transaction costs.
+
 Finance asks the same question every quarter. Traffic is flat and revenue is flat, so why did the cloud bill go up again?
 
 Most engineering teams can't answer, because nobody on the team decided to spend more. The bill grew anyway.
-
-It grew because nobody designed it.
 
 Every line on a cloud invoice traces back to an architecture choice somebody made, or never got around to making. Make those choices on purpose and cost is something you can steer. Leave them to defaults and it piles up.
 
@@ -49,4 +49,4 @@ None of this argues against the cloud. For most companies, run properly, it stil
 
 Pull the five largest lines from last month's bill. Next to each one, write down the design decision that created it and who owns that decision. The lines where you can't fill in either column are where to start.
 
-If you want to work through those decisions in depth, that's what my course [Architecting for Cost](https://atchisonacademy.com/courses/architecting-for-cost/) covers.
+My course [Architecting for Cost](https://atchisonacademy.com/courses/architecting-for-cost/?utm_source=sai-web&utm_medium=referral&utm_campaign=evergreen&utm_content=cta) works through those decisions in depth.

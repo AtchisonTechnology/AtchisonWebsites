@@ -19,7 +19,12 @@
       <a href="<%= offer_page.buy_url("price") %>" class="btn btn-buy" data-buy data-commerce
          data-fathom-event="<%= sales.fathom_event %>-webinar"><%= offer_page.buy_label %></a>
     <% else %>
-      <p class="sales-price"><span class="sales-price-amount">$<%= sales.price %></span></p>
+      <%# WEB-55: the standard price follows the sales page's price_change. %>
+      <% std = Builders::Offers::SellingPage.new(sales, nil) %>
+      <% if std.pending? %>
+        <div hidden data-price-switch-at="<%= std.change_at.iso8601 %>"<% if ENV["CONTEXT"] == "deploy-preview" %> data-switch-preview-allowed<% end %>></div>
+      <% end %>
+      <p class="sales-price"><span class="sales-price-amount"<% if std.pending? %> data-after-text="<%= std.money(std.after_price) %>"<% end %>><%= std.money(std.price) %></span></p>
       <a href="<%= relative_url sales.sales_url %>" class="btn btn-deep">See the course</a>
     <% end %>
     <p class="sales-refund">30-day refund, no questions asked.</p>

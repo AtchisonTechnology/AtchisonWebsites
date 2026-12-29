@@ -19,6 +19,7 @@ development process:
 | `AtchisonAcademy` | Atchison Academy | atchisonacademy.com |
 | `SoftwareArchitectureInsights` | Software Architecture Insights (weekly newsletter site; email stays on Kit; does not join `shared/`) | softwarearchitectureinsights.com |
 | `Orcarra` | Orcarra demand-test page (one page, its own look; no link to Lee's sites; does not join `shared/`) | orcarra.com |
+| `saipodcast` | Short-link domain (redirect-only, no pages, no build; `LINKS.md` registry; does not join `shared/`) | saipodcast.com |
 
 Each site has its own `CLAUDE.md` with its architecture, layouts, CSS tokens,
 and content conventions. **Read the site's own CLAUDE.md before changing
@@ -94,7 +95,7 @@ make clean      # remove stray .DS_Store files
 ```
 
 To run a single site: `<Site>/bin/dev` (starts it on that site's port; see
-`Projects/services.md`). Per-site build/deploy commands live in each site's own CLAUDE.md.
+the "Run a site" table in `README.md`). Per-site build/deploy commands live in each site's own CLAUDE.md.
 
 ## Development Process
 
@@ -102,7 +103,7 @@ This project follows the `linear-dev-process` skill (Linear issue tracking,
 the spec in the Linear issue, PR flow). Project parameters:
 
 - **Linear team:** Atchison Websites (`WEB`).
-- **Sites:** see `Projects/services.md`. A spec's **Systems Impacted** field
+- **Sites:** see the table above. A spec's **Systems Impacted** field
   names the specific site(s) it touches, using the directory names above.
 - **Worktrees:** not used. All work happens in the main checkout.
 - **Credentials keys:** none. These are static sites with no encrypted
@@ -116,7 +117,6 @@ Every issue lives in Linear, team **Atchison Websites (WEB)**.
 
 - **The spec is the Linear issue's description.** Don't create spec files.
 - **Status lives only in Linear.** Never record status in the repo.
-- `Projects/` holds `services.md`: the site registry and dev ports.
 - The old spec files (`Projects/WEB-<n>.md`) and the pre-Linear `Spec####`/`Bug####`
   archive were deleted on 2026-10-30. Every WEB spec is in its issue. A
   `Spec####` or `Bug####` reference points at the archive, which is in git

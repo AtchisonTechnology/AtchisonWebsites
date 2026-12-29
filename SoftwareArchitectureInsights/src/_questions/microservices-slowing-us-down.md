@@ -5,9 +5,9 @@ description: >-
   Microservices were supposed to let teams ship on their own. When they slow
   you down instead, the usual cause is unclear ownership.
 ---
-Most teams move to microservices for one reason. They want teams to stop waiting on each other. Then, a year or two later, a simple feature still needs four teams, three meetings, and a coordinated release.
+Your microservices are slowing you down because nobody is sure who owns what. When two or three teams change the same service, every change needs a meeting, and you've built a distributed monolith. Give every service exactly one owning team, with the authority to change and deploy it on its own schedule, and most of the coordination goes away.
 
-When that happens, look at ownership before you look at the code.
+Most teams move to microservices for one reason. They want teams to stop waiting on each other. Then, a year or two later, a simple feature still needs four teams, three meetings, and a coordinated release.
 
 Picture a checkout change. It touches the cart service, the pricing service, and the order service. Two of those have a clear owner. The third was built by a team that has since moved on, and now three different teams make changes to it.
 

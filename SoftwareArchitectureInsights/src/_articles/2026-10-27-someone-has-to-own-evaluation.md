@@ -25,6 +25,7 @@ description: >
   decisions. A new title is usually how an organization avoids a change
   rather than makes one. Here is who should own each gap, and the one role
   that might actually be new.
+questions: [ai-feature-failing-in-production]
 categories:
   - "AI-Native Architecture"
   - "The Architect's Role"

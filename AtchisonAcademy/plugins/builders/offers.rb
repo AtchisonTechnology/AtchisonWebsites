@@ -14,11 +14,12 @@
 #
 # At `:site, :post_read` this builder validates every offer and fails the
 # build with a readable message if one is wrong, marks every offer noindex
-# and sitemap-excluded, computes its `offer_state` (`active`/`ended`) from
-# `redirect_at`, and drops hidden offers. It runs at high priority so it sees
+# and sitemap-excluded, computes its `offer_state` (`upcoming`/`active`/
+# `ended`) from `opens_at` and `redirect_at`, and drops hidden offers. It runs at high priority so it sees
 # each product's sales page before `shared_content.rb` drops hidden courses —
 # an offer inherits its sales page's hidden state.
 require "uri"
+require "time"
 
 class Builders::Offers < SiteBuilder
   # Buy-link tracking (Spec0031 §A8). Arrival parameters copied on by
@@ -207,8 +208,23 @@ class Builders::Offers < SiteBuilder
       raise "#{where}: redirect_at (#{redirect_at}) is earlier than ends_at (#{ends_at})"
     end
 
+    # Rule 7 (WEB-45): an offer may open later than its merge. Before
+    # `opens_at`, the page sends visitors to the sales page, in the page only
+    # (see offer.erb and index.js). No server rule: a forced 302 written now
+    # would keep the page closed after it opens, until the next deploy.
+    opens_at = time_or_nil!(where, data, :opens_at)
+    if opens_at && (ends_at || redirect_at) && opens_at >= (ends_at || redirect_at)
+      raise "#{where}: opens_at (#{opens_at}) must be earlier than ends_at and redirect_at"
+    end
+
+    data.opens_at = opens_at
     data.redirect_at = redirect_at
-    data.offer_state = redirect_at && Time.now >= redirect_at ? "ended" : "active"
+    now = Time.now
+    data.offer_state =
+      if redirect_at && now >= redirect_at then "ended"
+      elsif opens_at && now < opens_at then "upcoming"
+      else "active"
+      end
 
     # Always unlisted. No opt-out.
     data.noindex = true
@@ -256,8 +272,40 @@ class Builders::Offers < SiteBuilder
     # demo and a waiting list instead (WEB-17).
     def stage = sales.stage || "open"
     def coming_soon? = stage == "coming_soon"
-    def price = offer? ? offer.data.price : sales.price
+    # WEB-55: a sales page's `price_change:` ({at:, price:}) switches its
+    # price, and drops the team pack and the pay-yourself note, at `at`.
+    # `switched?`: the build is already past `at`, so the page renders the new
+    # state outright. `pending?`: the build is before `at`, so the page renders
+    # today's state and also carries the new text for index.js to swap in.
+    # Offers never switch.
+    def change_at
+      return nil if offer? || sales.price_change.nil?
+
+      raw = sales.price_change["at"]
+      @change_at ||= raw.is_a?(Time) ? raw : Time.parse(raw.to_s)
+    end
+    def switched? = !change_at.nil? && Time.now >= change_at
+    def pending? = !change_at.nil? && !switched?
+    def after_price = sales.price_change&.price
+    def price
+      return offer.data.price if offer?
+
+      switched? ? after_price : sales.price
+    end
     def standard_price = sales.price
+    # The 5-seat pack, only on a sales page and only before the change.
+    def team_pack = (offer? || switched?) ? nil : sales.team_pack
+    # Pay-yourself note under the price: gone from the change on.
+    def price_note = switched? ? nil : sales.price_section&.note
+    # The manager message's paragraphs for the current state, and the new ones
+    # a pending page swaps in.
+    def manager_message = (switched? && sales.manager.message_after) || sales.manager.message
+    def manager_message_after = pending? ? sales.manager.message_after : nil
+    # The team line under the manager box: gone from the change on.
+    def manager_team? = !team_pack.nil? && sales.manager.team_before
+    # The FAQ answer for the current state: the team-pack answer only while
+    # the pack exists.
+    def faq_answer(item) = (item.a_team_pack && team_pack) ? item.a_team_pack : item.a
     # The sales page may carry its own `headline:`, `lede:` and `roi_line:`
     # (WEB-36). Offers never read them: an offer's hero is its own `headline`
     # or the product's `hook`, with its `intro` in the pitch's place. The home
@@ -268,7 +316,17 @@ class Builders::Offers < SiteBuilder
       sales.headline || sales.hook
     end
     def pitch = (!offer? && sales.lede) || sales.pitch
-    def roi_line = offer? ? nil : sales.roi_line
+    def roi_line
+      return nil if offer?
+
+      (switched? && sales.roi_line_after) || sales.roi_line
+    end
+    # The $99 hero line a pending page swaps in (WEB-55).
+    def roi_line_after = (pending? && !offer?) ? sales.roi_line_after : nil
+    # The payback line under the manager box, for the current state, and the
+    # new one a pending page swaps in.
+    def manager_after = (switched? && sales.manager.after_switched) || sales.manager.after
+    def manager_after_switched = pending? ? sales.manager.after_switched : nil
     # An offer's short paragraph under the headline; nil on a sales page.
     def intro = offer? ? offer.data.intro : nil
     def buy_label = (offer? && offer.data.buy_label) || sales.buy_label

@@ -18,6 +18,7 @@ meta_description: Experiential apps want users to stay. Transactional apps want 
 slug: get-rid-of-your-users-the-role-of-transactional-vs-experiential-applications
 description: >
   Experiential applications (social media) want users to linger; transactional applications (e-commerce checkout) want them in and out fast. The two demand opposite architectural priorities — from caching and personalization to data consistency and idempotency.
+questions: [will-our-system-scale]
 categories:
   - "Scalability & System Design"
 

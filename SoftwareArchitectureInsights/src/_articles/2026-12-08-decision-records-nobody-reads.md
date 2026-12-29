@@ -5,16 +5,17 @@ author: "Lee Atchison"
 status: published
 created: 2026-11-20
 date: 2026-12-08
-published_on:
+published_on: 2026-12-08
 
-sai_url:
-email_sent:
+sai_url: https://softwarearchitectureinsights.com/posts/decision-records-nobody-reads
+email_sent: 2026-12-08
 linkedin_url:
 
 hero_image: decision-records-nobody-reads.png
 
 meta_description: "Most teams write architecture decisions down, then can't find them. Tie records to services, mark what replaced what, and link them to risks and tiers."
 slug: decision-records-nobody-reads
+questions: [lead-architect-leaves, architecture-decisions-stick]
 description: >
   Most teams keep some kind of architecture decision record. Few can find the
   right one when it matters. Records fail because of where they live and how

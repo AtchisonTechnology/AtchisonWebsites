@@ -22,6 +22,7 @@ description: >
   Services version on your schedule. Models drift, get deprecated, and improve
   on someone else's. Designing the boundary around a component you do not
   control, and the honest math on how much abstraction is worth paying for.
+questions: [ai-feature-failing-in-production]
 categories:
   - "AI-Native Architecture"
   - "Cloud Strategy & Economics"

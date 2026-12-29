@@ -5,9 +5,7 @@ description: >-
   AI makes teams faster at what they already do. GitClear's data shows
   duplication up and refactoring down. Here's how to keep your codebase healthy.
 ---
-For most teams, yes. The tool isn't the cause, though.
-
-AI makes your team faster at whatever it already does, good habits and bad ones alike.
+For most teams, yes, but the tool isn't the cause. AI makes your team faster at whatever it already does, good habits and bad ones alike, and GitClear's research shows refactoring falling and duplicated code climbing as AI use grows. Keep your codebase healthy by measuring structure next to volume, budgeting refactoring time into every sprint, and reviewing new code for reuse.
 
 The data on this is consistent. GitClear's 2026 report, "The Maintainability Gap," looked at 623 million code changes from 2023 to 2026. Refactoring has fallen 70%. Block duplication has climbed 81%. Work on code more than a year old has dropped 74%.
 
