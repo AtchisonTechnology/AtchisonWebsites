@@ -49,4 +49,4 @@ None of this argues against the cloud. For most companies, run properly, it stil
 
 Pull the five largest lines from last month's bill. Next to each one, write down the design decision that created it and who owns that decision. The lines where you can't fill in either column are where to start.
 
-If you want to work through those decisions in depth, that's what my course [Architecting for Cost](https://atchisonacademy.com/courses/architecting-for-cost/) covers.
+My course [Architecting for Cost](https://atchisonacademy.com/courses/architecting-for-cost/?utm_source=sai-web&utm_medium=referral&utm_campaign=evergreen&utm_content=cta) works through those decisions in depth.
