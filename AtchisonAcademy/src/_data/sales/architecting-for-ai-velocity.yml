@@ -17,15 +17,15 @@ sales_url: /courses/architecting-for-ai-velocity/
 stage: coming_soon
 title: "Architecting for AI Velocity"
 hook: "Your team got faster. Some of the speed is leaking out."
-pitch: "AI is good at exactly the work it defers. This course shows architects how to point it at that work, and keep the speed."
+pitch: "AI is very good at exactly the work it defers. This course shows architects how to point it at that work, and keep the speed."
 # The line under the pitch, then the course's slogan under that.
 tagline: "A self-paced video course for software architects and engineering leaders on AI-assisted teams."
 slogan: "Keep the speed. Keep the system."
 # Meta and social description: the pitch line.
-description: "AI is good at exactly the work it defers. This course shows architects how to point it at that work, and keep the speed."
+description: "AI is very good at exactly the work it defers. This course shows architects how to point it at that work, and keep the speed."
 
 # Contact link for the copy's [Contact me].
-contact_url: "https://leeatchison.com/contact/?utm_source=atchisonacademy&utm_medium=web&utm_campaign=velocity-launch&utm_content=team"
+contact_url: "https://leeatchison.com/contact/"
 contact_label: "Contact me"
 
 # No hero_image, trailer poster or og_image yet: the trailer shows a plain
@@ -44,81 +44,6 @@ sections:
   - waitlist
   - faq
 
-# ---------------------------------------------------------------------------
-# THE OPEN VERSION (task 2338). Everything below up to `problem:` is read only
-# when the page is open. While `stage: coming_soon` it is ignored, so no price,
-# sale or Buy button can print early. Launch morning (Mon Jun 7, 2027, 8 am
-# Pacific) is one edit: `stage: open`, delete `preview_stage`, empty
-# `open_blockers`. A production build of an open page fails until the blockers
-# are gone.
-# Spec: Dropbox `Atchison Academy/architecting-systems-with-ai/Marketing/
-# Course Page Launch Spec.md`; copy: `Marketing/Course Launches/Velocity/
-# Sales Page Copy.md`.
-# ---------------------------------------------------------------------------
-
-# A Netlify DEPLOY PREVIEW renders the open page; production ignores this.
-# Delete this line on launch morning with the stage flip.
-preview_stage: open
-
-# Lee approved (a) to (d) on 2026-12-28. Only (e) is still open. Do not flip
-# the stage until it is resolved and this list is emptied.
-open_blockers:
-  - "(e) buy_url: the Kit product slug is a guess. The product is made by Jun 4; match its real slug"
-
-open_sections:
-  - problem
-  - quotes
-  - who
-  - demo
-  - modules
-  - includes
-  - manager
-  - about
-  - price
-  - faq
-
-price: 149
-currency: USD
-# (e): Kit product slug unverified.
-buy_url: "https://softwarearchitectureinsights.kit.com/products/architecting-for-ai-velocity"
-buy_label: "Buy the course"
-fathom_event: buy-architecting-for-ai-velocity
-
-# Launch sale: $99 with $149 struck through, Mon Jun 7 to Tue Jul 6, 2027,
-# 11:59 pm Pacific (Lee, 2026-12-28). Ends by script, no rebuild: see the
-# note on `sale:` in architecting-systems-with-ai.yml. The Kit coupon
-# VELOCITY99 must expire at the same moment.
-sale:
-  price: 99
-  regular_price: 149
-  starts: 2027-06-07T08:00:00-07:00
-  ends: 2027-07-06T23:59:00-07:00
-  coupon: VELOCITY99
-  line: "Launch price $99 through Tuesday, July 6 (11:59 pm Pacific)."
-  line_short: "Launch price $99 through Tuesday, July 6."
-
-# Under the Buy button, and the second hero button.
-hero_note: "Self-paced. Eight modules, 33 video lessons. Try Module 1 free first."
-hero_demo_button: true
-
-price_section:
-  heading: "Get the full course"
-  summary: "One price, all eight modules, the exercises, every quiz and your certificate."
-  refund: "30-day refund, no questions asked. Your course access does not expire."
-  not_sure: "Watch Module 1 free."
-  # {team_contact} becomes a "Contact me" link to team_contact_url; the FAQ's
-  # {contact} link uses contact_url, which carries the same UTM tags. No team pack is priced.
-  team_line: "Need more than one seat? {team_contact}"
-  team_contact_url: "https://leeatchison.com/contact/?utm_source=atchisonacademy&utm_medium=web&utm_campaign=velocity-launch&utm_content=team"
-
-manager:
-  heading: "Need your manager's yes?"
-  subhead: "Send them this."
-  box_label: "Message to forward"
-  message:
-    - "Architecting for AI Velocity is a $149 self-paced course for architects on AI-assisted teams. It shows where our speed gains leak back out: skipped refactoring, duplicated code, slower onboarding and longer reviews. It also shows how to point AI at the work it skips. I'd like to take it on our learning budget:"
-    - "https://atchisonacademy.com/courses/architecting-for-ai-velocity/"
-
 problem:
   heading: "More code, less system"
   paragraphs:
@@ -127,9 +52,9 @@ problem:
     - text: "GitClear has measured this across hundreds of millions of code changes. Developers who lean on AI are about 25% faster. Over the same years, refactoring fell from about 21% of changed code to 3.8%, and duplicated code went up 81%."
       small: "Source: GitClear."
     - "The data shows these trends moving together. It doesn't prove AI caused them. But the timing is hard to ignore."
-    - "AI is good at refactoring, removing duplicates, and wiring new code into what's already there. Nobody asks it to, so it doesn't."
+    - "Refactoring, removing duplicates, and wiring new code into what's already there are all things AI does well. Nobody asks it to, so it doesn't."
     - "Your codebase is a road built for sixty. Your team is driving it at a hundred and twenty."
-    - "Where the speed goes is a direction problem, and direction is an architect's job."
+    - "That's a direction problem, and direction is an architect's job."
 
 # No peer quote yet. A quote from Ken Gavranovic goes in once he approves it;
 # the section stays hidden until then. Shape:
@@ -176,7 +101,7 @@ modules:
     - title: "AI Just Wants to Pass Tests"
       summary: "AI optimizes for the thing you asked for. Why tests and code share the same blind spot, and the design work that closes it."
     - title: "AI Only Goes Where You Point It"
-      summary: "Nobody asks AI to refactor, touch legacy code or integrate, so none of it happens. How to decide which work goes to AI, and lower its risk."
+      summary: "Nobody asks AI to refactor, touch legacy code or integrate, so none of it happens. How to assign that work on purpose, and lower its risk."
     - title: "DRY, and AI Does the Opposite"
       summary: "Duplication climbs and the code becomes a pile of features. How to make existing code findable, for AI and humans alike."
     - title: "Changed Code Is Destabilized Code"
@@ -219,8 +144,6 @@ faq:
   items:
     - q: "When does the full course open?"
       a: "Soon. Join the waiting list and I'll email you the day it does."
-      q_open: "Is it open now?"
-      a_open: "Yes. Buy it above, or watch Module 1 free first."
     - q: "Is the demo free?"
       a: "Yes. The introduction, all four Module 1 videos and the Module 1 quiz. No card, and nothing to buy."
     - q: "How do I get into the demo?"
@@ -232,8 +155,4 @@ faq:
     - q: "Is it about systems that call AI models?"
       a: "No. That's a different course, *Architecting Systems That Use AI*. This one is about the code your team writes with AI."
     - q: "Can I buy it for my team?"
-      a: "Yes, once it opens. Need more than one seat? {contact}."
-      a_open: "Need more than one seat? {contact}."
-    - q: "What if it isn't for me?"
-      open_only: true
-      a: "Email within 30 days for a full refund. No questions asked."
+      a: "Yes, once it opens. There will be a five-seat pack. Need more seats? {contact}."
