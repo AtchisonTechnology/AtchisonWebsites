@@ -116,7 +116,7 @@ manager:
   subhead: "Send them this."
   box_label: "Message to forward"
   message:
-    - "Architecting for AI Velocity is a $149 self-paced course for architects on AI-assisted teams. It shows where our speed gains are leaking out, in refactoring, duplication, onboarding and review load, and how to point AI at the work it skips. I'd like to take it on our learning budget:"
+    - "Architecting for AI Velocity is a $149 self-paced course for architects on AI-assisted teams. It shows where our speed gains leak back out: skipped refactoring, duplicated code, slower onboarding and longer reviews. It also shows how to point AI at the work it skips. I'd like to take it on our learning budget:"
     - "https://atchisonacademy.com/courses/architecting-for-ai-velocity/"
 
 problem:
