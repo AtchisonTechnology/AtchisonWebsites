@@ -1,0 +1,25 @@
+# gosai.link (WEB-59). Short links for social posts: redirects only, no pages.
+# Netlify site settings to match:
+#   Site name:          gosai-link
+#   Base directory:     gosai
+#   Build command:      (from this file) ruby bin/generate
+#   Publish directory:  (from this file) public, relative to the base
+#
+# Every redirect lives in public/_redirects, which bin/generate writes from the
+# SAI articles and links/campaigns.yml. Never hand-edit it. See CLAUDE.md.
+
+[build]
+  command = "ruby bin/generate"
+  publish = "public"
+  # Rebuild when this site or an SAI article changes. Anchored to the repo
+  # root so it behaves the same wherever Netlify runs it. No other path
+  # rebuilds this site.
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- ':(top)gosai' ':(top)SoftwareArchitectureInsights/src/_articles'"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Strict-Transport-Security = "max-age=15552000; includeSubDomains"
+    Referrer-Policy = "no-referrer-when-downgrade"
+    Cache-Control = "public, max-age=0, must-revalidate"
