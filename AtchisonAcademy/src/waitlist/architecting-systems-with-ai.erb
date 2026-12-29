@@ -20,10 +20,10 @@ fathom_event: "waitlist-page-architecting-systems-with-ai"
 
   <div class="selling-page-body">
     <div class="sales-inner">
-      <p>AI adds new ways for your system to fail. Providers go down, answers drift, and costs climb. This course shows you how to design for those failures. Put your email below to join.</p>
+      <p>AI adds new ways for your system to fail. Providers go down, costs climb, and an answer can come back well-formed and wrong. The course shows you how to design for those failures. Put your email below to join.</p>
 
       <% if data.kit_form_uid.to_s != "" %>
-        <div class="sales-kit-form" data-kit-form data-fathom-event="<%= data.fathom_event %>" data-success-message="Thanks. Check your inbox for an email from me, and if it asks you to confirm, click the button. The course opens Monday, April 12, and I'll email you that morning.">
+        <div class="sales-kit-form" data-kit-form data-fathom-event="<%= data.fathom_event %>" data-success-message="Thanks for signing up for the waiting list. Check your inbox for an email from me. If it asks you to confirm, click the button and you're on the list. The course opens Monday, April 12, and I'll email you that morning.">
           <script async data-uid="<%= data.kit_form_uid %>" src="https://softwarearchitectureinsights.kit.com/<%= data.kit_form_uid %>/index.js"></script>
         </div>
       <% else %>
