@@ -18,6 +18,7 @@ meta_description: Continuous learning isn't optional for software architects. Pr
 slug: the-importance-of-continuous-learning-for-software-architects
 description: >
   The moment you stop learning is the moment you become obsolete as an architect. Five concrete strategies — hands-on experimentation, throwaway code, open source, dedicated study time, and conferences — for staying current.
+questions: [senior-engineer-to-architect]
 categories:
   - "The Architect's Role"
 
