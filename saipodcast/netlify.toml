@@ -98,6 +98,13 @@
   to = "https://softwarearchitectureinsights.com/blastradius/?utm_source=blast-radius&utm_medium=podcast&utm_campaign=promo-br-newsletter-post-1&utm_content=subscribe"
   status = 302
 
+# Blast Radius "read" link: SAI home page, said aloud in episodes. Blast Radius
+# paths use utm_source=blast-radius.
+[[redirects]]
+  from = "/read"
+  to = "https://softwarearchitectureinsights.com/?utm_source=blast-radius&utm_medium=podcast&utm_campaign=evergreen&utm_content=read"
+  status = 302
+
 # Catch-all: the bare domain (/) and any unknown path go to the SAI podcast
 # page. Keep LAST. (There is no index.html, so / reaches this rule.)
 [[redirects]]
