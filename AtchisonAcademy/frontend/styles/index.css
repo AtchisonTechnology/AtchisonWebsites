@@ -3705,6 +3705,13 @@ body.selling a:focus-visible {
 
 .sales-price-regular { font-size: 1rem; color: var(--aa-ink-muted); }
 
+/* Launch sale (task 2338): the regular price struck through, one dated line. */
+.sales-price-was { font-size: 1.25rem; color: var(--aa-ink-muted); }
+.sales-sale-line { margin: 0; font-weight: 600; }
+.sales-hero-note { margin: 0.75rem 0 0; color: var(--aa-ink-muted); }
+.sales-hero-buy .sales-cta-row { margin-top: 0.75rem; }
+.sales-price-demo { margin-left: 0.5rem; }
+
 .sales-end {
   margin: 0;
   font-size: 0.95rem;

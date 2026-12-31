@@ -4,9 +4,12 @@
   <div class="sales-inner">
     <h2><%= faq.heading %></h2>
     <dl class="sales-faq">
+      <% open_stage = !page.coming_soon? %>
       <% faq.items.each do |item| %>
-        <dt><%= item.q %></dt>
-        <% answer = page.faq_answer(item) %>
+        <%# Task 2338: `open_only` items exist only once the course is open; `q_open`/`a_open` replace the coming-soon wording then. %>
+        <% next if item.open_only && !open_stage %>
+        <dt><%= (open_stage && item.q_open) || item.q %></dt>
+        <% answer = (open_stage && item.a_open) || page.faq_answer(item) %>
         <%# Before price_change.at, the team answer is swapped for `a` by index.js. %>
         <dd<% if page.pending? && item.a_team_pack && answer == item.a_team_pack %> data-after-html="<%== ERB::Util.html_escape(sales_text(item.a, page.sales).to_str) %>"<% end %>><%= sales_text(answer, page.sales) %></dd>
       <% end %>

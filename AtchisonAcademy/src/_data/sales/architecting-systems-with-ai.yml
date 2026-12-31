@@ -29,7 +29,7 @@ slogan: "Wrong is not the same as down."    # kept (Lee, 2026-10-30)
 description: "An AI feature is a distributed system with a badly behaved dependency. This course teaches you to architect around it."
 
 # Contact link for the copy's [Contact me].
-contact_url: "https://leeatchison.com/contact/"
+contact_url: "https://leeatchison.com/contact/?utm_source=atchisonacademy&utm_medium=web&utm_campaign=systems-launch&utm_content=team"
 contact_label: "Contact me"
 
 # No hero_image, trailer poster or og_image yet: the trailer shows a plain
@@ -48,6 +48,85 @@ sections:
   - waitlist
   - faq
 
+# ---------------------------------------------------------------------------
+# THE OPEN VERSION (task 2338). Everything below up to `problem:` is read only
+# when the page is open. While `stage: coming_soon` it is ignored, so no price,
+# sale or Buy button can print early. Launch morning (Mon Apr 12, 2027, 8 am
+# Pacific) is one edit: `stage: open`, delete `preview_stage`, empty
+# `open_blockers`. A production build of an open page fails until the blockers
+# are gone.
+# Spec: Dropbox `Atchison Academy/architecting-systems-with-ai/Marketing/
+# Course Page Launch Spec.md`; copy: `Marketing/Course Launches/Systems/
+# Sales Page Copy.md`. No ROI line (dropped, task 2338).
+# ---------------------------------------------------------------------------
+
+# A Netlify DEPLOY PREVIEW renders the open page; production ignores this.
+# Delete this line on launch morning with the stage flip.
+preview_stage: open
+
+# Lee approved (a) to (d) on 2026-12-28. Only (e) is still open. Do not flip
+# the stage until it is resolved and this list is emptied.
+open_blockers:
+  - "(e) buy_url: the Kit product slug is a guess. The product is made by Apr 9; match its real slug"
+
+open_sections:
+  - problem
+  - quotes
+  - who
+  - demo
+  - modules
+  - includes
+  - manager
+  - about
+  - price
+  - faq
+
+price: 149
+currency: USD
+# (e): Kit product slug unverified.
+buy_url: "https://softwarearchitectureinsights.kit.com/products/architecting-systems-with-ai"
+buy_label: "Buy the course"
+fathom_event: buy-architecting-systems-with-ai
+
+# Launch sale: $99 with $149 struck through, Mon Apr 12 to Tue May 11, 2027,
+# 11:59 pm Pacific (Lee, 2026-12-28). The sale ENDS BY SCRIPT: a page built
+# before `ends` ships the plain $149 state as data-after-* attributes, and
+# frontend/javascript/index.js swaps it in once the visitor's clock passes
+# `ends` (price, strike-through, sale line and the ?promo= Buy URL). A build
+# after `ends` renders the plain page outright. No rebuild, nobody awake. The
+# Kit coupon SYSTEMS99 must expire at the same moment. `starts` is for the
+# record: the sale begins when the stage flips to open.
+sale:
+  price: 99
+  regular_price: 149
+  starts: 2027-04-12T08:00:00-07:00
+  ends: 2027-05-11T23:59:00-07:00
+  coupon: SYSTEMS99
+  line: "Launch price $99 through Tuesday, May 11 (11:59 pm Pacific)."
+  line_short: "Launch price $99 through Tuesday, May 11."
+
+# Under the Buy button, and the second hero button.
+hero_note: "Self-paced. Ten modules, 41 video lessons. Try Module 1 free first."
+hero_demo_button: true
+
+price_section:
+  heading: "Get the full course"
+  summary: "One price, all ten modules, every worksheet and template, the final quiz and your certificate."
+  refund: "30-day refund, no questions asked. Your course access does not expire."
+  not_sure: "Watch Module 1 free. No card, nothing to buy."
+  # {team_contact} becomes a "Contact me" link to team_contact_url; the FAQ's
+  # {contact} link uses contact_url, which carries the same UTM tags. No team pack is priced.
+  team_line: "Need more than one seat? {team_contact}"
+  team_contact_url: "https://leeatchison.com/contact/?utm_source=atchisonacademy&utm_medium=web&utm_campaign=systems-launch&utm_content=team"
+
+manager:
+  heading: "Need your manager's yes?"
+  subhead: "Send them this."
+  box_label: "Message to forward"
+  message:
+    - "Architecting Systems That Use AI is a $149 self-paced course on running AI features in production. It covers how to tier an AI dependency, set a latency budget and a spend ceiling, and plan for a wrong answer that looks like a success. I'd like to take it on our learning budget:"
+    - "https://atchisonacademy.com/courses/architecting-systems-with-ai/"
+
 problem:
   heading: "It fails successfully"
   paragraphs:
@@ -56,8 +135,9 @@ problem:
     - "Your monitoring saw a status code of 200. Latency normal. Error rate flat. The provider's status page all green."
     - "None of those signals is lying. They were built for a dependency that's either up or down. This one is routinely neither."
     - "You already know how to run a service you don't own. Timeouts, retries, tiers, a plan for when the call fails. All of it still applies."
-    - "The trouble is that four of this dependency's properties are worse than anything you've integrated before."
+    - "Four of its properties are worse than anything you've integrated before."
     - "It gives different answers to the same input. It's slow, and the time varies. It's priced per use, so the bill grows with your success. And it can fail successfully, returning a well-formed answer that is just plain wrong."
+    - "The feature can stay in production. It needs an architecture that expects all four."
 
 # No peer quote yet. A quote from Ken Gavranovic goes in once he approves it;
 # the section stays hidden until then. Shape:
@@ -68,7 +148,7 @@ who:
   heading: "Who this course is for"
   items:
     - "**Senior engineers, staff engineers and architects** whose company has shipped an AI feature, or is about to. If you've kept a production system running through a bad night, you have the background this course assumes."
-    - "**Engineering leaders** whose on-call rotation the AI feature now lives in. You need a p99 you can defend, a spend ceiling that holds, and a team that can tell \"the model is down\" from \"the model is wrong.\""
+    - "**Engineering leaders** who now have the AI feature in their on-call rotation. You need a p99 you can defend, a spend ceiling that holds, and a team that can tell \"the model is down\" from \"the model is wrong.\""
   not_for: "*Not for:* anyone who wants to learn how models work, prompt craft or fine-tuning. This course looks at AI the way you'd look at any dependency you don't own. There's no machine learning in it."
 
 # Kit forms: Lee creates them in Kit. The demo form tags `course-architecting-
@@ -136,7 +216,7 @@ includes:
   heading: "What you get"
   items:
     - "**41 video lessons** across ten modules."
-    - "**Readings** with ten of the lessons, for the tables and worked examples that work better on a page."
+    - "**Readings** with ten of the lessons, for the tables and worked examples that read better on a page."
     - text: "**Worksheets and templates** you fill in for your own system:"
       list:
         - "AI Dependency Risk Assessment"
@@ -148,7 +228,7 @@ includes:
         - "Cost ceiling template"
         - "Data flow and blast radius map"
         - "AI dependency ADR template and review checklist"
-    - "**The Current Landscape appendix.** No module names a model, a provider or a price, because those change too fast. Today's specifics live in a dated appendix that's reissued on its own schedule."
+    - "**A dated appendix of today's specifics.** No module names a model, a provider or a price, because those change too fast. They live in an appendix with a date on it, reissued on its own schedule."
     - "**A quiz at the end of each module**, and a final quiz. Finish it to get your certificate."
   closing: "Self-paced. Start any time, and go at your own speed."
 
@@ -173,6 +253,8 @@ faq:
   items:
     - q: "When does the full course open?"
       a: "Soon. Join the waiting list and I'll email you the day it does."
+      q_open: "Is it open now?"
+      a_open: "Yes. Buy it above, or watch Module 1 free first."
     - q: "Is the demo free?"
       a: "Yes. The introduction, all four Module 1 videos and the Module 1 quiz. No card, and nothing to buy."
     - q: "How do I get into the demo?"
@@ -180,8 +262,12 @@ faq:
     - q: "Do I need to know machine learning?"
       a: "No. This course is about availability, latency, cost and risk. Model behavior comes up only where it breaks something in your architecture."
     - q: "Does it cover a particular AI provider?"
-      a: "No. The lessons work with any provider. The Current Landscape appendix covers today's specifics, with a date on it."
+      a: "No. The lessons work with any provider. A dated appendix covers today's specifics."
     - q: "Does it cover agents?"
       a: "Up to the edge. Module 9 covers what the model is allowed to do, and where AI as a dependency ends and AI as an orchestrator begins."
     - q: "Can I buy it for my team?"
-      a: "Yes, once it opens. There will be a five-seat pack. Need more seats? {contact}."
+      a: "Yes, once it opens. Need more than one seat? {contact}."
+      a_open: "Need more than one seat? {contact}."
+    - q: "What if it isn't for me?"
+      open_only: true
+      a: "Email within 30 days for a full refund. No questions asked."

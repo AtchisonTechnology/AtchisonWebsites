@@ -376,6 +376,25 @@ Soon" for any course whose data file is `coming_soon` (`coming_soon_course?`).
 To open the course: set `stage: open`, add the price block as Cost has it, and
 put `price` in `sections` in place of `waitlist`. The URL never changes.
 
+**Open version behind a coming-soon stage, and the launch sale (task 2338).** A
+`coming_soon` data file may also carry the whole open page, ignored until
+`stage: open`: `open_sections:` (used instead of `sections:`), `price`,
+`buy_url`, `buy_label`, `fathom_event`, `price_section:` (adds `not_sure:`,
+`team_line:` with a `{team_contact}` link to `team_contact_url:`), `manager:`,
+`hero_note:`, `hero_demo_button:`, and per FAQ item `q_open:`/`a_open:`/
+`open_only:`. A `sale:` block ({price, regular_price, starts, ends, coupon,
+line, line_short}) shows the sale price with the regular price struck through
+and a dated line, and puts `?promo=<coupon>` on the Buy URL, only while the page
+is open and before `ends`; a coming-soon build ignores `sale:` entirely. The sale
+ends by script (WEB-55's mechanism): a build before `ends` also ships the plain
+state as `data-after-*` (including `data-after-href` for the Buy URL), and
+`index.js` swaps it in once the visitor's clock passes `ends`. No rebuild. On a
+deploy preview only, `preview_stage: open` renders the open page (production
+ignores it; `?preview=after` shows the post-sale page). `open_blockers:` lists
+unresolved placeholders; a production build of an open page fails while it is
+non-empty. To launch: `stage: open`, delete `preview_stage`, empty
+`open_blockers`.
+
 > **To add an offer page:**
 > 1. Create the coupon link in Kit.
 > 2. Add `src/_offers/<product>-<offer-slug>.md` with `product`, `permalink`,
