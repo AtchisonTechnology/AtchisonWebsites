@@ -105,6 +105,13 @@
   to = "https://softwarearchitectureinsights.com/?utm_source=blast-radius&utm_medium=podcast&utm_campaign=evergreen&utm_content=read"
   status = 302
 
+# Blast Radius listen page, for the January 2027 launch push. Tags approved in
+# the UTM Standard on Dec 30, 2026 (utm_source=sai-podcast, not blast-radius).
+[[redirects]]
+  from = "/br"
+  to = "https://softwarearchitectureinsights.com/blastradius/?utm_source=sai-podcast&utm_medium=podcast&utm_campaign=blast-radius-jan-push&utm_content=listen"
+  status = 302
+
 # Catch-all: the bare domain (/) and any unknown path go to the SAI podcast
 # page. Keep LAST. (There is no index.html, so / reaches this rule.)
 [[redirects]]

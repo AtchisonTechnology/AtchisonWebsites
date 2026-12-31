@@ -1,27 +1,13 @@
 ---
 layout: default
-title: "Blast Radius: The Podcast"
+title: "Listen to Blast Radius"
 description: >-
-  The tech news worth knowing about, and my take on it.
+  Listen to Blast Radius. The tech news worth knowing about, and my take on it.
 ---
 
 <header class="podcast-hero">
-  <img
-    src="<%= relative_url '/images/blastradius-cover.png' %>"
-    width="600"
-    height="600"
-    alt="Blast Radius podcast cover art"
-    class="podcast-show-art"
-  />
-  <h1>Blast Radius: The Podcast</h1>
+  <h1>Listen to Blast Radius</h1>
   <p class="podcast-tagline">The tech news worth knowing about, and my take on it.</p>
-  <div class="podcast-pitch podcast-pitch-long">
-    <p>Something happened in tech this week that you should know about. An outage, a security hole, an acquisition, a new regulation.</p>
-    <p>Blast Radius is a short news podcast for software architects and senior developers. Each episode, I take one story, tell you what happened, and give you my take.</p>
-    <p>From Lee Atchison and Software Architecture Insights.</p>
-  </div>
-
-  <%= render "blastradius_subscribe_links" %>
 </header>
 
 <section class="podcast-player">
@@ -31,6 +17,22 @@ description: >-
     <%# PLAYER SLOT: paste Captivate's Show Player (Static Embed) code into blastradius_player_embed in src/_data/site_metadata.yml. %>
     <p class="podcast-player-pending">(Show Player not yet configured: see blastradius_player_embed in site_metadata.yml)</p>
   <% end %>
+  <%= render "blastradius_subscribe_links" %>
+</section>
+
+<section class="podcast-hero">
+  <img
+    src="<%= relative_url '/images/blastradius-cover.png' %>"
+    width="600"
+    height="600"
+    alt="Blast Radius podcast cover art"
+    class="podcast-show-art"
+  />
+  <div class="podcast-pitch podcast-pitch-long">
+    <p>Something happened in tech this week that you should know about. An outage, a security hole, an acquisition, a new regulation.</p>
+    <p>Blast Radius is a short news podcast for software architects and senior developers. Each episode, I take one story, tell you what happened, and give you my take.</p>
+    <p>From Lee Atchison and Software Architecture Insights.</p>
+  </div>
 </section>
 
 <section class="podcast-subscribe">

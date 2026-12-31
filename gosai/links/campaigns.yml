@@ -1,6 +1,8 @@
 # Short links for things that are not SAI articles (webinar, Academy, courses,
 # books). One entry per campaign; each gets the same 24 links as an article
-# (p1-p6, x1-x9, t1-t9). Add entries in the pull request of the page being
+# (p1-p6, x1-x9, t1-t9), or, with `posts: 12-17`, only those post numbers on
+# each channel (p, x, t), with paths one character longer.
+# Add entries in the pull request of the page being
 # promoted. Never remove an entry: to retire one, add `retired: YYYY-MM-DD`.
 #
 # campaigns:
@@ -8,4 +10,14 @@
 #                                     # not already in links/codes.csv
 #     destination: https://atchisonacademy.com/courses/architecting-for-cost/
 #     campaign: cost-course-launch    # becomes utm_campaign
-campaigns: []
+#     posts: 12-17                    # optional
+campaigns:
+  # Blast Radius launch push (#2730). Posts 1-11 use hand-tagged links.
+  - code: brj4
+    destination: https://softwarearchitectureinsights.com/blastradius/
+    campaign: blast-radius-jan-push
+    posts: 12-17
+  - code: hrd5
+    destination: https://softwarearchitectureinsights.com/blastradius/
+    campaign: hackerrank-full-disk-access
+    posts: 12-17

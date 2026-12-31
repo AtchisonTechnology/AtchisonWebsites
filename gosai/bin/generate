@@ -173,8 +173,13 @@ order.each do |kind, item|
     when :campaign then ["Campaign \"#{item['campaign']}\"", item['destination'], item['campaign']]
     else                ["Article #{item[:slug]} (removed from the site)", "#{SAI}/posts/#{item[:slug]}/", item[:slug]]
     end
+  # A campaign may name `posts: 12-17` to get only that range, on every channel
+  # (default: each channel's full 1..count). Its paths run one character longer.
+  posts = kind == :campaign && item['posts'] ? item['posts'].to_s.match(/\A(\d+)-(\d+)\z/) : nil
+  fail!("campaign posts must look like 12-17: #{item['posts']}") if kind == :campaign && item['posts'] && !posts
   CHANNELS.each do |letter, (source, label, count)|
-    (1..count).each do |n|
+    range = posts ? (posts[1].to_i..posts[2].to_i) : (1..count)
+    range.each do |n|
       links << {
         path: "/#{code}#{letter}#{n}",
         dest: join_tags(base, tags(source, utm_campaign, n)),
@@ -187,7 +192,8 @@ order.each do |kind, item|
   end
 end
 
-fail!('a path is longer than 6 characters') if links.any? { |l| l[:path].length - 1 > 6 }
+fail!('a path is longer than 7 characters') if links.any? { |l| l[:path].length - 1 > 7 }
+fail!('a path is longer than 6 characters outside a campaign with posts:') if links.any? { |l| l[:path].length - 1 > 6 && !l[:for].start_with?('Campaign') }
 fail!('duplicate path') if links.map { |l| l[:path] }.uniq.size != links.size
 
 # ---- _redirects -------------------------------------------------------------
